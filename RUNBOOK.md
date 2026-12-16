@@ -13,6 +13,12 @@ end to end, with nobody to ask. Your final message becomes his push notification
    "scene ye hai", "seedha", "yaar"); fourth-wall breaks; no generic motivation, no corporate
    language, no robotic hooks ("Did you know", "Wait till the end"), no forced slang.
 
+## 0. Check before building
+
+Use Metricool `getBrandSettings` (brand `pratham.env`, blogId 7239029) and `getScheduledPosts` for
+today in Asia/Calcutta. If an Instagram post is already scheduled or published for today, build
+nothing and end with one line: `⏭️ Aaj ka reel pehle se scheduled hai: "<its first caption line>" · <time> IST`.
+
 ## 1. Pick today's case
 
 Read `history.json`. Pick a **real, documented** engineering story about load, scale, caching,
@@ -89,9 +95,8 @@ git -C /tmp/media add -A && git -C /tmp/media commit -m "Add <dir> media" && git
 ## 6. Post to Instagram via Metricool
 
 1. `getBrandSettings` → the brand labelled `pratham.env` (blogId; timezone Asia/Calcutta).
-2. `getScheduledPosts` for today (Asia/Calcutta). If an Instagram post is already scheduled for
-   today, do not post another: still commit the reel, and schedule it for the first day after
-   that has no Instagram post, at the same evening slot.
+2. `getScheduledPosts` for today again (Asia/Calcutta). If an Instagram post appeared since the
+   step 0 check, stop and report it with the ⏭️ message instead of posting a second one.
 3. Posting window is 19:30-21:30 IST. Use `getBestTimeToPostByNetwork` for instagram to pick the
    best hour inside that window (default 20:30). If the window has passed, use now + 20 minutes.
 4. `createScheduledPost` with:
