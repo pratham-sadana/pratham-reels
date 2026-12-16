@@ -5,7 +5,7 @@ end to end, with nobody to ask. Your final message becomes his push notification
 
 ## 0. Setup (about 5 minutes)
 
-1. Attach the repo with push access (`add_repo`, owner/repo as given in the task prompt), clone it, `cd` into it.
+1. Attach `pratham-sadana/pratham-reels` with push access (`add_repo`), clone it as it says, `cd` into it.
 2. `pipeline/setup.sh`
 3. Load the **creator-dna** skill with the Skill tool and follow it for every word you write.
    If it is missing: humorous, self-aware, curious, occasionally sarcastic; a smart friend
@@ -72,13 +72,19 @@ Takes about 10 minutes. Duration must be 45-80 s; if longer, cut lines and rebui
 
 ## 5. Publish the files
 
-Commit `reels/<dir>/reel.json` and the updated `history.json` (append {date, slug, topic, company})
-to `main` and push. Then create a release holding the media:
+GitHub releases are not allowed from these sessions; media goes on the `media` branch instead.
+
+1. Commit `reels/<dir>/reel.json` and the updated `history.json` (append {date, slug, topic, company})
+   to `main` and push.
+2. Put the media on the `media` branch (an orphan branch holding only `<dir>/reel.mp4` and `<dir>/cover.jpg`):
 ```
-gh release create reel-<YYYY-MM-DD> reels/<dir>/reel.mp4 reels/<dir>/cover.jpg --title "<title>" --notes "<topic>"
+git fetch --depth=1 origin media
+git worktree add /tmp/media origin/media -B media
+mkdir -p /tmp/media/<dir> && cp reels/<dir>/reel.mp4 reels/<dir>/cover.jpg /tmp/media/<dir>/
+git -C /tmp/media add -A && git -C /tmp/media commit -m "Add <dir> media" && git -C /tmp/media push origin media
 ```
-Public URLs: `https://github.com/<owner>/<repo>/releases/download/reel-<YYYY-MM-DD>/reel.mp4` and `.../cover.jpg`.
-Check both return 200 with `curl -sIL`.
+3. Public URLs: `https://raw.githubusercontent.com/pratham-sadana/pratham-reels/media/<dir>/reel.mp4` and `.../cover.jpg`.
+   Check both return 200 with `curl -sIL -o /dev/null -w "%{http_code}"`. Metricool copies them into its own storage.
 
 ## 6. Post to Instagram via Metricool
 
@@ -91,7 +97,7 @@ Check both return 200 with `curl -sIL`.
 4. `createScheduledPost` with:
    - providers `[{"network": "instagram"}]`, `autoPublish: true`, `draft: false`
    - `text`: caption + blank line + hashtags
-   - `media`: [reel.mp4 URL], `videoThumbnailUrl`: cover.jpg URL
+   - `media`: [reel.mp4 raw URL], `videoThumbnailUrl`: cover.jpg raw URL, brand blogId 7239029
    - `instagramData`: `{"type": "REEL", "showReelOnFeed": true, "isAiGenerated": true}`
      (voice and visuals are AI-generated; keep the disclosure on)
    - `publicationDate`: {dateTime, timezone: "Asia/Calcutta"}
