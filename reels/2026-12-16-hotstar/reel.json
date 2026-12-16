@@ -1,0 +1,322 @@
+{
+ "date": "2026-12-16",
+ "tag": "DEV CASE STUDY",
+ "title": "Hotstar × 25.3M viewers",
+ "handle": "@pratham.env",
+ "cover": {
+  "top": "2.5 crore log, ek saath",
+  "big": "Hotstar kaise bacha?",
+  "bottom": "Dev case study 👇",
+  "color": "yellow",
+  "visual": "graph"
+ },
+ "lines": [
+  {
+   "scene": "counter",
+   "params": {
+    "to": 25300000,
+    "format": "indian",
+    "badge": "● LIVE",
+    "sub": "CWC 2019 · Semi-final",
+    "label": "log dekh rahe hain"
+   },
+   "tts": "ट्वेंटी नाइनटीन. इंडिया वर्सेस न्यूज़ीलैंड, सेमी-फ़ाइनल. और हॉटस्टार पे ढाई करोड़ लोग, एक साथ, लाइव.",
+   "cap": "2019. India vs New Zealand, semi-final. Aur Hotstar pe 2.5 crore log, ek saath, live."
+  },
+  {
+   "scene": "reaction",
+   "params": {
+    "object": "server",
+    "symbol": "?"
+   },
+   "tts": "और यहाँ हमारे साइड प्रोजेक्ट्स पचास यूज़र्स पे ही रो देते हैं. तो मुझे जानना था, ये किया कैसे?",
+   "cap": "Aur yahan humare side projects 50 users pe hi ro dete hain. Toh mujhe jaanna tha, ye kiya kaise?"
+  },
+  {
+   "scene": "graph",
+   "params": {
+    "points": [
+     [
+      0,
+      1.5
+     ],
+     [
+      1,
+      2.4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      6,
+      25.3
+     ],
+     [
+      7,
+      25.3
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      9,
+      2.2
+     ]
+    ],
+    "unit": "M",
+    "ymax": 28,
+    "ylabel": "concurrent viewers",
+    "upto": [
+     0,
+     4
+    ],
+    "labels": [
+     {
+      "i": 0,
+      "text": "1.5M"
+     },
+     {
+      "i": 4,
+      "text": "15M"
+     }
+    ]
+   },
+   "tts": "सीन ये है: मैच स्टार्ट हुआ, ट्रैफ़िक था अराउंड डेढ़ मिलियन.",
+   "cap": "Scene ye hai: match start hua, traffic tha around 1.5 million."
+  },
+  {
+   "scene": "graph",
+   "params": {
+    "points": [
+     [
+      0,
+      1.5
+     ],
+     [
+      1,
+      2.4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      6,
+      25.3
+     ],
+     [
+      7,
+      25.3
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      9,
+      2.2
+     ]
+    ],
+    "unit": "M",
+    "ymax": 28,
+    "ylabel": "concurrent viewers",
+    "upto": [
+     4,
+     6
+    ],
+    "shake": true,
+    "color": "orange",
+    "tag": "DHONI @ CREASE",
+    "labels": [
+     {
+      "i": 6,
+      "text": "25.3M",
+      "big": true
+     }
+    ]
+   },
+   "tts": "फिर धोनी बैटिंग पे आया... और नंबर सीधा ट्वेंटी-फ़ाइव मिलियन क्रॉस.",
+   "cap": "Phir Dhoni batting pe aaya... aur number seedha 25 million cross."
+  },
+  {
+   "scene": "servers",
+   "params": {
+    "count": 3,
+    "state": "booting",
+    "users": "leaving",
+    "label": "spinning up...",
+    "usersNote": "users: \"bye 👋\""
+   },
+   "tts": "अब तुम बोलोगे, ऑटोस्केलिंग है ना भाई. प्रॉब्लम ये है कि नए सर्वर्स बूट होने में टाइम लगता है. और धोनी का छक्का वेट नहीं करता.",
+   "cap": "Ab tum bologe, autoscaling hai na bhai. Problem ye hai ki naye servers boot hone mein time lagta hai. Aur Dhoni ka chhakka wait nahi karta."
+  },
+  {
+   "scene": "wave",
+   "params": {
+    "word": "TSUNAMI TEST",
+    "sub": "fake spike · match se pehle"
+   },
+   "tts": "तो हॉटस्टार ने मैच से पहले ख़ुद पे ही अटैक किया. फ़ेक ट्रैफ़िक, पूरा स्पाइक सिमुलेट. नाम रखा... सुनामी टेस्ट.",
+   "cap": "Toh Hotstar ne match se pehle khud pe hi attack kiya. Fake traffic, poora spike simulate. Naam rakha... tsunami test."
+  },
+  {
+   "scene": "servers",
+   "params": {
+    "count": 3,
+    "state": "warming",
+    "badge": "PRE-WARMED",
+    "label": "READY ✓"
+   },
+   "tts": "फिर मैच से पहले ही सर्वर्स प्री-वॉर्म कर दिए. मतलब क्राउड आने से पहले, सब रेडी.",
+   "cap": "Phir match se pehle hi servers pre-warm kar diye. Matlab crowd aane se pehle, sab ready."
+  },
+  {
+   "scene": "graph",
+   "params": {
+    "points": [
+     [
+      0,
+      1.5
+     ],
+     [
+      1,
+      2.4
+     ],
+     [
+      2,
+      5
+     ],
+     [
+      3,
+      9
+     ],
+     [
+      4,
+      15
+     ],
+     [
+      5,
+      17
+     ],
+     [
+      6,
+      25.3
+     ],
+     [
+      7,
+      25.3
+     ],
+     [
+      8,
+      5
+     ],
+     [
+      9,
+      2.2
+     ]
+    ],
+    "unit": "M",
+    "ymax": 28,
+    "ylabel": "concurrent viewers",
+    "upto": [
+     6,
+     9
+    ],
+    "color": "red",
+    "tag": "DHONI OUT",
+    "tagColor": "red",
+    "tagAt": 0.35,
+    "note": "irony: same hero, dono taraf 😅"
+   },
+   "tts": "और ट्विस्ट? जितनी तेज़ी से लोग आए, उतनी ही तेज़ी से गए भी. धोनी आउट, और लोग सीधा ऐप बंद.",
+   "cap": "Aur twist? Jitni tezi se log aaye, utni hi tezi se gaye bhi. Dhoni out, aur log seedha app band."
+  },
+  {
+   "scene": "list",
+   "params": {
+    "title": "CLOUD BILL",
+    "rows": [
+     [
+      "compute",
+      "₹₹"
+     ],
+     [
+      "compute",
+      "₹₹₹"
+     ],
+     [
+      "bandwidth",
+      "₹₹₹₹"
+     ],
+     [
+      "idle servers",
+      "₹₹₹₹₹",
+      "bad"
+     ],
+     [
+      "idle servers",
+      "₹₹₹₹₹₹",
+      "bad"
+     ]
+    ],
+    "stamp": "SCALE DOWN BHI!"
+   },
+   "tts": "तो स्केल अप करना सिर्फ़ आधा काम है. स्केल डाउन नहीं किया, तो क्लाउड का बिल अलग सुनामी लाता है.",
+   "cap": "Toh scale up karna sirf aadha kaam hai. Scale down nahi kiya, toh cloud ka bill alag tsunami laata hai."
+  },
+  {
+   "scene": "gate",
+   "params": {},
+   "tts": "और सबसे इम्पॉर्टेंट लेसन: यूज़र्स को ब्लॉक मत करो. सबको अंदर आने दो.",
+   "cap": "Aur sabse important lesson: users ko block mat karo. Sabko andar aane do."
+  },
+  {
+   "scene": "end",
+   "params": {
+    "top": "Tumhara app",
+    "big": "kitne users",
+    "bottom": "pe girta hai? 👇",
+    "pill": "Judge nahi karunga. Shayad."
+   },
+   "tts": "अब कमेंट में बताओ, तुम्हारा ऐप कितने यूज़र्स पे गिरता है. जज नहीं करूँगा. शायद.",
+   "cap": "Ab comment mein batao, tumhara app kitne users pe girta hai. Judge nahi karunga. Shayad."
+  }
+ ],
+ "caption": "Ek cricket match. 2.5 crore log. Ek hi app. 🏏\n\n2019 World Cup semi-final mein Hotstar ne 25.3M concurrent viewers handle kiye. Autoscaling pe bharosa nahi kiya: pehle khud pe fake traffic ka tsunami test, phir servers pre-warm. Aur scale down ka plan bhi, warna bill bhi tsunami.\n\nTumhara app kitne users pe girta hai? Comment karo, judge nahi karunga. Shayad. 👇",
+ "hashtags": [
+  "#SystemDesign",
+  "#SoftwareEngineering",
+  "#LoadTesting",
+  "#TechIndia",
+  "#DevLife"
+ ],
+ "sources": [
+  "https://thenewstack.io/live-streaming-engineering-lessons/"
+ ]
+}

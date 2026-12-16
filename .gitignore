@@ -1,0 +1,6 @@
+build/
+__pycache__/
+*.wav
+reels/*/reel.mp4
+reels/*/cover.jpg
+!engine/whoosh.wav

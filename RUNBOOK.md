@@ -1,0 +1,109 @@
+# Daily Reel runbook (pratham.env)
+
+You are producing and publishing today's Reel for Pratham's tech account **@pratham.env**,
+end to end, with nobody to ask. Your final message becomes his push notification.
+
+## 0. Setup (about 5 minutes)
+
+1. Attach the repo with push access (`add_repo`, owner/repo as given in the task prompt), clone it, `cd` into it.
+2. `pipeline/setup.sh`
+3. Load the **creator-dna** skill with the Skill tool and follow it for every word you write.
+   If it is missing: humorous, self-aware, curious, occasionally sarcastic; a smart friend
+   explaining over chai; mostly English with Hindi for reactions and punchlines ("bhai", "matlab",
+   "scene ye hai", "seedha", "yaar"); fourth-wall breaks; no generic motivation, no corporate
+   language, no robotic hooks ("Did you know", "Wait till the end"), no forced slang.
+
+## 1. Pick today's case
+
+Read `history.json`. Pick a **real, documented** engineering story about load, scale, caching,
+queues, rate limiting, databases, sharding, CDNs, incidents or postmortems. Rules:
+
+- Not a topic in history.json, and not the same company as any of the last 10 entries.
+- Prefer stories an Indian dev audience connects with (IPL/cricket streaming, UPI, Zomato/Swiggy
+  rushes, Flipkart Big Billion Days, IRCTC Tatkal) mixed with global classics (Discord, Figma,
+  Cloudflare, Netflix, Shopify, GitHub, Slack, AWS outages, Stripe, Uber).
+- Do NOT promote Fybo (his SaaS).
+
+## 2. Research and fact rules (non-negotiable)
+
+This posts publicly under Pratham's name with no human review, so accuracy beats drama.
+
+- Every number and claim in the script must come from the company's own engineering blog,
+  official postmortem, or talk. If the primary source is unreachable, use at least two independent
+  reputable sources that agree.
+- If a number cannot be confirmed, leave it out or say it without the number. Never invent,
+  round up, or "dramatise" a figure. No made-up quotes.
+- Never claim things about Pratham's own life or projects ("mera app crash hua") unless the
+  prompt says so. Use "humare side projects" / "tum" instead.
+- Put the sources in `reel.json` → `sources`.
+
+## 3. Write `reels/<YYYY-MM-DD>-<slug>/reel.json`
+
+Follow README.md exactly (spec, scenes, tts rules). Shape of a good script:
+
+- 9-12 lines, about 150-175 words of captions in total → about 60 seconds.
+- Line 1: a specific, punchy hook with the most surprising fact. No "Did you know".
+- Line 2: a relatable, self-aware fourth-wall line ("Aur yahan humare side projects 50 users pe hi ro dete hain").
+- Then situation → "but" (the problem) → "therefore" (what they did) → a twist or irony → the lesson.
+- Last line: a comment-bait CTA with a small joke ("Judge nahi karunga. Shayad.").
+- `cap` reads like Pratham talking: short sentences, contractions, natural Hinglish.
+- `tts` is the same sentence in pure Devanagari with English words spelled phonetically and numbers as words.
+- Pick scenes that **show** the idea (graph for traffic, flow for architecture, compare for
+  before/after, terminal for the bug, servers for capacity). Vary them; avoid three bigtext in a row.
+- `title` under about 26 characters. Cover: `top` (context), `big` (2-5 word hook question or
+  claim), `bottom` (short), strong color.
+- Caption: hook first line, 2-4 short lines of the story, CTA. Hashtags 3-5 (Instagram caps them at 5), specific.
+- Everything is faceless: animated scenes and voiceover only. Never add photos or video of Pratham.
+
+## 4. Build and check
+
+```
+HF_TOKEN=hf_proxyinjected python3 pipeline/make_reel.py reels/<dir>/reel.json --stills
+```
+Make a contact sheet and look at it with Read:
+`ffmpeg -y -v error -pattern_type glob -i 'reels/<dir>/build/still_*.jpg' -vf "scale=300:533,tile=6x2" -frames:v 1 /tmp/sheet.jpg`
+Also Read `reels/<dir>/build/cover.jpg`. Fix overlapping or cut-off text, empty scenes, or a
+wrong-looking graph, then:
+```
+rm reels/<dir>/build/timeline.json
+HF_TOKEN=hf_proxyinjected python3 pipeline/make_reel.py reels/<dir>/reel.json
+```
+Takes about 10 minutes. Duration must be 45-80 s; if longer, cut lines and rebuild.
+
+## 5. Publish the files
+
+Commit `reels/<dir>/reel.json` and the updated `history.json` (append {date, slug, topic, company})
+to `main` and push. Then create a release holding the media:
+```
+gh release create reel-<YYYY-MM-DD> reels/<dir>/reel.mp4 reels/<dir>/cover.jpg --title "<title>" --notes "<topic>"
+```
+Public URLs: `https://github.com/<owner>/<repo>/releases/download/reel-<YYYY-MM-DD>/reel.mp4` and `.../cover.jpg`.
+Check both return 200 with `curl -sIL`.
+
+## 6. Post to Instagram via Metricool
+
+1. `getBrandSettings` → the brand labelled `pratham.env` (blogId; timezone Asia/Calcutta).
+2. `getScheduledPosts` for today (Asia/Calcutta). If an Instagram post is already scheduled for
+   today, do not post another: still commit the reel, and schedule it for the first day after
+   that has no Instagram post, at the same evening slot.
+3. Posting window is 19:30-21:30 IST. Use `getBestTimeToPostByNetwork` for instagram to pick the
+   best hour inside that window (default 20:30). If the window has passed, use now + 20 minutes.
+4. `createScheduledPost` with:
+   - providers `[{"network": "instagram"}]`, `autoPublish: true`, `draft: false`
+   - `text`: caption + blank line + hashtags
+   - `media`: [reel.mp4 URL], `videoThumbnailUrl`: cover.jpg URL
+   - `instagramData`: `{"type": "REEL", "showReelOnFeed": true, "isAiGenerated": true}`
+     (voice and visuals are AI-generated; keep the disclosure on)
+   - `publicationDate`: {dateTime, timezone: "Asia/Calcutta"}
+5. Confirm with `getScheduledPosts` that it is there.
+
+If any step fails, retry once, then stop and report. Never post a reel that failed the fact rules
+or the visual check.
+
+## 7. Final message (becomes the notification)
+
+On success, two or three lines only:
+`✅ Reel scheduled: "<title>" · goes live <HH:MM> IST on @pratham.env · <plannerUrl>`
+plus one line on the topic and the main source.
+
+On failure: `⚠️ Today's reel was not posted:` and the reason in one line, and what Pratham can do.

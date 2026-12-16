@@ -1,0 +1,101 @@
+#!/usr/bin/env python3
+"""Build a pratham.env explainer Reel from a reel spec.
+
+    python3 pipeline/make_reel.py reels/<date>/reel.json [--stills]
+
+Writes reel.mp4 and cover.jpg next to reel.json. See README.md for the spec.
+"""
+import json, os, re, subprocess, sys, time
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+ENGINE = os.path.join(ROOT, "engine")
+SCENES = {"counter", "reaction", "graph", "servers", "wave", "list", "gate", "flow", "compare", "terminal", "bigtext", "end"}
+SPEAKER, TEMPO, GAP, LEAD, TAIL = "Rohit", 1.18, 0.10, 0.25, 1.2
+
+def sh(*a, **k): return subprocess.run(list(a), check=True, **k)
+def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
+
+def validate(reel):
+    errs = []
+    for k in ("title", "lines", "caption", "cover"):
+        if k not in reel: errs.append(f"missing '{k}'")
+    for i, l in enumerate(reel.get("lines", [])):
+        if l.get("scene") not in SCENES: errs.append(f"line {i}: unknown scene {l.get('scene')!r}")
+        if re.search(r"[A-Za-z]", l.get("tts", "")): errs.append(f"line {i}: tts must be pure Devanagari (English words spelled phonetically), found Latin letters: {l['tts']!r}")
+        if re.search(r"[0-9]", l.get("tts", "")): errs.append(f"line {i}: tts must spell numbers as words, found digits")
+        if not l.get("cap"): errs.append(f"line {i}: missing cap")
+    if errs: sys.exit("reel.json invalid:\n  " + "\n  ".join(errs))
+
+def voice(reel, out):
+    import numpy as np, torch, soundfile as sf
+    from parler_tts import ParlerTTSForConditionalGeneration
+    from transformers import AutoTokenizer
+    torch.set_num_threads(os.cpu_count() or 4)
+    name = "ai4bharat/indic-parler-tts"
+    model = ParlerTTSForConditionalGeneration.from_pretrained(name).eval()
+    tok = AutoTokenizer.from_pretrained(name); dtok = AutoTokenizer.from_pretrained(model.config.text_encoder._name_or_path)
+    SR = model.config.sampling_rate
+    desc = (f"{SPEAKER} speaks in a casual, friendly and expressive conversational tone at a moderately fast pace, "
+            "like talking to a friend. The recording is very clear and close-sounding with no background noise.")
+    d = dtok(desc, return_tensors="pt")
+    t, lines = LEAD, []
+    for i, l in enumerate(reel["lines"]):
+        t0 = time.time(); torch.manual_seed(7 + i)
+        p = tok(l["tts"], return_tensors="pt")
+        with torch.no_grad():
+            a = model.generate(input_ids=d.input_ids, attention_mask=d.attention_mask, prompt_input_ids=p.input_ids, prompt_attention_mask=p.attention_mask)
+        a = a.cpu().numpy().squeeze()
+        idx = np.where(np.abs(a) > 0.01)[0]
+        if len(idx): a = a[max(0, idx[0] - int(.06 * SR)): idx[-1] + int(.06 * SR)]
+        raw, fin = f"{out}/raw_{i:02d}.wav", f"{out}/line_{i:02d}.wav"
+        sf.write(raw, a, SR)
+        sh("ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
+           "silenceremove=start_periods=1:start_threshold=-40dB:stop_periods=-1:stop_duration=0.14:stop_threshold=-40dB:stop_silence=0.14,"
+           f"atempo={TEMPO}", fin)
+        dd = dur(fin); lines.append({**l, "start": round(t, 3), "dur": round(dd, 3)}); t += dd + GAP
+        print(f"  voice {i:2d} {l['scene']:9s} {dd:5.2f}s ({time.time()-t0:.0f}s)", flush=True)
+    total = round(t + TAIL, 3)
+    tl = {"total": total, "lines": lines}
+    json.dump(tl, open(f"{out}/timeline.json", "w"), ensure_ascii=False, indent=1)
+    ins, filt = [], []
+    for i, l in enumerate(lines):
+        ins += ["-i", f"{out}/line_{i:02d}.wav"]; ms = int(l["start"] * 1000)
+        filt.append(f"[{i}:a]aresample=48000,adelay={ms}|{ms}[a{i}]")
+    filt.append("".join(f"[a{i}]" for i in range(len(lines))) + f"amix=inputs={len(lines)}:normalize=0,apad,atrim=0:{total:.3f}[out]")
+    sh("ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(filt), "-map", "[out]", "-ac", "2", f"{out}/voice.wav")
+    return tl
+
+def mix(tl, out):
+    T = tl["total"]; starts = [l["start"] for l in tl["lines"]][1:]
+    pad = ("aevalsrc='0.20*sin(2*PI*110*t)+0.14*sin(2*PI*164.81*t)*(0.6+0.4*sin(2*PI*0.11*t))"
+           "+0.12*sin(2*PI*220*t)*(0.6+0.4*sin(2*PI*0.07*t+1))+0.08*sin(2*PI*261.63*t)*(0.5+0.5*sin(2*PI*0.05*t))"
+           f"+0.05*sin(2*PI*329.63*t)*(0.5+0.5*sin(2*PI*0.13*t+2))':s=48000:d={T}")
+    sh("ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", pad, "-af", f"lowpass=f=900,volume=0.22,afade=t=in:d=1.5,afade=t=out:st={T-2}:d=2", "-ac", "2", f"{out}/pad.wav")
+    ins, filt, lab = ["-i", f"{out}/voice.wav", "-i", f"{out}/pad.wav"], [], []
+    for i, s in enumerate(starts):
+        ins += ["-i", f"{ENGINE}/whoosh.wav"]; ms = int(max(0, s - 0.25) * 1000); filt.append(f"[{i+2}:a]adelay={ms}|{ms}[w{i}]"); lab.append(f"[w{i}]")
+    filt.append("[1:a][0:a]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[padd]")
+    filt.append(f"[0:a][padd]{''.join(lab)}amix=inputs={2+len(lab)}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]")
+    sh("ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(filt), "-map", "[out]", "-ar", "48000", f"{out}/mix.wav")
+    sh("ffmpeg", "-y", "-v", "error", "-i", f"{out}/video_noaudio.mp4", "-i", f"{out}/mix.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+       "-shortest", "-movflags", "+faststart", f"{out}/reel.mp4")
+
+def main():
+    path = os.path.abspath(sys.argv[1]); out = os.path.dirname(path); stills = "--stills" in sys.argv
+    reel = json.load(open(path)); validate(reel)
+    build = os.path.join(out, "build"); os.makedirs(build, exist_ok=True)
+    tlp = os.path.join(build, "timeline.json")
+    if stills and os.path.exists(tlp): tl = json.load(open(tlp))
+    elif stills:  # rough timing without voice, for a quick visual check
+        t, lines = LEAD, []
+        for l in reel["lines"]:
+            dd = max(2.5, len(l["cap"].split()) * 0.32); lines.append({**l, "start": t, "dur": dd}); t += dd + GAP
+        tl = {"total": t + TAIL, "lines": lines}; json.dump(tl, open(tlp, "w"), ensure_ascii=False)
+    else: tl = voice(reel, build)
+    sh("node", f"{ENGINE}/capture.js", path, tlp, build, *(["stills"] if stills else []))
+    if stills: print("stills in", build); return
+    mix(tl, build)
+    os.replace(f"{build}/reel.mp4", f"{out}/reel.mp4"); os.replace(f"{build}/cover.jpg", f"{out}/cover.jpg")
+    print(f"DONE {out}/reel.mp4 ({dur(out + '/reel.mp4'):.1f}s) + cover.jpg")
+
+if __name__ == "__main__": main()
