@@ -58,7 +58,8 @@ Follow README.md exactly (spec, scenes, tts rules). Shape of a good script:
   before/after, terminal for the bug, servers for capacity). Vary them; avoid three bigtext in a row.
 - `title` under about 26 characters. Cover: `top` (context), `big` (2-5 word hook question or
   claim), `bottom` (short), strong color.
-- Caption: hook first line, 2-4 short lines of the story, CTA. Hashtags 3-5 (Instagram caps them at 5), specific.
+- Caption: hook first line, 2-4 short lines of the story, CTA. Hashtags are required on every Reel: exactly 5 (Instagram caps them at 5): 2 topic tags (e.g. #SystemDesign,
+  #LoadTesting), 1 company/domain tag, 2 audience tags (e.g. #TechIndia, #DevLife). The build rejects a reel without them.
 - Everything is faceless: animated scenes and voiceover only. Never add photos or video of Pratham.
 
 ## 4. Build and check

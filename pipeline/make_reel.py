@@ -19,6 +19,9 @@ def validate(reel):
     errs = []
     for k in ("title", "lines", "caption", "cover"):
         if k not in reel: errs.append(f"missing '{k}'")
+    tags = reel.get("hashtags", [])
+    if not 3 <= len(tags) <= 5 or not all(re.fullmatch(r"#\w+", t) for t in tags):
+        errs.append(f"hashtags must be 3-5 entries like '#SystemDesign', got {tags!r}")
     for i, l in enumerate(reel.get("lines", [])):
         if l.get("scene") not in SCENES: errs.append(f"line {i}: unknown scene {l.get('scene')!r}")
         if re.search(r"[A-Za-z]", l.get("tts", "")): errs.append(f"line {i}: tts must be pure Devanagari (English words spelled phonetically), found Latin letters: {l['tts']!r}")
