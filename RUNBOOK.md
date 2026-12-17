@@ -81,13 +81,13 @@ This posts publicly under Pratham's name with no human review, so accuracy beats
 
 ## 2b. Privacy rule (non-negotiable, Pratham asked for this)
 
-Pratham does not review posts before they go live. Never put any of his personal details
-anywhere in a Reel: voiceover (`tts`), on-screen text (`cap`, scene params, terminal lines),
-cover, title, caption, hashtags or first/pinned comment. That means no real full name (or
-first name as a statement like "Main Pratham"), employer or past employers, college, city or
-area, address, phone, email, family, relationships, salary or money, health, and no other facts
-from his own life (his job title, experience level, what he builds at work, tools he personally
-used, where he lives). The handle `@pratham.env` / `pratham.env` is fine.
+Pratham does not review posts before they go live. **Allowed:** his first name "Pratham"
+(as in the username) and his city (Mumbai), and the handle `@pratham.env`. **Never** put any
+other personal detail anywhere in a Reel: voiceover (`tts`), on-screen text (`cap`, scene params,
+terminal lines), cover, title, caption, hashtags or first/pinned comment. That means no surname or
+full name, no "fresher" or any experience-level label, no employer or past employers, college,
+address or area, phone, email, family, relationships, salary or money, health, and no other facts
+from his own life (what he builds at work, tools he personally used, his routine).
 The build's `privacy_errors` check catches the obvious ones; you are responsible for the rest.
 Before scheduling (step 6), reread the final reel.json, the cover image and the post text one
 more time against this rule. If anything personal is there, fix it and rebuild; never post it.

@@ -44,9 +44,9 @@ in captions; at most 2 emojis in the caption, none in the middle of a sentence.
 
 ## 2b. Personal details (hard rule)
 
-None of Pratham's personal details in any text, voice, visual, caption, hashtag or comment:
-name, employer, college, city, address, phone, email, family, salary/money, health, or any
-other fact from his life. Only the handle pratham.env. Full rule in RUNBOOK step 2b; the build
+Only his first name "Pratham", his city and the handle pratham.env may appear. Nothing else
+personal: no surname, no "fresher" label, employer, college, address, phone, email, family,
+salary/money, health, or other facts from his life. Full rule in RUNBOOK step 2b; the build
 checks the obvious cases (`privacy_errors` in make_reel.py).
 
 ## 3. What to do instead

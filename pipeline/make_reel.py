@@ -63,10 +63,10 @@ def slop_errors(reel, reel_path=None):
             if shared: errs.append(f"reuses phrase {sorted(shared)[0]!r} from {os.path.basename(os.path.dirname(other))}; write it fresh")
     return errs
 
-# --- Privacy lint (Pratham's personal details never appear; see RUNBOOK "Privacy") ---
+# --- Privacy lint (see RUNBOOK step 2b) ---
 PRIVACY_RULES = [
-    r"(?<![@\w.])pratham(?!\.env)", r"\bsadana\b", "\u092a\u094d\u0930\u0925\u092e",   # name (Roman, Devanagari)
-    r"\bmumbai\b|\bbombay\b|\u092e\u0941\u0902\u092c\u0908", r"\bfresher\b|\u092b\u093c?\u094d\u0930\u0947\u0936\u0930",
+    # First name "Pratham" and his city are allowed (his choice, 17 Dec 2026); surname is not.
+    r"\bsadana\b", r"\bfresher\b|\u092b\u093c?\u094d\u0930\u0947\u0936\u0930",
     r"[\w.+-]+@[\w-]+\.[\w.]+", r"(?:\+91[\s-]?)?\b[6-9]\d{9}\b",
     r"\b(salary|ctc|lpa|in-hand)\b",
     r"\b(meri|mera|mere|my)\s+(company|office|job|college|salary|manager|boss|team lead|mummy|papa|family|ghar|gf|bf|wife|husband|beti|beta)\b",
