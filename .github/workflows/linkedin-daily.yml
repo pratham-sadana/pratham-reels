@@ -1,0 +1,59 @@
+# Posts today's queued LinkedIn post (linkedin/queue/<date>.md) to Pratham's profile.
+# Setup: linkedin/SETUP.md. Does not touch the Instagram Reel pipeline.
+name: LinkedIn daily post
+
+on:
+  schedule:
+    - cron: "0 3 * * *"   # 03:00 UTC = 8:30 AM IST (GitHub can start scheduled runs a few minutes late)
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Date to post, YYYY-MM-DD (empty = today in IST)"
+        required: false
+        default: ""
+      dry_run:
+        description: "Check the post and show the request without posting"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: linkedin-daily
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Post to LinkedIn
+        env:
+          LINKEDIN_ACCESS_TOKEN: ${{ secrets.LINKEDIN_ACCESS_TOKEN }}
+          LINKEDIN_PERSON_URN: ${{ secrets.LINKEDIN_PERSON_URN }}
+          LINKEDIN_VERSION: ${{ vars.LINKEDIN_VERSION }}
+          LINKEDIN_TOKEN_DATE: ${{ vars.LINKEDIN_TOKEN_DATE }}
+          INPUT_DATE: ${{ github.event.inputs.date }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+        run: |
+          args=()
+          if [ -n "$INPUT_DATE" ]; then args+=(--date "$INPUT_DATE"); fi
+          if [ "$INPUT_DRY_RUN" = "true" ]; then args+=(--dry-run); fi
+          python3 linkedin/post.py "${args[@]}"
+
+      - name: Record what was posted
+        if: github.event.inputs.dry_run != 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A linkedin
+          if git diff --cached --quiet; then echo "Nothing to record."; exit 0; fi
+          git commit -m "LinkedIn: mark post as published"
+          for i in 1 2 3; do
+            git pull --rebase origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && exit 0
+            sleep 5
+          done
+          echo "::error::Posted to LinkedIn but could not push the record. Move the file to linkedin/posted/ by hand so it is not posted twice."
+          exit 1

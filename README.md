@@ -15,6 +15,8 @@ environment's network secret for huggingface.co, so run with `HF_TOKEN=hf_proxyi
 
 The daily procedure is in [RUNBOOK.md](RUNBOOK.md). Posted topics are in `history.json`.
 
+The separate daily LinkedIn text post lives in [linkedin/](linkedin/README.md) (setup: [linkedin/SETUP.md](linkedin/SETUP.md)).
+
 ## reel.json
 
 ```jsonc
