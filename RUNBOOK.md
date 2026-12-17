@@ -115,6 +115,46 @@ Follow README.md exactly (spec, scenes, tts rules). Shape of a good script:
   #LoadTesting), 1 company/domain tag, 2 audience tags (e.g. #TechIndia, #DevLife). The build rejects a reel without them.
 - Everything is faceless: animated scenes and voiceover only. Never add photos or video of Pratham.
 
+## 3a. Hook review (every run, right after the script is written)
+
+Pratham asked for this: the hook decides whether anyone watches, so it gets its own review before
+the slop review, the voice and the build. The hook is line 1 (`lines[0]`): its spoken `tts`, its
+on-screen `cap`, its scene, and the cover, which must sell the same hook.
+
+1. Write the payoff (last line) first if you have not, then judge the current hook against every
+   check below. Note each check that fails.
+   - **Specific:** names the subject (company, bug, tool, date or number) in the first ~6 words.
+     A viewer who stops after 2 seconds knows what the video is about.
+   - **Open loop:** carries curiosity or conflict (the surprising number, the moment of failure,
+     the irony), not a promise ("is video mein...") and not a question to the audience.
+   - **Lands fast:** at most 16 words in `cap` (the build enforces this), and the key fact is in the
+     first clause, not the end of the sentence.
+   - **Shows it:** line 1's scene puts the subject on screen at once (counter, graph, terminal,
+     servers...), not a decorative bigtext.
+   - **Sounds like him:** natural Hinglish a dev says to a friend over chai (creator-dna).
+     No robotic opener, no greeting, no slop from NO_SLOP.md.
+   - **Honest:** the video pays it off with a sourced fact; no clickbait lie, no inflated number.
+   - **Rules:** no claim that Pratham used or tried anything (the creator-dna examples with
+     "maine..." do not apply on this account), nothing from the Privacy rule (step 2b).
+2. Write **3 alternative hooks** that each take a different angle (the number, the failure moment,
+   the irony, the viewer's own bug). Each must pass every check above.
+3. Pick the strongest of the 4 (original + 3). If the original failed any check, it cannot win;
+   rewrite line 1 (`cap` and `tts`), and if needed its scene. Then make line 2 and the cover
+   follow the chosen hook: `cover.big` is the hook's core in 2-6 words and must make the same
+   claim or question, not a different tease.
+4. Record it in reel.json (the build refuses a reel without it, and runs the privacy check on it):
+   ```
+   "hook_review": {
+     "original": "<first hook you wrote>",
+     "failed": ["<check that failed>", ...],      // [] if none
+     "alternatives": ["<alt 1>", "<alt 2>", "<alt 3>"],
+     "chosen": "<exactly lines[0].cap>",
+     "verdict": "kept" | "rewritten",
+     "why": "<one line: why this hook beat the others>"
+   }
+   ```
+   Add `"hook"` (the chosen line) to the history.json entry too.
+
 ## 3b. Slop review (before building)
 
 Read NO_SLOP.md in full. Then reread your reel.json line by line against it: banned words,
@@ -133,19 +173,23 @@ HF_TOKEN=hf_proxyinjected python3 pipeline/make_reel.py reels/<dir>/reel.json --
 ```
 Make a contact sheet and look at it with Read:
 `ffmpeg -y -v error -pattern_type glob -i 'reels/<dir>/build/still_*.jpg' -vf "scale=300:533,tile=6x2" -frames:v 1 /tmp/sheet.jpg`
-Also Read `reels/<dir>/build/cover.jpg`. Fix overlapping or cut-off text, empty scenes, or a
-wrong-looking graph, then:
+Also Read `reels/<dir>/build/cover.jpg`: it is the Reel's cover on Instagram. Check that its
+`big` line says the chosen hook, the text is readable and not cut off, and nothing personal is on
+it (step 2b). Fix overlapping or cut-off text, empty scenes, or a wrong-looking graph, then:
 ```
 rm reels/<dir>/build/timeline.json
 HF_TOKEN=hf_proxyinjected python3 pipeline/make_reel.py reels/<dir>/reel.json
 ```
 Takes about 10 minutes. Duration must be 45-80 s; if longer, cut lines and rebuild.
+The build stops if `cover.jpg` is missing, blank or not 1080x1920 (`check_cover_file`). Never
+schedule without it. In `build/timeline.json`, line 0 should be under about 4.5 s; if it is
+longer, the hook is too slow: shorten it (step 3a still applies) and rebuild.
 
 ## 5. Publish the files
 
 GitHub releases are not allowed from these sessions; media goes on the `media` branch instead.
 
-1. Commit `reels/<dir>/reel.json` and the updated `history.json` (append {date, slug, topic, company})
+1. Commit `reels/<dir>/reel.json` and the updated `history.json` (append {date, slug, topic, company, series, episode, hook})
    to `main` and push.
 2. Put the media on the `media` branch (an orphan branch holding only `<dir>/reel.mp4` and `<dir>/cover.jpg`):
 ```
@@ -155,12 +199,17 @@ mkdir -p /tmp/media/<dir> && cp reels/<dir>/reel.mp4 reels/<dir>/cover.jpg /tmp/
 git -C /tmp/media add -A && git -C /tmp/media commit -m "Add <dir> media" && git -C /tmp/media push origin media
 ```
 3. Public URLs: `https://raw.githubusercontent.com/pratham-sadana/pratham-reels/media/<dir>/reel.mp4` and `.../cover.jpg`.
-   Check both return 200 with `curl -sIL -o /dev/null -w "%{http_code}"`. Metricool copies them into its own storage.
+   Check both return 200 with `curl -sIL -o /dev/null -w "%{http_code}"`, and that cover.jpg's
+   `content-type` is `image/jpeg` (`curl -sIL <url> | grep -i content-type`; raw.githubusercontent
+   may need up to a minute after the push). Metricool copies them into its own storage.
 
 ## 6. Post to Instagram via Metricool
 
 0. Privacy gate: reread the final reel.json, `reels/<dir>/cover.jpg` (Read it) and the exact post
    text against step 2b. Anything personal: stop, fix, rebuild.
+   **Cover gate (no cover, no schedule):** the cover.jpg raw URL returned 200 as an image in
+   step 5.3 and it is the cover you Read. If it is missing or does not load after one retry,
+   do not call `createScheduledPost`; end with the ⚠️ message ("cover missing").
 1. `getBrandSettings` → the brand labelled `pratham.env` (blogId; timezone Asia/Calcutta).
 2. `getScheduledPosts` for today again (Asia/Calcutta). If an Instagram post appeared since the
    step 0 check, stop and report it with the ⏭️ message instead of posting a second one.
@@ -169,7 +218,8 @@ git -C /tmp/media add -A && git -C /tmp/media commit -m "Add <dir> media" && git
 4. `createScheduledPost` with:
    - providers `[{"network": "instagram"}]`, `autoPublish: true`, `draft: false`
    - `text`: caption + blank line + hashtags
-   - `media`: [reel.mp4 raw URL], `videoThumbnailUrl`: cover.jpg raw URL, brand blogId 7239029
+   - `media`: [reel.mp4 raw URL], `videoThumbnailUrl`: cover.jpg raw URL (required, this is the
+     Reel cover), brand blogId 7239029
    - `instagramData`: `{"type": "REEL", "showReelOnFeed": true, "isAiGenerated": true}`
      (voice and visuals are AI-generated; keep the disclosure on)
    - `publicationDate`: {dateTime, timezone: "Asia/Calcutta"}
@@ -186,15 +236,22 @@ git -C /tmp/media add -A && git -C /tmp/media commit -m "Add <dir> media" && git
    - `text` (the Short's description): the Instagram caption, blank line, the hashtags plus `#Shorts`.
    If YouTube is not connected, skip this silently. If only the YouTube call fails, keep the
    Instagram post and say so in the final message.
-6. Confirm with `getScheduledPosts` that each post is there.
+6. Confirm with `getScheduledPosts` that each post is there, and that the Instagram post has a
+   `videoThumbnailUrl` (Metricool rewrites it to a static.metricool.com address; any non-empty
+   value is fine). If it is empty, `updateScheduledPost` once (send the whole post as
+   `getScheduledPosts` returned it, changing only that field) with the cover.jpg raw URL as
+   `videoThumbnailUrl` and check again. If it is still empty, `updateScheduledPost` with
+   `draft: true` so it cannot go live without a cover, and end with the ⚠️ message
+   ("cover didn't attach, the Reel is held as a draft in Metricool").
 
 If any step fails, retry once, then stop and report. Never post a reel that failed the fact rules
 or the visual check.
 
 ## 7. Final message (becomes the notification)
 
-On success, two or three lines only:
-`✅ Reel scheduled: <series name> Ep <n>, "<title>" · goes live <HH:MM> IST on Instagram @pratham.env (+ YouTube Shorts, if scheduled) · <plannerUrl>`
+On success, three or four lines only:
+`✅ Reel scheduled: <series name> Ep <n>, "<title>" · goes live <HH:MM> IST on Instagram @pratham.env with its cover (+ YouTube Shorts, if scheduled) · <plannerUrl>`
+`🎣 Hook: "<chosen hook>" (<kept, passed review | rewritten: <the check the first one failed>>)`
 plus one line on the topic and the main source.
 
 On failure: `⚠️ Today's reel was not posted:` and the reason in one line, and what Pratham can do.

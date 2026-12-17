@@ -33,6 +33,8 @@ The separate daily LinkedIn text post lives in [linkedin/](linkedin/README.md) (
       "cap": "2019. India vs New Zealand, ..." }          // on-screen caption: Roman Hinglish
   ],
   "caption": "Instagram caption, hook first line, CTA at the end",
+  "hook_review": { "original": "...", "failed": [], "alternatives": ["...", "...", "..."],
+                   "chosen": "<exactly lines[0].cap>", "verdict": "kept", "why": "..." },  // RUNBOOK 3a; required
   "hashtags": ["#SystemDesign", "..."],
   "sources": ["https://primary-source"]
 }

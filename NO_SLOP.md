@@ -60,6 +60,7 @@ checks the obvious cases (`privacy_errors` in make_reel.py).
 - Read every `cap` aloud. If you would not say it in a voice note, rewrite it.
 - Hooks: start with the most surprising concrete fact or the moment of failure, not a question
   to the audience and not a promise ("is video mein...").
+  Every hook goes through the hook review in RUNBOOK step 3a (3 alternatives, best one wins).
 - CTAs: a specific question about the viewer's own work ("tumhare app mein rate limit hai?"),
   different every day.
 

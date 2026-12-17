@@ -81,12 +81,56 @@ def privacy_errors(reel):
     texts += [("caption", reel.get("caption", "")), ("title", reel.get("title", "")),
               ("tag", reel.get("tag", "")), ("hashtags", " ".join(reel.get("hashtags", []))),
               ("cover", json.dumps(reel.get("cover", {}), ensure_ascii=False)),
-              ("first comment", reel.get("first_comment", ""))]
+              ("first comment", reel.get("first_comment", "")),
+              ("hook_review", json.dumps(reel.get("hook_review", {}), ensure_ascii=False))]
     for where, t in texts:
         for pat in PRIVACY_RULES:
             m = re.search(pat, t, re.I)
             if m: errs.append(f"{where}: personal detail {m.group(0)!r}; Pratham's personal details never go in a Reel")
     return errs
+
+# --- Hook review and cover (see RUNBOOK steps 3a and 4) ---
+HOOK_MAX_WORDS = 16       # line 1 must land fast; the first ~6 words carry the subject
+COVER_BIG_WORDS = (2, 6)  # cover "big" line: a 2-6 word hook
+
+def hook_errors(reel):
+    errs, hr = [], reel.get("hook_review")
+    lines = reel.get("lines", [])
+    first = lines[0].get("cap", "").strip() if lines else ""
+    if not isinstance(hr, dict):
+        return ["missing 'hook_review' (RUNBOOK step 3a): review the hook before building"]
+    alts = hr.get("alternatives", [])
+    if not (isinstance(alts, list) and len(alts) >= 3 and all(isinstance(a, str) and a.strip() for a in alts)):
+        errs.append("hook_review.alternatives: write at least 3 alternative hooks")
+    if hr.get("verdict") not in ("kept", "rewritten"):
+        errs.append("hook_review.verdict must be 'kept' or 'rewritten'")
+    if not str(hr.get("why", "")).strip():
+        errs.append("hook_review.why: say in one line why the chosen hook beat the others")
+    if str(hr.get("chosen", "")).strip() != first:
+        errs.append("hook_review.chosen must be exactly line 0's cap (the hook that ships)")
+    if len(first.split()) > HOOK_MAX_WORDS:
+        errs.append(f"line 0 (hook) has {len(first.split())} words; keep it to {HOOK_MAX_WORDS} or fewer")
+    if lines and re.match(r"\s*(hi|hello|hey|namaste|doston|guys)\b", first, re.I):
+        errs.append("line 0 (hook) opens with a greeting; open on the fact or the moment")
+    return errs
+
+def cover_errors(reel):
+    errs, cv = [], reel.get("cover", {})
+    for k in ("top", "big", "bottom"):
+        if not isinstance(cv.get(k), str) or not cv.get(k).strip():
+            errs.append(f"cover.{k} is empty; every Reel needs a full cover")
+    n = len(str(cv.get("big", "")).split())
+    if cv.get("big") and not COVER_BIG_WORDS[0] <= n <= COVER_BIG_WORDS[1]:
+        errs.append(f"cover.big has {n} words; use {COVER_BIG_WORDS[0]}-{COVER_BIG_WORDS[1]}")
+    return errs
+
+def check_cover_file(p):
+    """No cover, no Reel: the file must exist, be a 1080x1920 JPEG and not be blank."""
+    if not os.path.exists(p): sys.exit(f"cover check failed: {p} was not written")
+    if os.path.getsize(p) < 20000: sys.exit(f"cover check failed: {p} is only {os.path.getsize(p)} bytes (blank?)")
+    wh = subprocess.check_output(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                                  "stream=codec_name,width,height", "-of", "csv=p=0", p]).decode().strip()
+    if wh != "mjpeg,1080,1920": sys.exit(f"cover check failed: {p} is {wh!r}, expected mjpeg,1080,1920")
 
 def validate(reel, reel_path=None):
     errs = []
@@ -102,6 +146,8 @@ def validate(reel, reel_path=None):
         if not l.get("cap"): errs.append(f"line {i}: missing cap")
     errs += slop_errors(reel, reel_path)
     errs += privacy_errors(reel)
+    errs += hook_errors(reel)
+    errs += cover_errors(reel)
     if errs: sys.exit("reel.json invalid:\n  " + "\n  ".join(errs))
 
 def voice(reel, out):
@@ -171,9 +217,11 @@ def main():
         tl = {"total": t + TAIL, "lines": lines}; json.dump(tl, open(tlp, "w"), ensure_ascii=False)
     else: tl = voice(reel, build)
     sh("node", f"{ENGINE}/capture.js", path, tlp, build, *(["stills"] if stills else []))
+    check_cover_file(f"{build}/cover.jpg")
     if stills: print("stills in", build); return
     mix(tl, build)
     os.replace(f"{build}/reel.mp4", f"{out}/reel.mp4"); os.replace(f"{build}/cover.jpg", f"{out}/cover.jpg")
+    check_cover_file(f"{out}/cover.jpg")
     print(f"DONE {out}/reel.mp4 ({dur(out + '/reel.mp4'):.1f}s) + cover.jpg")
 
 if __name__ == "__main__": main()
