@@ -63,6 +63,31 @@ def slop_errors(reel, reel_path=None):
             if shared: errs.append(f"reuses phrase {sorted(shared)[0]!r} from {os.path.basename(os.path.dirname(other))}; write it fresh")
     return errs
 
+# --- Privacy lint (Pratham's personal details never appear; see RUNBOOK "Privacy") ---
+PRIVACY_RULES = [
+    r"(?<![@\w.])pratham(?!\.env)", r"\bsadana\b", "\u092a\u094d\u0930\u0925\u092e",   # name (Roman, Devanagari)
+    r"\bmumbai\b|\bbombay\b|\u092e\u0941\u0902\u092c\u0908", r"\bfresher\b|\u092b\u093c?\u094d\u0930\u0947\u0936\u0930",
+    r"[\w.+-]+@[\w-]+\.[\w.]+", r"(?:\+91[\s-]?)?\b[6-9]\d{9}\b",
+    r"\b(salary|ctc|lpa|in-hand)\b",
+    r"\b(meri|mera|mere|my)\s+(company|office|job|college|salary|manager|boss|team lead|mummy|papa|family|ghar|gf|bf|wife|husband|beti|beta)\b",
+    r"\bmaine\s+(sach mein\s+)?(try|use)\s+ki", r"\bi (tried|use|used)\b",
+]
+
+def privacy_errors(reel):
+    errs, texts = [], []
+    for i, l in enumerate(reel.get("lines", [])):
+        texts += [(f"line {i} cap", l.get("cap", "")), (f"line {i} tts", l.get("tts", "")),
+                  (f"line {i} visuals", json.dumps(l.get("params", {}), ensure_ascii=False))]
+    texts += [("caption", reel.get("caption", "")), ("title", reel.get("title", "")),
+              ("tag", reel.get("tag", "")), ("hashtags", " ".join(reel.get("hashtags", []))),
+              ("cover", json.dumps(reel.get("cover", {}), ensure_ascii=False)),
+              ("first comment", reel.get("first_comment", ""))]
+    for where, t in texts:
+        for pat in PRIVACY_RULES:
+            m = re.search(pat, t, re.I)
+            if m: errs.append(f"{where}: personal detail {m.group(0)!r}; Pratham's personal details never go in a Reel")
+    return errs
+
 def validate(reel, reel_path=None):
     errs = []
     for k in ("title", "lines", "caption", "cover"):
@@ -76,6 +101,7 @@ def validate(reel, reel_path=None):
         if re.search(r"[0-9]", l.get("tts", "")): errs.append(f"line {i}: tts must spell numbers as words, found digits")
         if not l.get("cap"): errs.append(f"line {i}: missing cap")
     errs += slop_errors(reel, reel_path)
+    errs += privacy_errors(reel)
     if errs: sys.exit("reel.json invalid:\n  " + "\n  ".join(errs))
 
 def voice(reel, out):

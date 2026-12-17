@@ -75,9 +75,22 @@ This posts publicly under Pratham's name with no human review, so accuracy beats
   reputable sources that agree.
 - If a number cannot be confirmed, leave it out or say it without the number. Never invent,
   round up, or "dramatise" a figure. No made-up quotes.
-- Never claim things about Pratham's own life or projects ("mera app crash hua") unless the
-  prompt says so. Use "humare side projects" / "tum" instead.
+- Never claim things about Pratham's own life or projects ("mera app crash hua").
+  Use "humare side projects" / "tum" instead. See the Privacy rule below.
 - Put the sources in `reel.json` → `sources`.
+
+## 2b. Privacy rule (non-negotiable, Pratham asked for this)
+
+Pratham does not review posts before they go live. Never put any of his personal details
+anywhere in a Reel: voiceover (`tts`), on-screen text (`cap`, scene params, terminal lines),
+cover, title, caption, hashtags or first/pinned comment. That means no real full name (or
+first name as a statement like "Main Pratham"), employer or past employers, college, city or
+area, address, phone, email, family, relationships, salary or money, health, and no other facts
+from his own life (his job title, experience level, what he builds at work, tools he personally
+used, where he lives). The handle `@pratham.env` / `pratham.env` is fine.
+The build's `privacy_errors` check catches the obvious ones; you are responsible for the rest.
+Before scheduling (step 6), reread the final reel.json, the cover image and the post text one
+more time against this rule. If anything personal is there, fix it and rebuild; never post it.
 
 ## 3. Write `reels/<YYYY-MM-DD>-<slug>/reel.json`
 
@@ -107,7 +120,7 @@ Follow README.md exactly (spec, scenes, tts rules). Shape of a good script:
 Read NO_SLOP.md in full. Then reread your reel.json line by line against it: banned words,
 the structure limits (negative contrast, three-fragment openers, self-answered questions, rule
 of three, signposted lessons, stakes inflation, vague attributions, recap endings), the voice
-rules and the visuals rules. Rewrite anything that matches. Read each `cap` as if saying it in a
+rules and the visuals rules, and the Privacy rule (step 2b). Rewrite anything that matches. Read each `cap` as if saying it in a
 voice note to a dev friend; if it sounds like a template, rewrite it. The build also runs an
 automatic check (`slop_errors` in make_reel.py) and refuses banned phrases, em dashes, more than
 one self-answered question, more than 2 caption emojis, and any 5-word phrase reused from an
@@ -146,6 +159,8 @@ git -C /tmp/media add -A && git -C /tmp/media commit -m "Add <dir> media" && git
 
 ## 6. Post to Instagram via Metricool
 
+0. Privacy gate: reread the final reel.json, `reels/<dir>/cover.jpg` (Read it) and the exact post
+   text against step 2b. Anything personal: stop, fix, rebuild.
 1. `getBrandSettings` → the brand labelled `pratham.env` (blogId; timezone Asia/Calcutta).
 2. `getScheduledPosts` for today again (Asia/Calcutta). If an Instagram post appeared since the
    step 0 check, stop and report it with the ⏭️ message instead of posting a second one.

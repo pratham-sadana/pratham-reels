@@ -42,6 +42,13 @@ in captions; at most 2 emojis in the caption, none in the middle of a sentence.
 - **Repeating our own jokes**: no 5+ word phrase reused from an earlier Reel (the build checks
   history). Example lines in RUNBOOK are illustrations of the *tone*, never text to copy.
 
+## 2b. Personal details (hard rule)
+
+None of Pratham's personal details in any text, voice, visual, caption, hashtag or comment:
+name, employer, college, city, address, phone, email, family, salary/money, health, or any
+other fact from his life. Only the handle pratham.env. Full rule in RUNBOOK step 2b; the build
+checks the obvious cases (`privacy_errors` in make_reel.py).
+
 ## 3. What to do instead
 
 - Write the way Pratham talks to a dev friend: specific nouns, real numbers, a concrete moment

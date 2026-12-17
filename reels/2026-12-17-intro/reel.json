@@ -1,239 +1,239 @@
 {
- "date": "2026-12-17",
- "tag": "HELLO WORLD",
- "title": "pratham.env",
- "handle": "@pratham.env",
- "cover": {
-  "top": "Ye account meri",
-  "big": ".env file hai",
-  "bottom": "pehla secret: meri shakal 🤫",
-  "color": "cyan",
-  "visual": "server"
- },
- "lines": [
-  {
-   "scene": "terminal",
-   "params": {
-    "title": ".env",
-    "lines": [
-     "# har project mein ek hoti hai",
-     "DB_PASSWORD=••••••••",
-     "API_KEY=••••••••••••",
-     "JWT_SECRET=••••••"
-    ]
-   },
-   "tts": "हर डेवलपर के पास एक डॉट ई एन वी फ़ाइल होती है.",
-   "cap": "Har developer ke paas ek .env file hoti hai."
+  "date": "2026-12-17",
+  "tag": "HELLO WORLD",
+  "title": "pratham.env",
+  "handle": "@pratham.env",
+  "cover": {
+    "top": "Ye account meri",
+    "big": ".env file hai",
+    "bottom": "pehla secret: meri shakal 🤫",
+    "color": "cyan",
+    "visual": "server"
   },
-  {
-   "scene": "bigtext",
-   "params": {
-    "top": ".env",
-    "big": "= secrets",
-    "color": "yellow"
-   },
-   "tts": "सारे सीक्रेट्स उसमें.",
-   "cap": "Saare secrets usmein."
-  },
-  {
-   "scene": "bigtext",
-   "params": {
-    "top": "ye account =",
-    "big": "pratham.env",
-    "color": "cyan"
-   },
-   "tts": "ये अकाउंट मेरी डॉट ई एन वी फ़ाइल है.",
-   "cap": "Ye account meri .env file hai."
-  },
-  {
-   "scene": "terminal",
-   "params": {
-    "title": "pratham.env",
-    "lines": [
-     "NAME=Pratham",
-     "CITY=Mumbai",
-     "ROLE=Software & AI Engineer",
-     "! FACE=hidden"
-    ]
-   },
-   "tts": "और पहला सीक्रेट? मेरी शक्ल.",
-   "cap": "Aur pehla secret? Meri shakal."
-  },
-  {
-   "scene": "counter",
-   "params": {
-    "to": 10000,
-    "format": "plain",
-    "badge": "FACE_REVEAL_AT",
-    "badgeColor": "purple",
-    "sub": "followers",
-    "label": "tab tak sirf kaam dikhega"
-   },
-   "tts": "दस के तक फ़ेस नहीं दिखाऊँगा. पहले काम दिखेगा.",
-   "cap": "10k tak face nahi dikhaunga. Pehle kaam dikhega."
-  },
-  {
-   "scene": "bigtext",
-   "params": {
-    "top": "Main Pratham",
-    "big": "Software & AI Engineer",
-    "bottom": "Mumbai · fresher",
-    "color": "cyan"
-   },
-   "tts": "मैं प्रथम. मुंबई में सॉफ़्टवेयर और ए आई इंजीनियर. फ़्रेशर.",
-   "cap": "Main Pratham. Mumbai mein Software aur AI Engineer. Fresher."
-  },
-  {
-   "scene": "terminal",
-   "params": {
-    "title": "zsh",
-    "lines": [
-     "$ git push origin main",
-     "$ npm run deploy",
-     "! Deploy to production? (y/n)",
-     "$ ...ek baar aur soch leta hoon"
-    ]
-   },
-   "tts": "इतना फ़्रेशर, कि डिप्लॉय दबाने से पहले दो बार सोचता हूँ.",
-   "cap": "Itna fresher ki deploy dabane se pehle do baar sochta hoon."
-  },
-  {
-   "scene": "flow",
-   "params": {
-    "nodes": [
-     {
-      "name": "React · Next.js",
-      "sub": "frontend"
-     },
-     {
-      "name": "Node",
-      "sub": "API"
-     },
-     {
-      "name": "AI models",
-      "sub": "the fun part"
-     },
-     {
-      "name": "AWS",
-      "sub": "jahan sab chalta hai"
-     }
-    ],
-    "highlight": 2,
-    "highlightColor": "purple",
-    "label": "roz ka stack"
-   },
-   "tts": "दिन में रिएक्ट, नेक्स्ट जे एस, नोड और ए डब्ल्यू एस पे ए आई वाली चीज़ें बिल्ड करता हूँ.",
-   "cap": "Din mein React, Next.js, Node aur AWS pe AI wali cheezein build karta hoon."
-  },
-  {
-   "scene": "compare",
-   "params": {
-    "left": {
-     "title": "LinkedIn",
-     "value": "✓",
-     "sub": "sab kuch perfect",
-     "color": "green"
+  "lines": [
+    {
+      "scene": "terminal",
+      "params": {
+        "title": ".env",
+        "lines": [
+          "# har project mein ek hoti hai",
+          "DB_PASSWORD=••••••••",
+          "API_KEY=••••••••••••",
+          "JWT_SECRET=••••••"
+        ]
+      },
+      "tts": "हर डेवलपर के पास एक डॉट ई एन वी फ़ाइल होती है.",
+      "cap": "Har developer ke paas ek .env file hoti hai."
     },
-    "right": {
-     "title": "Yahan",
-     "value": "✕",
-     "sub": "bugs, errors, real",
-     "color": "red"
+    {
+      "scene": "bigtext",
+      "params": {
+        "top": ".env",
+        "big": "= secrets",
+        "color": "yellow"
+      },
+      "tts": "सारे सीक्रेट्स उसमें.",
+      "cap": "Saare secrets usmein."
     },
-    "label": "filter off"
-   },
-   "tts": "बट लिंक्डइन पे सब कुछ परफ़ेक्ट दिखता है. यहाँ नहीं.",
-   "cap": "But LinkedIn pe sab kuch perfect dikhta hai. Yahan nahi."
-  },
-  {
-   "scene": "list",
-   "params": {
-    "title": "Yahan milega",
-    "rows": [
-     [
-      "Dev case studies",
-      "scale · outages",
-      "good"
-     ],
-     [
-      "AI tools",
-      "sach mein tested",
-      "good"
-     ],
-     [
-      "Dev life",
-      "bina filter",
-      "good"
-     ],
-     [
-      "Tech news",
-      "chai style",
-      "good"
-     ]
-    ],
-    "stamp": "NO FILTER",
-    "stampColor": "green"
-   },
-   "tts": "यहाँ मिलेगा: रियल कंपनीज़ ने स्केल और आउटेजेस कैसे संभाले, और ए आई टूल्स जो मैंने सच में ट्राई किए.",
-   "cap": "Yahan milega: real companies ne scale aur outages kaise sambhale, aur AI tools jo maine sach mein try kiye."
-  },
-  {
-   "scene": "bigtext",
-   "params": {
-    "top": "Dev life ki galtiyan",
-    "big": "bina filter",
-    "bottom": "tech news, chai wali language mein ☕",
-    "color": "orange"
-   },
-   "tts": "डेव लाइफ़ की गलतियाँ, बिना फ़िल्टर. और टेक न्यूज़, चाय वाली लैंग्वेज में.",
-   "cap": "Dev life ki galtiyan, bina filter. Aur tech news, chai wali language mein."
-  },
-  {
-   "scene": "terminal",
-   "params": {
-    "title": "pratham.env",
-    "lines": [
-     "$ echo $DAILY_REEL",
-     "+ true",
-     "$ echo $BUGS",
-     "+ included"
-    ]
-   },
-   "tts": "रोज़ एक रील. बग्स इंक्लूडेड.",
-   "cap": "Roz ek Reel. Bugs included."
-  },
-  {
-   "scene": "bigtext",
-   "params": {
-    "top": "Rule #1",
-    "big": ".env kabhi public nahi",
-    "color": "red"
-   },
-   "tts": "डॉट ई एन वी फ़ाइल कभी पब्लिक नहीं करते.",
-   "cap": ".env file kabhi public nahi karte."
-  },
-  {
-   "scene": "end",
-   "params": {
-    "top": "Par ye wali",
-    "big": "FOLLOW=true",
-    "bottom": "",
-    "color": "green",
-    "pill": "Roz ek Reel · bugs included"
-   },
-   "tts": "पर ये वाली फ़ॉलो कर सकते हो.",
-   "cap": "Par ye wali follow kar sakte ho."
-  }
- ],
- "caption": "Main Pratham, Mumbai mein fresher Software & AI Engineer. Ye account meri .env file hai: real companies ke dev case studies (scale, outages, load), AI tools jo maine sach mein try kiye, dev life ki galtiyan, aur tech news simple language mein.\n\nFace 10k pe. Tab tak roz ek Reel. Comment mein batao, kaunsi company ka case study pehle chahiye? 👇",
- "hashtags": [
-  "#techreels",
-  "#aiengineer",
-  "#developerlife",
-  "#codinglife",
-  "#mumbai"
- ],
- "sources": [
-  "pratham.env Reel plan page (intro script)"
- ]
+    {
+      "scene": "bigtext",
+      "params": {
+        "top": "ye account =",
+        "big": "pratham.env",
+        "color": "cyan"
+      },
+      "tts": "ये अकाउंट मेरी डॉट ई एन वी फ़ाइल है.",
+      "cap": "Ye account meri .env file hai."
+    },
+    {
+      "scene": "terminal",
+      "params": {
+        "title": "pratham.env",
+        "lines": [
+          "NAME=••••••",
+          "CITY=••••••",
+          "JOB=••••••",
+          "! FACE=hidden"
+        ]
+      },
+      "tts": "और पहला सीक्रेट? मेरी शक्ल.",
+      "cap": "Aur pehla secret? Meri shakal."
+    },
+    {
+      "scene": "counter",
+      "params": {
+        "to": 10000,
+        "format": "plain",
+        "badge": "FACE_REVEAL_AT",
+        "badgeColor": "purple",
+        "sub": "followers",
+        "label": "tab tak sirf kaam dikhega"
+      },
+      "tts": "दस के तक फ़ेस नहीं दिखाऊँगा. पहले काम दिखेगा.",
+      "cap": "10k tak face nahi dikhaunga. Pehle kaam dikhega."
+    },
+    {
+      "scene": "bigtext",
+      "params": {
+        "top": "naam, shehar, company",
+        "big": "sab .env mein",
+        "bottom": "bas itna: developer hoon",
+        "color": "cyan"
+      },
+      "cap": "Baaki details bhi .env mein hi rahengi. Bas itna jaano, developer hoon.",
+      "tts": "बाकी डिटेल्स भी डॉट ई एन वी में ही रहेंगी. बस इतना जानो, डेवलपर हूँ."
+    },
+    {
+      "scene": "terminal",
+      "params": {
+        "title": "zsh",
+        "lines": [
+          "$ git push origin main",
+          "$ npm run deploy",
+          "! Deploy to production? (y/n)",
+          "$ ...ek baar aur soch leta hoon"
+        ]
+      },
+      "tts": "और हर डेवलपर जानता है, डिप्लॉय दबाने से पहले दो बार सोचना पड़ता है.",
+      "cap": "Aur har developer jaanta hai, deploy dabane se pehle do baar sochna padta hai."
+    },
+    {
+      "scene": "flow",
+      "params": {
+        "nodes": [
+          {
+            "name": "Frontend",
+            "sub": "React · Next.js"
+          },
+          {
+            "name": "Backend",
+            "sub": "Node · APIs"
+          },
+          {
+            "name": "AI",
+            "sub": "models · tools"
+          },
+          {
+            "name": "Cloud",
+            "sub": "AWS"
+          }
+        ],
+        "highlight": 2,
+        "highlightColor": "purple",
+        "label": "yahan kya cover hoga"
+      },
+      "tts": "फ़्रंटएंड, बैकएंड, ए आई और क्लाउड: सब पे बात होगी, सीधी लैंग्वेज में.",
+      "cap": "Frontend, backend, AI aur cloud: sab pe baat hogi, seedhi language mein."
+    },
+    {
+      "scene": "compare",
+      "params": {
+        "left": {
+          "title": "LinkedIn",
+          "value": "✓",
+          "sub": "sab kuch perfect",
+          "color": "green"
+        },
+        "right": {
+          "title": "Yahan",
+          "value": "✕",
+          "sub": "bugs, errors, real",
+          "color": "red"
+        },
+        "label": "filter off"
+      },
+      "tts": "बट लिंक्डइन पे सब कुछ परफ़ेक्ट दिखता है. यहाँ नहीं.",
+      "cap": "But LinkedIn pe sab kuch perfect dikhta hai. Yahan nahi."
+    },
+    {
+      "scene": "list",
+      "params": {
+        "title": "Yahan milega",
+        "rows": [
+          [
+            "Dev case studies",
+            "scale · outages",
+            "good"
+          ],
+          [
+            "AI tools",
+            "kya karte hain",
+            "good"
+          ],
+          [
+            "Dev life",
+            "bina filter",
+            "good"
+          ],
+          [
+            "Tech news",
+            "chai style",
+            "good"
+          ]
+        ],
+        "stamp": "NO FILTER",
+        "stampColor": "green"
+      },
+      "tts": "यहाँ मिलेगा: रियल कंपनीज़ ने स्केल और आउटेजेस कैसे संभाले, और ए आई टूल्स असल में क्या करते हैं.",
+      "cap": "Yahan milega: real companies ne scale aur outages kaise sambhale, aur AI tools asal mein kya karte hain."
+    },
+    {
+      "scene": "bigtext",
+      "params": {
+        "top": "Dev life ki galtiyan",
+        "big": "bina filter",
+        "bottom": "tech news, chai wali language mein ☕",
+        "color": "orange"
+      },
+      "tts": "डेव लाइफ़ की गलतियाँ, बिना फ़िल्टर. और टेक न्यूज़, चाय वाली लैंग्वेज में.",
+      "cap": "Dev life ki galtiyan, bina filter. Aur tech news, chai wali language mein."
+    },
+    {
+      "scene": "terminal",
+      "params": {
+        "title": "pratham.env",
+        "lines": [
+          "$ echo $DAILY_REEL",
+          "+ true",
+          "$ echo $BUGS",
+          "+ included"
+        ]
+      },
+      "tts": "रोज़ एक रील. बग्स इंक्लूडेड.",
+      "cap": "Roz ek Reel. Bugs included."
+    },
+    {
+      "scene": "bigtext",
+      "params": {
+        "top": "Rule #1",
+        "big": ".env kabhi public nahi",
+        "color": "red"
+      },
+      "tts": "डॉट ई एन वी फ़ाइल कभी पब्लिक नहीं करते.",
+      "cap": ".env file kabhi public nahi karte."
+    },
+    {
+      "scene": "end",
+      "params": {
+        "top": "Par ye wali",
+        "big": "FOLLOW=true",
+        "bottom": "",
+        "color": "green",
+        "pill": "Roz ek Reel · bugs included"
+      },
+      "tts": "पर ये वाली फ़ॉलो कर सकते हो.",
+      "cap": "Par ye wali follow kar sakte ho."
+    }
+  ],
+  "caption": "Har developer ki ek .env file hoti hai. Ye account meri wali hai, aur pehla secret meri shakal hai 🤫\n\nYahan milega: real companies ke scale aur outage case studies, AI tools asal mein kya karte hain, dev galtiyan, aur hafte ki tech news, seedhi language mein.\n\nFace 10k pe. Tab tak roz ek Reel. Comment mein batao, kaunsi company ka case study pehle chahiye? 👇",
+  "hashtags": [
+    "#techreels",
+    "#developerlife",
+    "#codinglife",
+    "#systemdesign",
+    "#techindia"
+  ],
+  "sources": [
+    "pratham.env Reel plan page (intro script)"
+  ]
 }
