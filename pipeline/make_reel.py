@@ -5,7 +5,7 @@
 
 Writes reel.mp4 and cover.jpg next to reel.json. See README.md for the spec.
 """
-import json, os, re, subprocess, sys, time
+import glob, json, os, re, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENGINE = os.path.join(ROOT, "engine")
@@ -15,7 +15,55 @@ SPEAKER, TEMPO, GAP, LEAD, TAIL = "Rohit", 1.18, 0.10, 0.25, 1.2
 def sh(*a, **k): return subprocess.run(list(a), check=True, **k)
 def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
 
-def validate(reel):
+
+# --- AI-slop lint (rules and sources in NO_SLOP.md) ---
+SLOP_RULES = [
+    r"\bdelv(e|es|ing)\b", r"\btapestry\b", r"\btestament\b", r"\brealm\b", r"\bparadigm\b",
+    r"\bsynergy\b", r"\bleverag(e|es|ing)\b", r"\butili[sz]e", r"\brobust\b", r"\bseamless",
+    r"\bstreamline", r"\bharness", r"\bgame[- ]?changer", r"\bunlock", r"\bunleash", r"\belevate",
+    r"\bpivotal\b", r"\bcrucial\b", r"\bfundamentally\b", r"worth noting", r"dive (in|deep|into)",
+    r"let'?s (break (it|this) down|unpack|explore)", r"here'?s the (thing|kicker)",
+    r"here'?s where it gets", r"\bthe truth is\b", r"nobody (tells|talks)", r"what nobody",
+    r"imagine a world", r"think of it as", r"at the end of the day", r"in conclusion",
+    r"in today'?s world", r"fast[- ]paced", r"buckle up", r"let that sink in", r"mind[- ]?blowing",
+    r"wait till the end", r"did you know", r"you won'?t believe",
+    r"sawaal ye hai", r"asli kahani", r"sach ye hai ki", r"koi nahi batata", r"hosh ud", r"end tak dekh",
+    r"sabse important lesson", r"moral of the story", r"\u2014", r"--", r"\u2192",
+]
+EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
+
+def slop_errors(reel, reel_path=None):
+    errs = []
+    texts = [("line %d" % i, l.get("cap", "")) for i, l in enumerate(reel.get("lines", []))]
+    texts.append(("caption", reel.get("caption", "")))
+    texts += [("cover." + k, str(v)) for k, v in reel.get("cover", {}).items() if k in ("top", "big", "bottom")]
+    texts.append(("title", reel.get("title", "")))
+    for where, t in texts:
+        for pat in SLOP_RULES:
+            m = re.search(pat, t, re.I)
+            if m: errs.append(f"{where}: AI-slop pattern {m.group(0)!r} (see NO_SLOP.md)")
+    if len(EMOJI.findall(reel.get("caption", ""))) > 2:
+        errs.append("caption: more than 2 emojis (see NO_SLOP.md)")
+    selfq = sum(len(re.findall(r"(?:^|[.!]\s)[^?.!]{1,25}\?\s+\S", l.get("cap", ""))) for l in reel.get("lines", []))
+    if selfq > 1: errs.append(f"{selfq} self-answered questions ('X? Y.'); at most 1 (see NO_SLOP.md)")
+    # no 5-word phrase reused from earlier reels
+    if reel_path:
+        here = os.path.abspath(os.path.dirname(reel_path))
+        def grams(r):
+            g = set()
+            for l in r.get("lines", []):
+                w = re.findall(r"[\w']+", l.get("cap", "").lower())
+                g |= {" ".join(w[i:i+5]) for i in range(len(w) - 4)}
+            return g
+        mine = grams(reel)
+        for other in glob.glob(os.path.join(ROOT, "reels", "*", "reel.json")):
+            if os.path.abspath(os.path.dirname(other)) == here: continue
+            try: shared = mine & grams(json.load(open(other)))
+            except Exception: continue
+            if shared: errs.append(f"reuses phrase {sorted(shared)[0]!r} from {os.path.basename(os.path.dirname(other))}; write it fresh")
+    return errs
+
+def validate(reel, reel_path=None):
     errs = []
     for k in ("title", "lines", "caption", "cover"):
         if k not in reel: errs.append(f"missing '{k}'")
@@ -27,6 +75,7 @@ def validate(reel):
         if re.search(r"[A-Za-z]", l.get("tts", "")): errs.append(f"line {i}: tts must be pure Devanagari (English words spelled phonetically), found Latin letters: {l['tts']!r}")
         if re.search(r"[0-9]", l.get("tts", "")): errs.append(f"line {i}: tts must spell numbers as words, found digits")
         if not l.get("cap"): errs.append(f"line {i}: missing cap")
+    errs += slop_errors(reel, reel_path)
     if errs: sys.exit("reel.json invalid:\n  " + "\n  ".join(errs))
 
 def voice(reel, out):
@@ -85,7 +134,7 @@ def mix(tl, out):
 
 def main():
     path = os.path.abspath(sys.argv[1]); out = os.path.dirname(path); stills = "--stills" in sys.argv
-    reel = json.load(open(path)); validate(reel)
+    reel = json.load(open(path)); validate(reel, path)
     build = os.path.join(out, "build"); os.makedirs(build, exist_ok=True)
     tlp = os.path.join(build, "timeline.json")
     if stills and os.path.exists(tlp): tl = json.load(open(tlp))

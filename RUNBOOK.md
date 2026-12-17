@@ -46,7 +46,7 @@ Read `rotation.json`: today's weekday in Asia/Kolkata gives the series key. Epis
 
 Series branding in `reel.json`: `tag` = the series tag + ` #<episode>` (e.g. `SCALE KI KAHANI #2`);
 cover `top` starts with `Ep <episode> ·`; the caption's last line before hashtags is a follow CTA
-for the series (e.g. "Har Mon-Thu ek nayi Scale Ki Kahani. Follow karo, next episode miss mat karna.").
+for the series (name the series and when the next episode comes; word it differently each time).
 Add `"series"` and `"episode"` to the history.json entry.
 
 ## 1b. Growth review (Sunday runs only)
@@ -89,9 +89,9 @@ Follow README.md exactly (spec, scenes, tts rules). Shape of a good script:
 
 - 9-12 lines, about 150-175 words of captions in total → about 60 seconds.
 - Line 1: a specific, punchy hook with the most surprising fact. No "Did you know".
-- Line 2: a relatable, self-aware fourth-wall line ("Aur yahan humare side projects 50 users pe hi ro dete hain").
+- Line 2: a relatable, self-aware fourth-wall line, written fresh for this story.
 - Then situation → "but" (the problem) → "therefore" (what they did) → a twist or irony → the lesson.
-- Last line: a comment-bait CTA with a small joke ("Judge nahi karunga. Shayad.").
+- Last line: a specific comment question about the viewer's own work, with a small joke. New every day.
 - `cap` reads like Pratham talking: short sentences, contractions, natural Hinglish.
 - `tts` is the same sentence in pure Devanagari with English words spelled phonetically and numbers as words.
 - Pick scenes that **show** the idea (graph for traffic, flow for architecture, compare for
@@ -101,6 +101,17 @@ Follow README.md exactly (spec, scenes, tts rules). Shape of a good script:
 - Caption: hook first line, 2-4 short lines of the story, CTA. Hashtags are required on every Reel: exactly 5 (Instagram caps them at 5): 2 topic tags (e.g. #SystemDesign,
   #LoadTesting), 1 company/domain tag, 2 audience tags (e.g. #TechIndia, #DevLife). The build rejects a reel without them.
 - Everything is faceless: animated scenes and voiceover only. Never add photos or video of Pratham.
+
+## 3b. Slop review (before building)
+
+Read NO_SLOP.md in full. Then reread your reel.json line by line against it: banned words,
+the structure limits (negative contrast, three-fragment openers, self-answered questions, rule
+of three, signposted lessons, stakes inflation, vague attributions, recap endings), the voice
+rules and the visuals rules. Rewrite anything that matches. Read each `cap` as if saying it in a
+voice note to a dev friend; if it sounds like a template, rewrite it. The build also runs an
+automatic check (`slop_errors` in make_reel.py) and refuses banned phrases, em dashes, more than
+one self-answered question, more than 2 caption emojis, and any 5-word phrase reused from an
+earlier Reel. Never weaken that check to get a build through; rewrite the script.
 
 ## 4. Build and check
 
