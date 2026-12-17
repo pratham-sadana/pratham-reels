@@ -158,7 +158,20 @@ git -C /tmp/media add -A && git -C /tmp/media commit -m "Add <dir> media" && git
    - `instagramData`: `{"type": "REEL", "showReelOnFeed": true, "isAiGenerated": true}`
      (voice and visuals are AI-generated; keep the disclosure on)
    - `publicationDate`: {dateTime, timezone: "Asia/Calcutta"}
-5. Confirm with `getScheduledPosts` that it is there.
+5. **YouTube Shorts (automatic once connected):** if `getBrandSettings` shows a YouTube channel
+   on the brand (a `youtubeData` entry in `networksData`), schedule the same video as a Short in a
+   **separate** `createScheduledPost` call, same date and time:
+   - providers `[{"network": "youtube"}]`, `autoPublish: true`, `draft: false`
+   - `media`: the same reel.mp4 raw URL. Leave out `videoThumbnailUrl` (Shorts thumbnails only
+     work on some verified channels and a mismatch fails the request).
+   - `youtubeData`: `{"title": <title>, "type": "short", "privacy": "public", "madeForKids": false,
+     "isAiGeneratedContent": true, "category": "SCIENCE_TECHNOLOGY", "tags": [hashtags without #]}`
+   - `title`: under 70 characters, Hinglish, specific, with the series and episode
+     (e.g. "Hotstar ne 2.5 crore live viewers kaise sambhale? | Scale Ki Kahani #1"). Same slop rules.
+   - `text` (the Short's description): the Instagram caption, blank line, the hashtags plus `#Shorts`.
+   If YouTube is not connected, skip this silently. If only the YouTube call fails, keep the
+   Instagram post and say so in the final message.
+6. Confirm with `getScheduledPosts` that each post is there.
 
 If any step fails, retry once, then stop and report. Never post a reel that failed the fact rules
 or the visual check.
@@ -166,7 +179,7 @@ or the visual check.
 ## 7. Final message (becomes the notification)
 
 On success, two or three lines only:
-`✅ Reel scheduled: <series name> Ep <n>, "<title>" · goes live <HH:MM> IST on @pratham.env · <plannerUrl>`
+`✅ Reel scheduled: <series name> Ep <n>, "<title>" · goes live <HH:MM> IST on Instagram @pratham.env (+ YouTube Shorts, if scheduled) · <plannerUrl>`
 plus one line on the topic and the main source.
 
 On failure: `⚠️ Today's reel was not posted:` and the reason in one line, and what Pratham can do.
