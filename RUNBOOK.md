@@ -19,16 +19,52 @@ Use Metricool `getBrandSettings` (brand `pratham.env`, blogId 7239029) and `getS
 today in Asia/Calcutta. If an Instagram post is already scheduled or published for today, build
 nothing and end with one line: `⏭️ Aaj ka reel pehle se scheduled hai: "<its first caption line>" · <time> IST`.
 
-## 1. Pick today's case
+## 1. Today's series and topic
 
-Read `history.json`. Pick a **real, documented** engineering story about load, scale, caching,
-queues, rate limiting, databases, sharding, CDNs, incidents or postmortems. Rules:
+Every Reel belongs to a numbered **series** so viewers follow for the next episode.
+Read `rotation.json`: today's weekday in Asia/Kolkata gives the series key. Episode number =
+(number of `history.json` entries with that `series`) + 1. Read `history.json` for past topics.
 
-- Not a topic in history.json, and not the same company as any of the last 10 entries.
-- Prefer stories an Indian dev audience connects with (IPL/cricket streaming, UPI, Zomato/Swiggy
-  rushes, Flipkart Big Billion Days, IRCTC Tatkal) mixed with global classics (Discord, Figma,
-  Cloudflare, Netflix, Shopify, GitHub, Slack, AWS outages, Stripe, Uber).
-- Do NOT promote Fybo (his SaaS).
+- **scale (Scale Ki Kahani)**: a real, documented engineering story about load, scale, caching,
+  queues, rate limiting, databases, sharding, CDNs, incidents or postmortems. Not a topic already
+  in history.json, not the same company as any of the last 10 entries. Mix stories an Indian dev
+  audience connects with (IPL/cricket streaming, UPI, Zomato/Swiggy rushes, Flipkart Big Billion
+  Days, IRCTC Tatkal) with global classics (Discord, Figma, Cloudflare, Netflix, Shopify, GitHub,
+  Slack, AWS outages, Stripe, Uber, WhatsApp).
+- **news (Tech News Seedha)**: the most important developer or AI news of the last 7 days
+  (launch, outage, acquisition, security incident, big open-source release). Use web search;
+  only official announcements or two reputable outlets that agree. No rumours or leaks. Say
+  what happened, why it matters to a dev, and one practical takeaway. Put the date in the script.
+- **galti (Dev Galti)**: a common developer mistake (committing `.env` secrets, N+1 queries,
+  missing DB indexes, no timeouts or retries, caching without invalidation, storing passwords
+  wrongly, timezone bugs, ...). Explain as "bahut devs ye karte hain", never as Pratham's own
+  story. Show the bug, what breaks, and the fix. Back technical claims with official docs.
+- **ai (AI Tool Sunday)**: one real AI tool developers can use. Explain from its official docs
+  what it does, how it works and when to use it. Never say Pratham tried or uses it, no
+  sponsored-sounding praise, mention a real limitation or the price model if documented.
+- No topic repeats across any series. Do NOT promote Fybo (his SaaS).
+
+Series branding in `reel.json`: `tag` = the series tag + ` #<episode>` (e.g. `SCALE KI KAHANI #2`);
+cover `top` starts with `Ep <episode> ·`; the caption's last line before hashtags is a follow CTA
+for the series (e.g. "Har Mon-Thu ek nayi Scale Ki Kahani. Follow karo, next episode miss mat karna.").
+Add `"series"` and `"episode"` to the history.json entry.
+
+## 1b. Growth review (Sunday runs only)
+
+Before building on Sundays, check what is working. With the Metricool analytics tools
+(`getAnalyticsAvailableMetrics`, then `getAnalyticsDataByMetrics` for instagram Reels, brand
+7239029, last 28 days) get views/plays, reach, saves, shares and follows per Reel, and map each
+Reel to its series via history.json dates.
+
+- If a series has at least 3 Reels and averages at least 1.5x the views of `scale` over the last
+  2 weeks, give it one more weekday (take a `scale` day, never below 2 `scale` days). If a series
+  averages under half of `scale` for 3 weeks, give its day back to `scale`.
+- If one single Reel did at least 3x the median views, start or continue a spin-off: note the
+  winning angle in `rotation.json` → `changes` and make the next same-series episode a follow-up
+  ("Part 2") of it.
+- Record every change in `rotation.json` → `changes` with the date and the numbers, commit it.
+- If analytics are unavailable or there are fewer than 5 Reels, change nothing.
+- Add one short line to the final message: best Reel of the week and its views, plus any change.
 
 ## 2. Research and fact rules (non-negotiable)
 
@@ -44,6 +80,10 @@ This posts publicly under Pratham's name with no human review, so accuracy beats
 - Put the sources in `reel.json` → `sources`.
 
 ## 3. Write `reels/<YYYY-MM-DD>-<slug>/reel.json`
+
+The shape below is for `scale`; adapt it for the other series (news: what happened → why it
+matters → takeaway; galti: the mistake on screen → what breaks → the fix; ai: the problem → what
+the tool does → how → limitation → when to use it). Same length, voice and fact rules.
 
 Follow README.md exactly (spec, scenes, tts rules). Shape of a good script:
 
@@ -115,7 +155,7 @@ or the visual check.
 ## 7. Final message (becomes the notification)
 
 On success, two or three lines only:
-`✅ Reel scheduled: "<title>" · goes live <HH:MM> IST on @pratham.env · <plannerUrl>`
+`✅ Reel scheduled: <series name> Ep <n>, "<title>" · goes live <HH:MM> IST on @pratham.env · <plannerUrl>`
 plus one line on the topic and the main source.
 
 On failure: `⚠️ Today's reel was not posted:` and the reason in one line, and what Pratham can do.

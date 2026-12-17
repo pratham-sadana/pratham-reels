@@ -3,6 +3,16 @@
         "date": "2026-12-16",
         "slug": "hotstar",
         "topic": "Hotstar 25.3M concurrent viewers, 2019 World Cup semi-final (pre-warming, tsunami load tests, scale down)",
-        "company": "Hotstar"
+        "company": "Hotstar",
+        "series": "scale",
+        "episode": 1
+    },
+    {
+        "date": "2026-12-17",
+        "slug": "intro",
+        "topic": "Faceless account intro",
+        "company": "",
+        "series": "intro",
+        "episode": 0
     }
 ]

@@ -1,0 +1,11 @@
+{
+  "_note": "Weekday (Asia/Kolkata) -> series. The Sunday growth review may change this file (see RUNBOOK.md step 1b).",
+  "series": {
+    "scale": {"name": "Scale Ki Kahani", "tag": "SCALE KI KAHANI", "format": "Real company case study: load, scale, outage or postmortem"},
+    "news":  {"name": "Tech News Seedha", "tag": "TECH NEWS SEEDHA", "format": "The week's biggest dev or AI news, explained simply and why devs should care"},
+    "galti": {"name": "Dev Galti", "tag": "DEV GALTI", "format": "A common developer mistake, what goes wrong, and the fix"},
+    "ai":    {"name": "AI Tool Sunday", "tag": "AI TOOL SUNDAY", "format": "One real AI tool for developers: what it does, how it works, where it fits"}
+  },
+  "week": {"Mon": "scale", "Tue": "scale", "Wed": "scale", "Thu": "scale", "Fri": "news", "Sat": "galti", "Sun": "ai"},
+  "changes": []
+}
