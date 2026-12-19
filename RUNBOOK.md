@@ -21,6 +21,10 @@ nothing and end with one line: `⏭️ Aaj ka reel pehle se scheduled hai: "<its
 
 ## 1. Today's series and topic
 
+**Override first:** read `overrides.json`. If it has an entry for today's date (Asia/Kolkata), it wins:
+use its `series` and `topic`, follow its `rules` on top of everything below, and add `"one_off": true`
+to the history.json entry. The episode number for that series still counts as usual.
+
 Every Reel belongs to a numbered **series** so viewers follow for the next episode.
 Read `rotation.json`: today's weekday in Asia/Kolkata gives the series key. Episode number =
 (number of `history.json` entries with that `series`) + 1. Read `history.json` for past topics.

@@ -1,0 +1,10 @@
+{
+  "_note": "One-off topic overrides, keyed by date (Asia/Kolkata). RUNBOOK step 1 checks this before rotation.json. Pratham asks for these; an entry applies only on its own date.",
+  "2026-12-19": {
+    "series": "news",
+    "one_off": true,
+    "topic": "Muse, Meta's new AI assistant recently launched in India: what it is, what it can do, why it matters to developers and users in India",
+    "rules": "Facts only from Meta's own announcements and reputable news outlets (two that agree), with sources in reel.json. Never say or imply Pratham tried or used Muse. Do not compare Muse to any other product and do not mention Fybo. If Meta's own announcement cannot be found, end with the warning message instead of guessing.",
+    "asked_by": "Pratham, 19 Dec 2026"
+  }
+}
