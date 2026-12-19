@@ -5,6 +5,8 @@
     "one_off": true,
     "topic": "Muse, Meta's new AI assistant recently launched in India: what it is, what it can do, why it matters to developers and users in India",
     "rules": "Facts only from Meta's own announcements and reputable news outlets (two that agree), with sources in reel.json. Never say or imply Pratham tried or used Muse. Do not compare Muse to any other product and do not mention Fybo. If Meta's own announcement cannot be found, end with the warning message instead of guessing.",
-    "asked_by": "Pratham, 19 Dec 2026"
+    "asked_by": "Pratham, 19 Dec 2026",
+    "draft": "reels/2026-12-19-meta-muse/reel.json",
+    "draft_note": "A sourced script for this topic is already written there and passes the build's hook, slop and privacy checks. Use it as the starting draft: still do the fact check against its sources, the hook review, slop review and privacy gate, then build and schedule as RUNBOOK says."
   }
 }
