@@ -6,3 +6,4 @@ reels/*/cover.jpg
 !engine/whoosh.wav
 !engine/sfx/*.wav
 !engine/music/*.wav
+.venv-clone/

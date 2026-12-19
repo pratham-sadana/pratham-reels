@@ -9,14 +9,15 @@ python3 pipeline/make_reel.py reels/<date>-<slug>/reel.json --stills   # quick v
 python3 pipeline/make_reel.py reels/<date>-<slug>/reel.json            # full build -> reel.mp4 + cover.jpg
 ```
 
-**Voice.** Gemini TTS (`gemini-3.8-flash-tts`, voice "Puck", free tier) when `GEMINI_API_KEY` is
-set, at natural speed with natural pauses. The real key is never in this repo: it is the cloud
-environment's network secret for `generativelanguage.googleapis.com` (header `x-goog-api-key`), so
-run with `GEMINI_API_KEY=proxyinjected`. If the key is missing or Gemini fails, the whole Reel falls
-back to AI4Bharat Indic Parler-TTS (speaker "Rohit", sped up 1.18x, pauses capped at 0.14 s), whose
-gated model uses the network secret for huggingface.co (`HF_TOKEN=hf_proxyinjected`). The build log
-and `build/timeline.json` (`voice_engine`) say which voice was used. Override with
-`GEMINI_TTS_VOICE` (e.g. Achird, Zubenelgenubi) or `GEMINI_TTS_MODEL`.
+**Voice.** Pratham's own voice, cloned with AI4Bharat IndicF5 (MIT, open weights, runs inside the
+build in `.venv-clone`, made by `pipeline/setup.sh`). His reference clip is NOT in this public repo:
+it lives in a private Hugging Face dataset on his own account named `reel-voice` (any audio file,
+8-12 s, plus an optional `transcript.txt`; without one, the build assumes he read the line in
+`CLONE_REF_TEXT`). The build finds it through the environment's Hugging Face token
+(`HF_TOKEN=hf_proxyinjected`). Natural speed, natural pauses. If the clip, the model, its terms or
+the venv are missing, the whole Reel falls back to Gemini TTS (only if `GEMINI_API_KEY` is set) and
+then to Indic Parler-TTS (speaker "Rohit", sped up 1.18x, pauses capped at 0.14 s). The log and
+`build/timeline.json` (`voice_engine`) say which voice was used. `VOICE_CLONE=0` turns the clone off.
 
 **Music and sound effects.** A track from `engine/music/` loops under the voice and ducks about
 12 dB while he talks (`REEL_MUSIC_GAIN`, default 0.16). Real tracks dropped in that folder are used

@@ -197,6 +197,51 @@ def validate(reel, reel_path=None):
 
 class VoiceUnavailable(Exception): pass
 
+# Pratham's own voice (IndicF5 voice cloning). His reference clip lives in a PRIVATE Hugging Face
+# dataset on his own account, named reel-voice, never in this public repo. The build finds it with the
+# Hugging Face token the environment injects (HF_TOKEN=hf_proxyinjected). If the dataset, the clip,
+# the model or its terms are missing, the Reel falls back to the next voice.
+CLONE_DATASET = os.environ.get("VOICE_CLONE_DATASET", "reel-voice")
+CLONE_VENV_PY = os.path.join(ROOT, ".venv-clone", "bin", "python")
+CLONE_REF_TEXT = ("भाई, आज एक इंटरेस्टिंग चीज़ देखते हैं. एक ऐप पे एक साथ लाखों लोग आ गए, और सर्वर ने हाथ खड़े कर दिए. "
+                  "तो स्केलिंग का सीन क्या होता है, चलो सिंपल में समझते हैं.")
+AUDIO_EXT = (".m4a", ".mp3", ".wav", ".aac", ".ogg", ".opus", ".flac", ".caf", ".mp4", ".mov")
+
+def clone_reference(out):
+    """Fetch his clip (and transcript.txt if he added one) from <his HF user>/reel-voice. None if unavailable."""
+    if os.environ.get("VOICE_CLONE", "1") == "0" or not os.path.exists(CLONE_VENV_PY): return None
+    try:
+        from huggingface_hub import HfApi, hf_hub_download
+        tok = os.environ.get("HF_TOKEN") or None
+        api = HfApi(token=tok); repo = f"{api.whoami()['name']}/{CLONE_DATASET}"
+        files = api.list_repo_files(repo, repo_type="dataset")
+        clip = next((f for f in sorted(files) if f.lower().endswith(AUDIO_EXT)), None)
+        if not clip: print("  voice clone: no audio file in the reel-voice dataset", flush=True); return None
+        src = hf_hub_download(repo, clip, repo_type="dataset", token=tok)
+        text = CLONE_REF_TEXT
+        if "transcript.txt" in files:
+            text = open(hf_hub_download(repo, "transcript.txt", repo_type="dataset", token=tok), encoding="utf-8").read().strip() or text
+        ref = f"{out}/clone_ref.wav"
+        sh("ffmpeg", "-y", "-v", "error", "-i", src, "-ac", "1", "-ar", "24000", "-af",
+           "highpass=f=70,silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+           "silenceremove=start_periods=1:start_threshold=-45dB,areverse,loudnorm=I=-20", ref)
+        if dur(ref) > 15: print(f"  voice clone: clip is {dur(ref):.0f}s, 8-12s works best", flush=True)
+        return ref, text
+    except Exception as e:
+        print(f"  voice clone unavailable ({type(e).__name__}: {str(e)[:200]})", flush=True); return None
+
+def voice_clone(reel, out, ref, text):
+    tf, lf = f"{out}/clone_ref.txt", f"{out}/clone_lines.json"
+    open(tf, "w", encoding="utf-8").write(text)
+    json.dump([l["tts"] for l in reel["lines"]], open(lf, "w", encoding="utf-8"), ensure_ascii=False)
+    try: sh(CLONE_VENV_PY, os.path.join(ROOT, "pipeline", "clone_voice.py"), ref, tf, lf, out)
+    except subprocess.CalledProcessError as e: raise VoiceUnavailable(f"IndicF5 failed (exit {e.returncode})")
+    if not all(os.path.exists(f"{out}/raw_{i:02d}.wav") for i in range(len(reel["lines"]))):
+        raise VoiceUnavailable("IndicF5 wrote too few lines")
+    return 1.0, ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                 "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                 "silenceremove=stop_periods=-1:stop_duration=0.35:stop_threshold=-45dB:stop_silence=0.3")
+
 def gemini_line(text, raw, key):
     """One line from Gemini TTS into raw (24 kHz mono WAV). Raises VoiceUnavailable on a hard failure."""
     import base64, urllib.request, urllib.error
@@ -266,7 +311,11 @@ def voice_parler(reel, out):
 
 def voice(reel, out):
     key, engine = os.environ.get("GEMINI_API_KEY", "").strip(), None
-    if key:
+    ref = clone_reference(out)
+    if ref:
+        try: tempo, trim = voice_clone(reel, out, *ref); engine = "clone:indicf5"
+        except VoiceUnavailable as e: print(f"  cloned voice unavailable ({e}); trying the next voice", flush=True)
+    if key and engine is None:
         try: tempo, trim = voice_gemini(reel, out, key); engine = f"gemini:{GEMINI_MODEL}:{GEMINI_VOICE}"
         except VoiceUnavailable as e: print(f"  Gemini voice unavailable ({e}); falling back to Parler for the whole Reel", flush=True)
     if engine is None:
