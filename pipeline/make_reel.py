@@ -90,8 +90,21 @@ def privacy_errors(reel):
     return errs
 
 # --- Hook review and cover (see RUNBOOK steps 3a and 4) ---
-HOOK_MAX_WORDS = 16       # line 1 must land fast; the first ~6 words carry the subject
+# Data (Metricool, Dec 2026): the intro Reel opened on a self-intro and lost 68% of viewers in
+# the first 3 s; Hotstar opened on "2019. India vs New Zealand, semi-final." (setup, no tension)
+# and lost 42%. Target: under 30%. So the problem, surprise or tension must be on screen and
+# being spoken inside the first second.
+HOOK_MAX_WORDS = 12       # line 0 must be fully spoken in under ~3.5 s
+HOOK_FIRST_WORDS = 5      # captions show 5 words at a time: these are the first-second words
+HOOK_MAX_SECONDS = 3.8    # line 0 duration in the voiced timeline
 COVER_BIG_WORDS = (2, 6)  # cover "big" line: a 2-6 word hook
+HOOK_BAD_OPENERS = re.compile(
+    r"\s*(hi|hello|hey|hii+|namaste|namaskar|doston|dosto|guys|friends|welcome|"
+    r"main\b|mai\b|mera naam|i am\b|i'?m\b|this is\b|ye (account|channel|page|video)|is (video|reel)|"
+    r"in this (video|reel)|aaj (hum|main|ke|ka|ki)\b|today\b|so\b|toh\b|chalo|suno|dekho|"
+    r"kya (aap|tum|aapko|tumhe)|kabhi\b|socho|imagine|har (developer|dev)\b|bahut (devs|developers)\b|"
+    r"(19|20)\d\d\s*[.,])", re.I)
+HOOK_SCENES_BANNED = {"bigtext", "end"}
 
 def hook_errors(reel):
     errs, hr = [], reel.get("hook_review")
@@ -110,9 +123,32 @@ def hook_errors(reel):
         errs.append("hook_review.chosen must be exactly line 0's cap (the hook that ships)")
     if len(first.split()) > HOOK_MAX_WORDS:
         errs.append(f"line 0 (hook) has {len(first.split())} words; keep it to {HOOK_MAX_WORDS} or fewer")
-    if lines and re.match(r"\s*(hi|hello|hey|namaste|doston|guys)\b", first, re.I):
-        errs.append("line 0 (hook) opens with a greeting; open on the fact or the moment")
+    if lines and HOOK_BAD_OPENERS.match(first):
+        errs.append("line 0 (hook) opens with a greeting, intro, setup or audience question "
+                    f"({HOOK_BAD_OPENERS.match(first).group(0).strip()!r}); open on the problem, surprise or tension")
+    # the tension word(s) must be in the first on-screen chunk
+    tension = str(hr.get("tension", "")).strip()
+    head = " ".join(first.split()[:HOOK_FIRST_WORDS]).lower()
+    if not tension:
+        errs.append("hook_review.tension: name the word(s) that carry the problem, surprise or tension")
+    elif tension.lower() not in head:
+        errs.append(f"hook_review.tension {tension!r} is not in line 0's first {HOOK_FIRST_WORDS} words "
+                    f"({head!r}); move it to the front so it lands in the first second")
+    if lines and lines[0].get("scene") in HOOK_SCENES_BANNED:
+        errs.append(f"line 0 uses scene {lines[0].get('scene')!r}; open on a scene that shows the problem (counter, graph, terminal, servers, reaction...)")
+    if lines and lines[0].get("scene") == "counter":
+        pr = lines[0].get("params", {})
+        try:
+            if float(pr.get("from", 0)) < 0.8 * float(pr.get("to", 0)):
+                errs.append("line 0 counter starts too low; set params.from to at least 80% of 'to' so the big number is on screen at once")
+        except (TypeError, ValueError): pass
     return errs
+
+def hook_timing_errors(tl):
+    ls = tl.get("lines", [])
+    if ls and ls[0].get("dur", 0) > HOOK_MAX_SECONDS:
+        return [f"line 0 (hook) takes {ls[0]['dur']:.1f}s to say; keep it under {HOOK_MAX_SECONDS}s (shorten it, RUNBOOK 3a)"]
+    return []
 
 def cover_errors(reel):
     errs, cv = [], reel.get("cover", {})
@@ -215,7 +251,10 @@ def main():
         for l in reel["lines"]:
             dd = max(2.5, len(l["cap"].split()) * 0.32); lines.append({**l, "start": t, "dur": dd}); t += dd + GAP
         tl = {"total": t + TAIL, "lines": lines}; json.dump(tl, open(tlp, "w"), ensure_ascii=False)
-    else: tl = voice(reel, build)
+    else:
+        tl = voice(reel, build)
+        te = hook_timing_errors(tl)
+        if te: sys.exit("hook too slow:\n  " + "\n  ".join(te) + "\n  delete build/timeline.json after fixing")
     sh("node", f"{ENGINE}/capture.js", path, tlp, build, *(["stills"] if stills else []))
     check_cover_file(f"{build}/cover.jpg")
     if stills: print("stills in", build); return

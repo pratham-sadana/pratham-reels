@@ -53,6 +53,15 @@ cover `top` starts with `Ep <episode> ·`; the caption's last line before hashta
 for the series (name the series and when the next episode comes; word it differently each time).
 Add `"series"` and `"episode"` to the history.json entry.
 
+## 1a. Hook score (every run)
+
+With the Metricool analytics tools (brand 7239029, instagram Reels, last 14 days), read each
+published Reel's 3-second skip rate (or the closest metric: skip rate / retention at 3 s) and
+average watch time. Save them on the matching history.json entry as `skip_3s` (percent) and
+`avg_watch_s`. For any Reel over 30%, write one line in its entry under `hook_lesson` on what its
+first second did wrong, and make sure today's hook avoids it. If analytics are unavailable, skip.
+Add one line to the final message only if yesterday's Reel was over 30%.
+
 ## 1b. Growth review (Sunday runs only)
 
 Before building on Sundays, check what is working. With the Metricool analytics tools
@@ -105,8 +114,10 @@ the tool does → how → limitation → when to use it). Same length, voice and
 Follow README.md exactly (spec, scenes, tts rules). Shape of a good script:
 
 - 9-12 lines, about 150-175 words of captions in total → about 60 seconds.
-- Line 1: a specific, punchy hook with the most surprising fact. No "Did you know".
-- Line 2: a relatable, self-aware fourth-wall line, written fresh for this story.
+- Line 1: the hook. It opens on the problem, the surprise or the tension itself, in its first
+  5 words (step 3a). No intro, no greeting, no self-introduction, no date or background first.
+- Line 2: raises the stakes or deepens the same tension; a self-aware joke can ride on it, but it
+  never resets to background ("chalo pehle samjhte hain...").
 - Then situation → "but" (the problem) → "therefore" (what they did) → a twist or irony → the lesson.
 - Last line: a specific comment question about the viewer's own work, with a small joke. New every day.
 - `cap` reads like Pratham talking: short sentences, contractions, natural Hinglish.
@@ -125,16 +136,35 @@ Pratham asked for this: the hook decides whether anyone watches, so it gets its 
 the slop review, the voice and the build. The hook is line 1 (`lines[0]`): its spoken `tts`, its
 on-screen `cap`, its scene, and the cover, which must sell the same hook.
 
+**Why it is strict (Metricool, Dec 2026):** the intro Reel opened on a self-introduction and 68% of
+viewers swiped away in the first 3 seconds (about 7 s watched). The Hotstar Reel opened on
+"2019. India vs New Zealand, semi-final." (setup before tension) and 42% left in 3 s. **Target:
+under 30% skipped in the first 3 seconds.** Captions show 5 words at a time, so the first 5 words
+of `cap` are everything a viewer reads in second one, and the first spoken words must match them.
+
+**The first-second rule:** the first spoken words and the first on-screen words land the problem,
+surprise or tension at once: the failure moment, the shocking number, the bug, the irony.
+- Bad: "2019. India vs New Zealand, semi-final. Aur Hotstar pe 2.5 crore log..." (setup first)
+- Bad: "Main Pratham..." / "Har developer ke paas ek .env file hoti hai." (intro, generic setup)
+- Good shape: "2.5 crore log live, aur Hotstar girne wala tha." (number + danger in 5 words)
+Never open with: a greeting, a self-introduction, the account or video ("ye account", "is video
+mein", "aaj hum"), filler ("toh", "so", "chalo", "suno"), a date or year, background, "har
+developer..." generalities, or a question to the viewer ("kya aap", "kabhi socha"). The build
+refuses these openers.
+
 1. Write the payoff (last line) first if you have not, then judge the current hook against every
    check below. Note each check that fails.
    - **Specific:** names the subject (company, bug, tool, date or number) in the first ~6 words.
      A viewer who stops after 2 seconds knows what the video is about.
    - **Open loop:** carries curiosity or conflict (the surprising number, the moment of failure,
      the irony), not a promise ("is video mein...") and not a question to the audience.
-   - **Lands fast:** at most 16 words in `cap` (the build enforces this), and the key fact is in the
-     first clause, not the end of the sentence.
-   - **Shows it:** line 1's scene puts the subject on screen at once (counter, graph, terminal,
-     servers...), not a decorative bigtext.
+   - **First second:** the problem, surprise or tension is inside the first 5 words of `cap`, and
+     `tts` starts with the same words. No intro, greeting, date or setup before it.
+   - **Lands fast:** at most 12 words in `cap` and under 3.8 s spoken (the build enforces both).
+   - **Shows it:** line 1's scene puts the problem on screen at frame one (counter, graph,
+     terminal, servers, reaction...), never bigtext or end (the build refuses those on line 1).
+     A counter on line 1 starts at 80% or more of its final number, so the big number is visible
+     at once instead of counting up from 0.
    - **Sounds like him:** natural Hinglish a dev says to a friend over chai (creator-dna).
      No robotic opener, no greeting, no slop from NO_SLOP.md.
    - **Honest:** the video pays it off with a sourced fact; no clickbait lie, no inflated number.
@@ -153,6 +183,7 @@ on-screen `cap`, its scene, and the cover, which must sell the same hook.
      "failed": ["<check that failed>", ...],      // [] if none
      "alternatives": ["<alt 1>", "<alt 2>", "<alt 3>"],
      "chosen": "<exactly lines[0].cap>",
+     "tension": "<the word(s) in the first 5 words that carry the problem or surprise>",
      "verdict": "kept" | "rewritten",
      "why": "<one line: why this hook beat the others>"
    }
@@ -186,8 +217,8 @@ HF_TOKEN=hf_proxyinjected python3 pipeline/make_reel.py reels/<dir>/reel.json
 ```
 Takes about 10 minutes. Duration must be 45-80 s; if longer, cut lines and rebuild.
 The build stops if `cover.jpg` is missing, blank or not 1080x1920 (`check_cover_file`). Never
-schedule without it. In `build/timeline.json`, line 0 should be under about 4.5 s; if it is
-longer, the hook is too slow: shorten it (step 3a still applies) and rebuild.
+schedule without it. The full build stops if line 0 takes longer than 3.8 s to say in
+`build/timeline.json`: shorten the hook (step 3a still applies), delete timeline.json and rebuild.
 
 ## 5. Publish the files
 
@@ -211,6 +242,10 @@ git -C /tmp/media add -A && git -C /tmp/media commit -m "Add <dir> media" && git
 
 0. Privacy gate: reread the final reel.json, `reels/<dir>/cover.jpg` (Read it) and the exact post
    text against step 2b. Anything personal: stop, fix, rebuild.
+   **Hook gate (no weak hook, no schedule):** read line 0 `cap`, its `tts`, the first still
+   (`build/still_00.jpg` or the first frame of reel.mp4) and the cover. In the first second a
+   viewer must see and hear the problem, surprise or tension. If the opening still shows setup, a
+   greeting, an intro or a counter near 0, fix it and rebuild; never schedule it.
    **Cover gate (no cover, no schedule):** the cover.jpg raw URL returned 200 as an image in
    step 5.3 and it is the cover you Read. If it is missing or does not load after one retry,
    do not call `createScheduledPost`; end with the ⚠️ message ("cover missing").
@@ -256,6 +291,7 @@ or the visual check.
 On success, three or four lines only:
 `✅ Reel scheduled: <series name> Ep <n>, "<title>" · goes live <HH:MM> IST on Instagram @pratham.env with its cover (+ YouTube Shorts, if scheduled) · <plannerUrl>`
 `🎣 Hook: "<chosen hook>" (<kept, passed review | rewritten: <the check the first one failed>>)`
+(plus, only if yesterday's Reel was over 30%: `📉 Kal ka reel: <skip_3s>% ne 3 sec mein skip kiya`)
 plus one line on the topic and the main source.
 
 On failure: `⚠️ Today's reel was not posted:` and the reason in one line, and what Pratham can do.

@@ -58,8 +58,10 @@ checks the obvious cases (`privacy_errors` in make_reel.py).
 - Vary sentence length; one short line after two longer ones, not every line a fragment.
 - Humour comes from the situation (irony in the real story), not from stock bits.
 - Read every `cap` aloud. If you would not say it in a voice note, rewrite it.
-- Hooks: start with the most surprising concrete fact or the moment of failure, not a question
-  to the audience and not a promise ("is video mein...").
+- Hooks: the first 5 words (what a viewer sees and hears in second one) carry the problem, the
+  surprise or the tension. Never open with a greeting, a self-introduction, the account, a date,
+  background or a question to the viewer. Not a promise ("is video mein..."). Target: under 30%
+  of viewers skipping in the first 3 seconds (the first two Reels lost 68% and 42%).
   Every hook goes through the hook review in RUNBOOK step 3a (3 alternatives, best one wins).
 - CTAs: a specific question about the viewer's own work ("tumhare app mein rate limit hai?"),
   different every day.
