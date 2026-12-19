@@ -5,7 +5,13 @@
         "topic": "Hotstar 25.3M concurrent viewers, 2019 World Cup semi-final (pre-warming, tsunami load tests, scale down)",
         "company": "Hotstar",
         "series": "scale",
-        "episode": 1
+        "episode": 1,
+        "posted": "2026-12-18",
+        "views": 130,
+        "skip_3s": 42.0,
+        "avg_watch_s": 15.2,
+        "hook": "2019. India vs New Zealand, semi-final. Aur Hotstar pe 2.5 crore log, ek saath, live.",
+        "hook_lesson": "Opened on a date and the match name before the 2.5 crore number; setup came first."
     },
     {
         "date": "2026-12-17",
@@ -13,7 +19,13 @@
         "topic": "Faceless account intro",
         "company": "",
         "series": "intro",
-        "episode": 0
+        "episode": 0,
+        "posted": "2026-12-17",
+        "views": 125,
+        "skip_3s": 67.3,
+        "avg_watch_s": 7.2,
+        "hook": "Har developer ke paas ek .env file hoti hai.",
+        "hook_lesson": "Self-introduction and a generic line; nothing to lose or learn in the first second."
     },
     {
         "date": "2026-12-19",
@@ -23,6 +35,10 @@
         "series": "news",
         "episode": 1,
         "one_off": true,
-        "hook": "Rival AI bots WhatsApp se bahar, Meta ka Muse andar."
+        "hook": "Rival AI bots WhatsApp se bahar, Meta ka Muse andar.",
+        "views": 129,
+        "skip_3s": 50.4,
+        "avg_watch_s": 9.5,
+        "hook_lesson": "Two unfamiliar nouns (rival AI bots, Muse), no stake for the viewer, and a near-empty first frame: the scene faded in and its second card appeared after about a second."
     }
 ]

@@ -134,6 +134,15 @@ def hook_errors(reel):
     elif tension.lower() not in head:
         errs.append(f"hook_review.tension {tension!r} is not in line 0's first {HOOK_FIRST_WORDS} words "
                     f"({head!r}); move it to the front so it lands in the first second")
+    # a casual scroller must recognise something in those first words (Muse Reel, Dec 19: 50% skip
+    # on "Rival AI bots WhatsApp se bahar, Meta ka Muse andar": two unfamiliar nouns, no stake)
+    familiar = str(hr.get("familiar", "")).strip()
+    if not familiar:
+        errs.append("hook_review.familiar: name the word(s) in the first 5 that a casual Indian scroller already knows (an app they use, a famous brand, a big number, 'tum/tumhara', a common bug)")
+    elif familiar.lower() not in head:
+        errs.append(f"hook_review.familiar {familiar!r} is not in line 0's first {HOOK_FIRST_WORDS} words ({head!r}); lead with something they already know")
+    if not str(hr.get("stake", "")).strip():
+        errs.append("hook_review.stake: say in one line what the viewer gains, loses or fears from this hook")
     if lines and lines[0].get("scene") in HOOK_SCENES_BANNED:
         errs.append(f"line 0 uses scene {lines[0].get('scene')!r}; open on a scene that shows the problem (counter, graph, terminal, servers, reaction...)")
     if lines and lines[0].get("scene") == "counter":

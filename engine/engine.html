@@ -347,8 +347,9 @@ const S = {
 window.SCENES = Object.keys(S);
 
 function captions(T) {
-  const L = TL.lines.find(l => T >= l.start && T < l.start + l.dur + 0.15); if (!L) return;
-  const words = L.cap.split(/\s+/); const n = words.length; const lt = T - L.start;
+  // frame zero: line 0's caption is on screen from the very first frame (RUNBOOK 3a)
+  const L = (TL.lines.length && T < TL.lines[0].start) ? TL.lines[0] : TL.lines.find(l => T >= l.start && T < l.start + l.dur + 0.15); if (!L) return;
+  const words = L.cap.split(/\s+/); const n = words.length; const lt = Math.max(0, T - L.start);
   const chunks = []; for (let i = 0; i < n; i += 5) chunks.push([i, Math.min(n, i + 5)]);
   const idx = Math.min(n - 1, Math.floor((lt / (L.dur * 0.97)) * n));
   const ch = chunks.find(([a, b]) => idx >= a && idx < b) || chunks[chunks.length - 1];
@@ -369,8 +370,10 @@ window.render = (T) => {
   let i = TL.lines.findIndex((l, k) => { const nx = TL.lines[k + 1]; return T < (nx ? nx.start : 1e9); });
   if (i < 0) i = TL.lines.length - 1; const L = TL.lines[i];
   const end = TL.lines[i + 1] ? TL.lines[i + 1].start : TL.total;
-  const lt = Math.max(0, T - L.start + 0.2), d = end - L.start;
-  const inA = eo(lt / 0.35);
+  // frame zero: the hook's scene is fully drawn from the first frame, with no fade or entrance
+  // animation, because viewers decide in the first second (RUNBOOK 3a, Muse Reel lost 50%)
+  const lt = Math.max(0, T - L.start + 0.2) + (i === 0 ? 1.2 : 0), d = end - L.start + (i === 0 ? 1.2 : 0);
+  const inA = i === 0 ? 1 : eo(lt / 0.35);
   g.save(); g.globalAlpha = inA; g.translate(0, (1 - inA) * 60);
   try { (S[L.scene] || S.bigtext)(lt, d, T, L.params || {}); } catch (e) { console.error(e); }
   g.restore();

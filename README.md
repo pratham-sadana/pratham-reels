@@ -34,7 +34,7 @@ The separate daily LinkedIn text post lives in [linkedin/](linkedin/README.md) (
   ],
   "caption": "Instagram caption, hook first line, CTA at the end",
   "hook_review": { "original": "...", "failed": [], "alternatives": ["...", "...", "..."],
-                   "chosen": "<exactly lines[0].cap>", "tension": "<words in first 5>", "verdict": "kept", "why": "..." },  // RUNBOOK 3a; required
+                   "chosen": "<exactly lines[0].cap>", "tension": "<words in first 5>", "familiar": "<known word in first 5>", "stake": "...", "verdict": "kept", "why": "..." },  // RUNBOOK 3a; required
   "hashtags": ["#SystemDesign", "..."],
   "sources": ["https://primary-source"]
 }

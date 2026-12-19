@@ -61,7 +61,9 @@ checks the obvious cases (`privacy_errors` in make_reel.py).
 - Hooks: the first 5 words (what a viewer sees and hears in second one) carry the problem, the
   surprise or the tension. Never open with a greeting, a self-introduction, the account, a date,
   background or a question to the viewer. Not a promise ("is video mein..."). Target: under 30%
-  of viewers skipping in the first 3 seconds (the first two Reels lost 68% and 42%).
+  of viewers skipping in the first 3 seconds (the first three Reels lost 67%, 42% and 50%).
+  Those first words also need something the viewer already knows (WhatsApp, UPI, a big number,
+  "tumhara") and a stake for them; an unfamiliar product name or company rivalry alone fails.
   Every hook goes through the hook review in RUNBOOK step 3a (3 alternatives, best one wins).
 - CTAs: a specific question about the viewer's own work ("tumhare app mein rate limit hai?"),
   different every day.

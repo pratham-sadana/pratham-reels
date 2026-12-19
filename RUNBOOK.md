@@ -152,6 +152,19 @@ mein", "aaj hum"), filler ("toh", "so", "chalo", "suno"), a date or year, backgr
 developer..." generalities, or a question to the viewer ("kya aap", "kabhi socha"). The build
 refuses these openers.
 
+**Second data point (Dec 19):** the Muse Reel opened on "Rival AI bots WhatsApp se bahar, Meta ka
+Muse andar." and 50% still swiped away in 3 s (about 9.5 s watched). It passed the opener rules
+but failed two things: a casual scroller knew neither "rival AI bots" nor "Muse", and nothing in
+it was about them. Its first frame was also near empty, because line 1's scene faded in and its
+second card appeared after about a second (the engine now draws line 1 fully from frame zero).
+So a hook also needs a **familiar anchor** and a **viewer stake** in its first 5 words:
+- Familiar: an app or brand most Indian phone users know (WhatsApp, Zomato, UPI, Hotstar, Gmail,
+  IRCTC), a big concrete number, "tum/tumhara", or a bug every dev has hit. A new product's name
+  alone is not familiar: lead with the app they know or the effect on them, name the product next.
+- Stake: what the viewer gains, loses, risks or is surprised by ("tumhara paisa", "tumhara
+  WhatsApp", "tumhara app crash"). Company-vs-company news with no viewer angle fails.
+- Example rewrite of the Muse hook: "WhatsApp pe AI ab tumhara Zomato order karega." 
+
 1. Write the payoff (last line) first if you have not, then judge the current hook against every
    check below. Note each check that fails.
    - **Specific:** names the subject (company, bug, tool, date or number) in the first ~6 words.
@@ -160,6 +173,8 @@ refuses these openers.
      the irony), not a promise ("is video mein...") and not a question to the audience.
    - **First second:** the problem, surprise or tension is inside the first 5 words of `cap`, and
      `tts` starts with the same words. No intro, greeting, date or setup before it.
+   - **Familiar and personal:** the first 5 words hold something a casual Indian scroller already
+     knows and a stake for them (see the Dec 19 note above). Insider names come after.
    - **Lands fast:** at most 12 words in `cap` and under 3.8 s spoken (the build enforces both).
    - **Shows it:** line 1's scene puts the problem on screen at frame one (counter, graph,
      terminal, servers, reaction...), never bigtext or end (the build refuses those on line 1).
@@ -184,6 +199,8 @@ refuses these openers.
      "alternatives": ["<alt 1>", "<alt 2>", "<alt 3>"],
      "chosen": "<exactly lines[0].cap>",
      "tension": "<the word(s) in the first 5 words that carry the problem or surprise>",
+     "familiar": "<the word(s) in the first 5 words a casual scroller already knows>",
+     "stake": "<one line: what the viewer gains, loses or fears>",
      "verdict": "kept" | "rewritten",
      "why": "<one line: why this hook beat the others>"
    }
