@@ -3,67 +3,208 @@
   "tag": "TECH NEWS SEEDHA #1",
   "title": "Meta Muse × India",
   "handle": "@pratham.env",
-  "cover": { "top": "Ep 1 · Meta ka naya AI agent", "big": "Tumhara refund, AI ladega", "bottom": "Tech News Seedha 👇", "color": "cyan", "visual": "server" },
+  "cover": {
+    "top": "Ep 1 · Meta ka naya AI agent",
+    "big": "Rivals bahar, Muse andar",
+    "bottom": "Tech News Seedha 👇",
+    "color": "cyan",
+    "visual": "server"
+  },
   "lines": [
-    { "scene": "terminal",
-      "params": { "title": "muse · task", "lines": ["$ task: refund follow up karo", "+ browser khola", "+ form bhara", "! approval chahiye: submit karun?"] },
-      "tts": "तुम्हारा रिफ़ंड अब मेटा का ए आई लड़ेगा.",
-      "cap": "Tumhara refund ab Meta ka AI ladega." },
-    { "scene": "reaction",
-      "params": { "object": "server", "symbol": "!", "label": "Muse · India" },
-      "tts": "मेटा ने पंद्रह दिसंबर को इंडिया में म्यूज़ लॉन्च किया, और ये सिर्फ़ जवाब नहीं देता, काम करके देता है.",
-      "cap": "Meta ne 15 December ko India mein Muse launch kiya, aur ye sirf jawab nahi deta, kaam karke deta hai." },
-    { "scene": "flow",
-      "params": { "nodes": ["Tumhara task", "Plan", "Browser khola", "Form bhara", {"name": "Refund follow up", "sub": "jab tak ho na jaaye"}], "highlight": 4, "highlightColor": "green", "label": "Meta ke announcement se" },
-      "tts": "तुम टास्क दो, ये प्लान बनाता है, ब्राउज़र खोलता है, फ़ॉर्म भरता है, और रिफ़ंड के पीछे पड़ा रहता है.",
-      "cap": "Tum task do, ye plan banata hai, browser kholta hai, form bharta hai, aur refund ke peeche pada rehta hai." },
-    { "scene": "list",
-      "params": { "title": "LAUNCH PARTNERS", "rows": [["Zomato", "food"], ["Swiggy", "food"], ["MakeMyTrip", "travel"], ["Urban Company", "services"], ["BookMyShow", "movies"], ["+ aur bhi", "~20 brands", "good"]], "stamp": "INDIA LAUNCH" },
-      "tts": "इंडिया में लगभग ट्वेंटी ब्रैंड्स के साथ आया है. ज़ोमैटो, स्विगी, मेक माय ट्रिप, अर्बन कंपनी जैसे.",
-      "cap": "India mein lagbhag 20 brands ke saath aaya hai. Zomato, Swiggy, MakeMyTrip, Urban Company jaise." },
-    { "scene": "servers",
-      "params": { "count": 2, "state": "ok", "badge": "MUSE SECURE VM", "label": "app band, kaam chalu" },
-      "tts": "ऐप बंद कर दो, तब भी ये अपने क्लाउड कंप्यूटर पे काम चालू रखता है. कुछ बदला, तो ख़ुद वापस आके बताता है.",
-      "cap": "App band kar do, tab bhi ye apne cloud computer pe kaam chalu rakhta hai. Kuch badla, toh khud wapas aake batata hai." },
-    { "scene": "reaction",
-      "params": { "object": "db", "symbol": "?", "bubbleColor": "orange", "label": "Gmail · Calendar · Instagram" },
-      "tts": "अब डरने वाला पार्ट. इसको काम करने के लिए तुम्हारा जीमेल और कैलेंडर कनेक्ट करना पड़ता है.",
-      "cap": "Ab darne wala part. Isko kaam karne ke liye tumhara Gmail aur Calendar connect karna padta hai." },
-    { "scene": "compare",
-      "params": { "left": {"title": "Muse dekh sakta hai", "value": "jo tum connect karo", "color": "orange"}, "right": {"title": "Meta ke hisaab se nahi", "value": "passwords, payment", "color": "green"}, "label": "approval: email ya purchase se pehle" },
-      "tts": "मेटा कहता है, म्यूज़ तुम्हारे पासवर्ड्स और पेमेंट डिटेल्स नहीं देख सकता, और ईमेल या परचेज़ से पहले पूछता है.",
-      "cap": "Meta kehta hai, Muse tumhare passwords aur payment details nahi dekh sakta, aur email ya purchase se pehle poochta hai." },
-    { "scene": "terminal",
-      "params": { "title": "tumhara signup form", "lines": ["$ agent: form kholo", "! button label: \"Click here\"", "! field: placeholder hi label hai", "+ fix: saaf labels, saaf errors"] },
+    {
+      "scene": "compare",
+      "params": {
+        "left": {
+          "title": "Rival AI bots",
+          "value": "✕",
+          "sub": "WhatsApp se bahar",
+          "color": "red"
+        },
+        "right": {
+          "title": "Meta Muse",
+          "value": "✓",
+          "sub": "WhatsApp pe andar",
+          "color": "green"
+        },
+        "label": "India · December 2026"
+      },
+      "cap": "Rival AI bots WhatsApp se bahar, Meta ka Muse andar.",
+      "tts": "राइवल ए आई बॉट्स वॉट्सऐप से बाहर, मेटा का म्यूज़ अंदर."
+    },
+    {
+      "scene": "reaction",
+      "params": {
+        "object": "server",
+        "symbol": "!",
+        "label": "Muse · India"
+      },
+      "cap": "Kuch hi din pehle WhatsApp ne rival AI agents ko bahar kiya. Phir 16 December ko Meta ne India mein apna agent launch kar diya.",
+      "tts": "कुछ ही दिन पहले वॉट्सऐप ने राइवल ए आई एजेंट्स को बाहर किया. फिर सोलह दिसंबर को मेटा ने इंडिया में अपना एजेंट लॉन्च कर दिया."
+    },
+    {
+      "scene": "flow",
+      "params": {
+        "nodes": [
+          "Tumhara task",
+          "Plan",
+          "Apna browser",
+          "Forms · order",
+          {
+            "name": "Approval",
+            "sub": "tum haan bolo"
+          }
+        ],
+        "highlight": 4,
+        "highlightColor": "green",
+        "label": "Muse kaise kaam karta hai"
+      },
+      "cap": "Tum kaam do, ye plan banata hai, apne browser mein forms bharta hai, aur order tak le jaata hai.",
+      "tts": "तुम काम दो, ये प्लान बनाता है, अपने ब्राउज़र में फ़ॉर्म्स भरता है, और ऑर्डर तक ले जाता है."
+    },
+    {
+      "scene": "list",
+      "params": {
+        "title": "INDIA PARTNERS",
+        "rows": [
+          [
+            "Zomato",
+            "khana"
+          ],
+          [
+            "Swiggy",
+            "khana · Instamart"
+          ],
+          [
+            "MakeMyTrip",
+            "flights · hotels"
+          ],
+          [
+            "+ aur bhi",
+            "~20 partners",
+            "good"
+          ]
+        ],
+        "stamp": "INDIA LAUNCH"
+      },
+      "cap": "India mein lagbhag 20 partners ke saath aaya hai. Zomato, Swiggy, MakeMyTrip jaise.",
+      "tts": "इंडिया में लगभग बीस पार्टनर्स के साथ आया है. ज़ोमैटो, स्विगी, मेक माय ट्रिप जैसे."
+    },
+    {
+      "scene": "servers",
+      "params": {
+        "count": 2,
+        "state": "ok",
+        "badge": "CLOUD COMPUTER",
+        "label": "app band, kaam chalu"
+      },
+      "cap": "Har user ko apna cloud computer milta hai, toh app band karne ke baad bhi kaam chalta rehta hai.",
+      "tts": "हर यूज़र को अपना क्लाउड कंप्यूटर मिलता है, तो ऐप बंद करने के बाद भी काम चलता रहता है."
+    },
+    {
+      "scene": "compare",
+      "params": {
+        "left": {
+          "title": "Muse karega",
+          "value": "search · cart",
+          "sub": "booking ready",
+          "color": "blue"
+        },
+        "right": {
+          "title": "Tum karoge",
+          "value": "final haan",
+          "sub": "har purchase pe",
+          "color": "green"
+        },
+        "label": "paise se pehle approval"
+      },
+      "cap": "Lekin paisa lagne se pehle ruk jaata hai. Har purchase ya booking pe tumhari approval chahiye.",
+      "tts": "लेकिन पैसा लगने से पहले रुक जाता है. हर परचेज़ या बुकिंग पे तुम्हारी अप्रूवल चाहिए."
+    },
+    {
+      "scene": "terminal",
+      "params": {
+        "title": "tumhara signup form",
+        "lines": [
+          "$ agent: form kholo",
+          "! button label: \"Click here\"",
+          "! field: placeholder hi label hai",
+          "+ fix: saaf labels, saaf errors"
+        ]
+      },
       "tts": "डेवलपर्स के लिए मतलब ये, तुम्हारे ऐप का अगला यूज़र एक ए आई एजेंट भी हो सकता है. तो फ़ॉर्म्स के लेबल्स और एरर्स साफ़ रखो.",
-      "cap": "Developers ke liye matlab ye, tumhare app ka agla user ek AI agent bhi ho sakta hai. Toh forms ke labels aur errors saaf rakho." },
-    { "scene": "counter",
-      "params": { "to": 18, "from": 18, "suffix": "+", "badge": "iOS · WhatsApp", "badgeColor": "blue", "sub": "Android: coming soon", "label": "umar wale hi use kar sakte" },
-      "tts": "अभी ये आई ओ एस और वॉट्सऐप पे है, एंड्रॉयड जल्दी आएगा, और सिर्फ़ अठारह प्लस वालों के लिए.",
-      "cap": "Abhi ye iOS aur WhatsApp pe hai, Android jaldi aayega, aur sirf 18 plus walon ke liye." },
-    { "scene": "end",
-      "params": { "top": "Kaunsa kaam", "big": "AI ko kabhi nahi doge?", "bottom": "Comment karo 👇", "pill": "Mera jawab: dentist ki call" },
-      "tts": "अब कमेंट में बताओ, कौनसा काम तुम ए आई को कभी नहीं दोगे. मेरा जवाब, डेंटिस्ट की कॉल.",
-      "cap": "Ab comment mein batao, kaunsa kaam tum AI ko kabhi nahi doge. Mera jawab, dentist ki call." }
+      "cap": "Developers ke liye matlab ye, tumhare app ka agla user ek AI agent bhi ho sakta hai. Toh forms ke labels aur errors saaf rakho."
+    },
+    {
+      "scene": "counter",
+      "params": {
+        "to": 18,
+        "from": 18,
+        "suffix": "+",
+        "badge": "iPhone · WhatsApp",
+        "badgeColor": "blue",
+        "sub": "Android: date abhi nahi",
+        "label": "sirf adults ke liye"
+      },
+      "cap": "Abhi ye iPhone aur WhatsApp pe hai, sirf 18 plus walon ke liye. Android ki date abhi nahi aayi.",
+      "tts": "अभी ये आईफ़ोन और वॉट्सऐप पे है, सिर्फ़ अठारह प्लस वालों के लिए. एंड्रॉयड की डेट अभी नहीं आई."
+    },
+    {
+      "scene": "counter",
+      "params": {
+        "to": 1599,
+        "from": 1599,
+        "prefix": "₹",
+        "suffix": "/mo",
+        "format": "indian",
+        "badge": "FREE TIER BHI",
+        "badgeColor": "green",
+        "sub": "bada plan ₹8,999/mo",
+        "label": "paid plans yahan se"
+      },
+      "cap": "Free tier bhi hai, aur paid plans 1,599 rupaye mahine se shuru hote hain.",
+      "tts": "फ़्री टियर भी है, और पेड प्लान्स पंद्रह सौ निन्यानवे रुपये महीने से शुरू होते हैं."
+    },
+    {
+      "scene": "end",
+      "params": {
+        "top": "Kaunsa kaam",
+        "big": "AI ko kabhi nahi doge?",
+        "bottom": "Comment karo 👇",
+        "pill": "Tech News Seedha · har Friday"
+      },
+      "cap": "Ab comment mein batao, kaunsa kaam tum AI ko kabhi nahi doge, chahe free mein kare.",
+      "tts": "अब कमेंट में बताओ, कौनसा काम तुम ए आई को कभी नहीं दोगे, चाहे फ़्री में करे."
+    }
   ],
-  "caption": "Tumhara refund ab Meta ka AI ladega, aur woh bhi India mein.\n\nMeta ne 15 December ko India mein Muse launch kiya. Ye task leke browser kholta hai, form bharta hai, refund ke peeche padta hai, aur app band hone ke baad bhi kaam chalu rakhta hai.\n\nMeta ke hisaab se ye passwords aur payment details nahi dekhta, aur email ya purchase se pehle approval leta hai. Abhi iOS aur WhatsApp pe, Android jaldi.\n\nTech News Seedha ka agla episode agle Friday. Follow karlo, miss mat karna 🗞️",
+  "caption": "Rival AI bots WhatsApp se bahar, Meta ka Muse andar.\n\n16 December ko Meta ne India mein Muse launch kiya, apna personal AI agent. Ye plan banata hai, apne cloud computer ke browser mein forms bharta hai, aur Zomato, Swiggy, MakeMyTrip jaise lagbhag 20 partners ke saath kaam karta hai. Har purchase ya booking se pehle tumhari approval leta hai.\n\nAbhi iPhone aur WhatsApp pe, sirf 18+ ke liye. Android ki date abhi nahi aayi.\n\nTech News Seedha har Friday aayega. Follow karlo 🗞️",
   "hook_review": {
     "original": "Tumhara refund ab Meta ka AI ladega.",
-    "failed": [],
+    "failed": [
+      "Honest: the refund follow-up could not be confirmed in Meta's announcement or news coverage reachable from the run, so the hook could not be paid off with a sourced fact"
+    ],
     "alternatives": [
-      "Meta ka naya AI tumhare liye forms bharega, India mein.",
-      "App band karo, Meta ka AI phir bhi kaam karta rahega.",
+      "Meta ka AI ab khud Zomato pe order karega.",
+      "App band karo, Meta ka AI phir bhi kaam karta hai.",
       "Tumhare app ka agla user ek AI agent ho sakta hai."
     ],
-    "chosen": "Tumhara refund ab Meta ka AI ladega.",
-    "tension": "Tumhara refund",
-    "verdict": "kept",
-    "why": "Refund ka jhanjhat har kisi ko chubhta hai, aur 'refund' second word pe aa jaata hai, toh tension first second mein land hoti hai; alternatives mein surprise baad mein aata hai."
+    "chosen": "Rival AI bots WhatsApp se bahar, Meta ka Muse andar.",
+    "tension": "Rival AI bots WhatsApp se",
+    "verdict": "rewritten",
+    "why": "Irony in the first 5 words (rivals thrown out, Meta's own agent in), sourced by Reuters and TechCrunch; the others either bury the surprise or claim less."
   },
-  "hashtags": ["#AIAgents", "#TechNews", "#MetaAI", "#TechIndia", "#DevLife"],
+  "hashtags": [
+    "#AIAgents",
+    "#TechNews",
+    "#MetaAI",
+    "#TechIndia",
+    "#DevLife"
+  ],
   "sources": [
     "https://about.fb.com/news/2026/12/muse-is-now-available-in-india-the-worlds-first-personal-ai-agent-built-for-everyone/",
+    "https://www.thestar.com.my/tech/tech-news/2026/12/16/meta-launches-muse-ai-agent-in-india-days-after-booting-rival-agents-off-whatsapp",
     "https://techcrunch.com/2026/12/15/meta-brings-muse-to-india-after-forcing-instinct-off-whatsapp/",
-    "https://www.business-standard.com/technology/tech-news/meta-launches-muse-ai-agent-in-india-what-it-can-do-subscription-plans-126121600360_1.html"
+    "https://t2online.in/tech/tech-news/meta-brings-muse-ai-agent-to-india-with-zomato-swiggy-and-makemytrip/2009865",
+    "https://the-decoder.com/metas-muse-agent-gives-every-user-a-full-cloud-computer-running-ubuntu-linux/",
+    "https://www.etvbharat.com/en/technology/meta-muse-ai-agent-launch-india-price-token-packs-power-plan-maximum-plan-enn26121603566"
   ]
 }

@@ -14,5 +14,15 @@
         "company": "",
         "series": "intro",
         "episode": 0
+    },
+    {
+        "date": "2026-12-19",
+        "slug": "meta-muse",
+        "topic": "Meta Muse AI agent launches in India (16 Dec 2026), days after WhatsApp cut rival AI agents",
+        "company": "Meta",
+        "series": "news",
+        "episode": 1,
+        "one_off": true,
+        "hook": "Rival AI bots WhatsApp se bahar, Meta ka Muse andar."
     }
 ]
