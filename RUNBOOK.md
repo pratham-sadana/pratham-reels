@@ -204,7 +204,7 @@ earlier Reel. Never weaken that check to get a build through; rewrite the script
 ## 4. Build and check
 
 ```
-HF_TOKEN=hf_proxyinjected python3 pipeline/make_reel.py reels/<dir>/reel.json --stills
+HF_TOKEN=hf_proxyinjected GEMINI_API_KEY=proxyinjected python3 pipeline/make_reel.py reels/<dir>/reel.json --stills
 ```
 Make a contact sheet and look at it with Read:
 `ffmpeg -y -v error -pattern_type glob -i 'reels/<dir>/build/still_*.jpg' -vf "scale=300:533,tile=6x2" -frames:v 1 /tmp/sheet.jpg`
@@ -213,9 +213,13 @@ Also Read `reels/<dir>/build/cover.jpg`: it is the Reel's cover on Instagram. Ch
 it (step 2b). Fix overlapping or cut-off text, empty scenes, or a wrong-looking graph, then:
 ```
 rm reels/<dir>/build/timeline.json
-HF_TOKEN=hf_proxyinjected python3 pipeline/make_reel.py reels/<dir>/reel.json
+HF_TOKEN=hf_proxyinjected GEMINI_API_KEY=proxyinjected python3 pipeline/make_reel.py reels/<dir>/reel.json
 ```
 Takes about 10 minutes. Duration must be 45-80 s; if longer, cut lines and rebuild.
+The log ends with `voice engine:`. If it says `parler` although the Gemini secret is set, add one
+line to the final message: `🎙️ Gemini voice unavailable, used the old voice` with the logged reason
+(never print a key). Gemini speaks at natural speed, so a hook over 3.8 s means a shorter hook,
+not a faster voice.
 The build stops if `cover.jpg` is missing, blank or not 1080x1920 (`check_cover_file`). Never
 schedule without it. The full build stops if line 0 takes longer than 3.8 s to say in
 `build/timeline.json`: shorten the hook (step 3a still applies), delete timeline.json and rebuild.

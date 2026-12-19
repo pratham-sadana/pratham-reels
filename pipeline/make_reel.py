@@ -12,6 +12,15 @@ ENGINE = os.path.join(ROOT, "engine")
 SCENES = {"counter", "reaction", "graph", "servers", "wave", "list", "gate", "flow", "compare", "terminal", "bigtext", "end"}
 SPEAKER, TEMPO, GAP, LEAD, TAIL = "Rohit", 1.18, 0.10, 0.25, 1.2
 
+# Voice: Gemini TTS when GEMINI_API_KEY is set (the real key is injected by the environment's network
+# secret for generativelanguage.googleapis.com, so run with GEMINI_API_KEY=proxyinjected). If the key is
+# missing or Gemini fails, the whole Reel falls back to Indic Parler-TTS so the daily build never stops.
+GEMINI_MODEL = os.environ.get("GEMINI_TTS_MODEL", "gemini-3.8-flash-tts")
+GEMINI_VOICE = os.environ.get("GEMINI_TTS_VOICE", "Puck")   # upbeat male; alternatives: Achird, Zubenelgenubi, Sadachbia
+GEMINI_STYLE = ("a young Indian software engineer chatting with a friend over chai: casual, warm, quick and natural, "
+                "a little amused, Indian English accent on tech words, never like a news anchor or an announcer")
+GEMINI_TEMPO = 1.0  # no speed-up: stretching the voice is what made it sound robotic
+
 def sh(*a, **k): return subprocess.run(list(a), check=True, **k)
 def dur(p): return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]))
 
@@ -186,7 +195,51 @@ def validate(reel, reel_path=None):
     errs += cover_errors(reel)
     if errs: sys.exit("reel.json invalid:\n  " + "\n  ".join(errs))
 
-def voice(reel, out):
+class VoiceUnavailable(Exception): pass
+
+def gemini_line(text, raw, key):
+    """One line from Gemini TTS into raw (24 kHz mono WAV). Raises VoiceUnavailable on a hard failure."""
+    import base64, urllib.request, urllib.error
+    url = f"https://generativelanguage.googleapis.com/v1beta/models/{GEMINI_MODEL}:generateContent"
+    body = {"contents": [{"role": "user", "parts": [{"text": text, "speech_metadata": {"style": GEMINI_STYLE}}]}],
+            "generationConfig": {"responseModalities": ["AUDIO"],
+                                 "speechConfig": {"languageCode": "hi-IN",
+                                                  "voiceConfig": {"prebuiltVoiceConfig": {"voiceName": GEMINI_VOICE}}}}}
+    data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+    for attempt in range(6):
+        req = urllib.request.Request(url, data=data, method="POST",
+                                     headers={"Content-Type": "application/json", "x-goog-api-key": key})
+        try:
+            with urllib.request.urlopen(req, timeout=90) as r: resp = json.load(r)
+            part = resp["candidates"][0]["content"]["parts"][0]["inlineData"]
+            audio = base64.b64decode(part["data"])
+            mime = part.get("mimeType", "")
+            if audio[:4] == b"RIFF": open(raw, "wb").write(audio)
+            else:  # headerless 16-bit PCM, 24 kHz mono
+                sh("ffmpeg", "-y", "-v", "error", "-f", "s16le", "-ar", "24000", "-ac", "1", "-i", "pipe:0", raw, input=audio)
+            return mime
+        except urllib.error.HTTPError as e:
+            msg = e.read()[:300].decode("utf-8", "replace")
+            if e.code in (429, 500, 502, 503, 504) and attempt < 5:
+                m = re.search(r'"retryDelay":\s*"(\d+)', msg); wait = int(m.group(1)) + 1 if m else 15 * (attempt + 1)
+                print(f"    gemini {e.code}, retrying in {wait}s", flush=True); time.sleep(wait); continue
+            raise VoiceUnavailable(f"HTTP {e.code}: {msg}")
+        except (urllib.error.URLError, TimeoutError, KeyError, IndexError, ValueError) as e:
+            if attempt < 2: time.sleep(5); continue
+            raise VoiceUnavailable(repr(e)[:300])
+    raise VoiceUnavailable("too many retries")
+
+def voice_gemini(reel, out, key):
+    for i, l in enumerate(reel["lines"]):
+        t0 = time.time(); gemini_line(l["tts"], f"{out}/raw_{i:02d}.wav", key)
+        print(f"  gemini {i:2d} ({time.time()-t0:.0f}s)", flush=True)
+        if i + 1 < len(reel["lines"]): time.sleep(float(os.environ.get("GEMINI_TTS_PAUSE", "6")))  # stay under free-tier per-minute limits
+    # keep natural pauses: trim the ends, shorten only pauses longer than 0.35s
+    return GEMINI_TEMPO, ("silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                          "silenceremove=start_periods=1:start_threshold=-45dB,areverse,"
+                          "silenceremove=stop_periods=-1:stop_duration=0.35:stop_threshold=-45dB:stop_silence=0.3")
+
+def voice_parler(reel, out):
     import numpy as np, torch, soundfile as sf
     from parler_tts import ParlerTTSForConditionalGeneration
     from transformers import AutoTokenizer
@@ -198,7 +251,6 @@ def voice(reel, out):
     desc = (f"{SPEAKER} speaks in a casual, friendly and expressive conversational tone at a moderately fast pace, "
             "like talking to a friend. The recording is very clear and close-sounding with no background noise.")
     d = dtok(desc, return_tensors="pt")
-    t, lines = LEAD, []
     for i, l in enumerate(reel["lines"]):
         t0 = time.time(); torch.manual_seed(7 + i)
         p = tok(l["tts"], return_tensors="pt")
@@ -207,15 +259,28 @@ def voice(reel, out):
         a = a.cpu().numpy().squeeze()
         idx = np.where(np.abs(a) > 0.01)[0]
         if len(idx): a = a[max(0, idx[0] - int(.06 * SR)): idx[-1] + int(.06 * SR)]
+        sf.write(f"{out}/raw_{i:02d}.wav", a, SR)
+        print(f"  parler {i:2d} ({time.time()-t0:.0f}s)", flush=True)
+    return TEMPO, ("silenceremove=start_periods=1:start_threshold=-40dB:stop_periods=-1:stop_duration=0.14:"
+                   "stop_threshold=-40dB:stop_silence=0.14")
+
+def voice(reel, out):
+    key, engine = os.environ.get("GEMINI_API_KEY", "").strip(), None
+    if key:
+        try: tempo, trim = voice_gemini(reel, out, key); engine = f"gemini:{GEMINI_MODEL}:{GEMINI_VOICE}"
+        except VoiceUnavailable as e: print(f"  Gemini voice unavailable ({e}); falling back to Parler for the whole Reel", flush=True)
+    if engine is None:
+        tempo, trim = voice_parler(reel, out); engine = f"parler:{SPEAKER}"
+    t, lines = LEAD, []
+    for i, l in enumerate(reel["lines"]):
         raw, fin = f"{out}/raw_{i:02d}.wav", f"{out}/line_{i:02d}.wav"
-        sf.write(raw, a, SR)
-        sh("ffmpeg", "-y", "-v", "error", "-i", raw, "-af",
-           "silenceremove=start_periods=1:start_threshold=-40dB:stop_periods=-1:stop_duration=0.14:stop_threshold=-40dB:stop_silence=0.14,"
-           f"atempo={TEMPO}", fin)
+        af = trim + (f",atempo={tempo}" if abs(tempo - 1) > 1e-3 else "")
+        sh("ffmpeg", "-y", "-v", "error", "-i", raw, "-af", af, "-ar", "48000", fin)
         dd = dur(fin); lines.append({**l, "start": round(t, 3), "dur": round(dd, 3)}); t += dd + GAP
-        print(f"  voice {i:2d} {l['scene']:9s} {dd:5.2f}s ({time.time()-t0:.0f}s)", flush=True)
+        print(f"  voice {i:2d} {l['scene']:9s} {dd:5.2f}s", flush=True)
+    print(f"  voice engine: {engine}", flush=True)
     total = round(t + TAIL, 3)
-    tl = {"total": total, "lines": lines}
+    tl = {"total": total, "lines": lines, "voice_engine": engine}
     json.dump(tl, open(f"{out}/timeline.json", "w"), ensure_ascii=False, indent=1)
     ins, filt = [], []
     for i, l in enumerate(lines):
@@ -225,17 +290,52 @@ def voice(reel, out):
     sh("ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(filt), "-map", "[out]", "-ac", "2", f"{out}/voice.wav")
     return tl
 
+MUSIC_DIR, SFX_DIR = os.path.join(ENGINE, "music"), os.path.join(ENGINE, "sfx")
+MUSIC_GAIN = float(os.environ.get("REEL_MUSIC_GAIN", "0.16"))  # bed level before ducking (about -20 dB under the voice)
+
+def pick_music(seed):
+    """A track from engine/music: real tracks (mp3/m4a/wav other than lofi-default) win; rotate by date."""
+    found = sorted(f for f in glob.glob(f"{MUSIC_DIR}/*") if f.lower().endswith((".mp3", ".m4a", ".wav")))
+    real = [f for f in found if not os.path.basename(f).startswith("lofi-default")]
+    pool = real or found
+    return pool[sum(map(ord, seed)) % len(pool)] if pool else None
+
+def sfx_events(tl):
+    """(file, time, gain): a whoosh into every line after the hook, pops as list rows / flow nodes /
+    the right-hand compare card appear (timings match engine.html), and a ding on the end card."""
+    ev = []
+    for k, l in enumerate(tl["lines"]):
+        s, d, sc, p = l["start"], l["dur"], l.get("scene"), l.get("params", {}) or {}
+        if k > 0: ev.append(("whoosh", max(0, s - 0.25), 1.0))
+        if sc == "list": ev += [("pop", s + 0.6 + i * 0.35, 0.5) for i in range(min(7, len(p.get("rows", []))))]
+        elif sc == "flow": ev += [("tick", s + i * 0.25, 0.45) for i in range(min(5, len(p.get("nodes", []))))]
+        elif sc == "compare": ev.append(("pop", s + 0.5, 0.55))
+        elif sc == "end": ev.append(("ding", s + 0.1, 0.35))
+    return [(n, t, g) for n, t, g in ev if t < tl["total"] - 0.3]
+
 def mix(tl, out):
-    T = tl["total"]; starts = [l["start"] for l in tl["lines"]][1:]
-    pad = ("aevalsrc='0.20*sin(2*PI*110*t)+0.14*sin(2*PI*164.81*t)*(0.6+0.4*sin(2*PI*0.11*t))"
-           "+0.12*sin(2*PI*220*t)*(0.6+0.4*sin(2*PI*0.07*t+1))+0.08*sin(2*PI*261.63*t)*(0.5+0.5*sin(2*PI*0.05*t))"
-           f"+0.05*sin(2*PI*329.63*t)*(0.5+0.5*sin(2*PI*0.13*t+2))':s=48000:d={T}")
-    sh("ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", pad, "-af", f"lowpass=f=900,volume=0.22,afade=t=in:d=1.5,afade=t=out:st={T-2}:d=2", "-ac", "2", f"{out}/pad.wav")
+    T = tl["total"]
+    track = pick_music(os.path.basename(os.path.dirname(out)))
+    if track:  # loop the track to length, keep it under the voice, fade in and out
+        sh("ffmpeg", "-y", "-v", "error", "-stream_loop", "-1", "-i", track, "-t", f"{T:.3f}", "-af",
+           f"aresample=48000,highpass=f=60,lowpass=f=12000,volume={MUSIC_GAIN},afade=t=in:d=1.0,afade=t=out:st={max(0, T-2):.3f}:d=2",
+           "-ac", "2", f"{out}/pad.wav")
+        print(f"  music: {os.path.basename(track)}", flush=True)
+    else:  # old synthetic pad, only if engine/music is empty
+        pad = ("aevalsrc='0.20*sin(2*PI*110*t)+0.14*sin(2*PI*164.81*t)*(0.6+0.4*sin(2*PI*0.11*t))"
+               "+0.12*sin(2*PI*220*t)*(0.6+0.4*sin(2*PI*0.07*t+1))+0.08*sin(2*PI*261.63*t)*(0.5+0.5*sin(2*PI*0.05*t))"
+               f"+0.05*sin(2*PI*329.63*t)*(0.5+0.5*sin(2*PI*0.13*t+2))':s=48000:d={T}")
+        sh("ffmpeg", "-y", "-v", "error", "-f", "lavfi", "-i", pad, "-af", f"lowpass=f=900,volume=0.22,afade=t=in:d=1.5,afade=t=out:st={T-2}:d=2", "-ac", "2", f"{out}/pad.wav")
+    files = {"whoosh": f"{ENGINE}/whoosh.wav", "pop": f"{SFX_DIR}/pop.wav", "tick": f"{SFX_DIR}/tick.wav", "ding": f"{SFX_DIR}/ding.wav"}
+    ev = [(files[n], t, g) for n, t, g in sfx_events(tl) if os.path.exists(files[n])]
     ins, filt, lab = ["-i", f"{out}/voice.wav", "-i", f"{out}/pad.wav"], [], []
-    for i, s in enumerate(starts):
-        ins += ["-i", f"{ENGINE}/whoosh.wav"]; ms = int(max(0, s - 0.25) * 1000); filt.append(f"[{i+2}:a]adelay={ms}|{ms}[w{i}]"); lab.append(f"[w{i}]")
-    filt.append("[1:a][0:a]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[padd]")
-    filt.append(f"[0:a][padd]{''.join(lab)}amix=inputs={2+len(lab)}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]")
+    for i, (f, t, g) in enumerate(ev):
+        ins += ["-i", f]; ms = int(t * 1000)
+        filt.append(f"[{i+2}:a]aresample=48000,aformat=channel_layouts=stereo,volume={g},adelay={ms}|{ms}[s{i}]"); lab.append(f"[s{i}]")
+    filt.append("[0:a]asplit=2[v][vkey]")
+    # duck the music hard while he talks (about -12 dB), let it come back up in the gaps
+    filt.append("[1:a][vkey]sidechaincompress=threshold=0.02:ratio=10:attack=15:release=350:makeup=1[padd]")
+    filt.append(f"[v][padd]{''.join(lab)}amix=inputs={2+len(lab)}:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[out]")
     sh("ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(filt), "-map", "[out]", "-ar", "48000", f"{out}/mix.wav")
     sh("ffmpeg", "-y", "-v", "error", "-i", f"{out}/video_noaudio.mp4", "-i", f"{out}/mix.wav", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
        "-shortest", "-movflags", "+faststart", f"{out}/reel.mp4")

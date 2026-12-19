@@ -4,3 +4,5 @@ __pycache__/
 reels/*/reel.mp4
 reels/*/cover.jpg
 !engine/whoosh.wav
+!engine/sfx/*.wav
+!engine/music/*.wav

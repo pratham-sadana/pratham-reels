@@ -9,9 +9,21 @@ python3 pipeline/make_reel.py reels/<date>-<slug>/reel.json --stills   # quick v
 python3 pipeline/make_reel.py reels/<date>-<slug>/reel.json            # full build -> reel.mp4 + cover.jpg
 ```
 
-The voice is AI4Bharat Indic Parler-TTS (speaker "Rohit"), sped up 1.18x with pauses
-capped at 0.14 s. The model is gated on Hugging Face; the token comes from the cloud
-environment's network secret for huggingface.co, so run with `HF_TOKEN=hf_proxyinjected`.
+**Voice.** Gemini TTS (`gemini-3.8-flash-tts`, voice "Puck", free tier) when `GEMINI_API_KEY` is
+set, at natural speed with natural pauses. The real key is never in this repo: it is the cloud
+environment's network secret for `generativelanguage.googleapis.com` (header `x-goog-api-key`), so
+run with `GEMINI_API_KEY=proxyinjected`. If the key is missing or Gemini fails, the whole Reel falls
+back to AI4Bharat Indic Parler-TTS (speaker "Rohit", sped up 1.18x, pauses capped at 0.14 s), whose
+gated model uses the network secret for huggingface.co (`HF_TOKEN=hf_proxyinjected`). The build log
+and `build/timeline.json` (`voice_engine`) say which voice was used. Override with
+`GEMINI_TTS_VOICE` (e.g. Achird, Zubenelgenubi) or `GEMINI_TTS_MODEL`.
+
+**Music and sound effects.** A track from `engine/music/` loops under the voice and ducks about
+12 dB while he talks (`REEL_MUSIC_GAIN`, default 0.16). Real tracks dropped in that folder are used
+first, rotated by date; otherwise the generated `lofi-default.wav` plays. Sound effects: a whoosh into
+every line, pops as list rows and compare cards appear, ticks on flow nodes, a ding on the end card.
+`pipeline/make_sounds.py` regenerates the default beat and the pop, tick and ding. See
+`engine/music/README.md` for which tracks are safe to add.
 
 The daily procedure is in [RUNBOOK.md](RUNBOOK.md). Posted topics are in `history.json`.
 
