@@ -40,5 +40,14 @@
         "skip_3s": 50.4,
         "avg_watch_s": 9.5,
         "hook_lesson": "Two unfamiliar nouns (rival AI bots, Muse), no stake for the viewer, and a near-empty first frame: the scene faded in and its second card appeared after about a second."
+    },
+    {
+        "date": "2026-12-20",
+        "slug": "ollama",
+        "topic": "Ollama: run AI models locally (open source, REST API on localhost:11434, memory limits)",
+        "company": "Ollama",
+        "series": "ai",
+        "episode": 1,
+        "hook": "Tumhare laptop pe apna AI, aur API ka bill zero."
     }
 ]

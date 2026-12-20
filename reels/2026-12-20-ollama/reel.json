@@ -1,0 +1,191 @@
+{
+  "date": "2026-12-20",
+  "tag": "AI TOOL SUNDAY #1",
+  "title": "Ollama: laptop pe AI",
+  "handle": "@pratham.env",
+  "cover": {
+    "top": "Ep 1 · AI Tool Sunday",
+    "big": "Laptop pe apna AI",
+    "bottom": "API bill zero 👇",
+    "color": "green",
+    "visual": "server"
+  },
+  "lines": [
+    {
+      "scene": "terminal",
+      "params": {
+        "title": "tumhara laptop",
+        "lines": [
+          "$ ollama run gemma4",
+          "+ model: laptop pe chal raha hai",
+          "+ API bill: ₹0"
+        ]
+      },
+      "cap": "Tumhare laptop pe apna AI, aur API ka bill zero.",
+      "tts": "तुम्हारे लैपटॉप पे अपना ए आई, और ए पी आई का बिल ज़ीरो."
+    },
+    {
+      "scene": "list",
+      "params": {
+        "title": "OLLAMA",
+        "rows": [
+          [
+            "License",
+            "MIT",
+            "good"
+          ],
+          [
+            "Mac · Win · Linux",
+            "1 command",
+            "good"
+          ],
+          [
+            "Docker",
+            "image hai",
+            "good"
+          ]
+        ],
+        "stamp": "OPEN SOURCE",
+        "stampColor": "green"
+      },
+      "cap": "Tool ka naam hai Ollama. Open source, MIT license, aur Mac, Windows, Linux teeno pe chalta hai.",
+      "tts": "टूल का नाम है ओलामा. ओपन सोर्स, एम आई टी लाइसेंस, और मैक, विंडोज़, लिनक्स तीनों पे चलता है."
+    },
+    {
+      "scene": "terminal",
+      "params": {
+        "title": "install",
+        "lines": [
+          "$ curl -fsSL https://ollama.com/install.sh | sh",
+          "$ ollama run gemma4",
+          "+ model ready, ab sawaal poocho"
+        ]
+      },
+      "cap": "Ek command se install, phir ollama run gemma4, aur model tumhare terminal mein jawab dene lagta hai.",
+      "tts": "एक कमांड से इंस्टॉल, फिर ओलामा रन जेम्मा फ़ोर, और मॉडल तुम्हारे टर्मिनल में जवाब देने लगता है."
+    },
+    {
+      "scene": "flow",
+      "params": {
+        "nodes": [
+          "Tumhara app",
+          {
+            "name": "localhost:11434",
+            "sub": "REST API"
+          },
+          {
+            "name": "Ollama",
+            "sub": "model laptop pe"
+          }
+        ],
+        "highlight": 1,
+        "highlightColor": "cyan",
+        "label": "dev wala part"
+      },
+      "cap": "Developers ke liye maza yahan hai: ye localhost 11434 pe ek REST API khol deta hai.",
+      "tts": "डेवलपर्स के लिए मज़ा यहाँ है: ये लोकलहोस्ट वन वन फ़ोर थ्री फ़ोर पे एक रेस्ट ए पी आई खोल देता है."
+    },
+    {
+      "scene": "terminal",
+      "params": {
+        "title": "tumhara code",
+        "lines": [
+          "$ pip install ollama",
+          "$ npm i ollama",
+          "+ chat(model='gemma4', messages=[...])"
+        ]
+      },
+      "cap": "Python mein pip install ollama, JavaScript mein npm i ollama, aur app se seedha chat call kar sakte ho.",
+      "tts": "पाइथन में पिप इंस्टॉल ओलामा, जावास्क्रिप्ट में एन पी एम आई ओलामा, और ऐप से सीधा चैट कॉल कर सकते हो."
+    },
+    {
+      "scene": "compare",
+      "params": {
+        "left": {
+          "title": "Local model",
+          "value": "prompts laptop pe",
+          "sub": "Ollama ko nahi dikhte",
+          "color": "green"
+        },
+        "right": {
+          "title": "Cloud models",
+          "value": "server pe process",
+          "sub": "cloud features band ho sakte",
+          "color": "orange"
+        },
+        "label": "Ollama FAQ ke hisaab se"
+      },
+      "cap": "Privacy bonus: unka FAQ kehta hai, local chalao toh Ollama tumhare prompts dekhta hi nahi.",
+      "tts": "प्राइवेसी बोनस: उनका एफ़ ए क्यू कहता है, लोकल चलाओ तो ओलामा तुम्हारे प्रॉम्प्ट्स देखता ही नहीं."
+    },
+    {
+      "scene": "counter",
+      "params": {
+        "to": 42,
+        "from": 42,
+        "suffix": " GB",
+        "format": "plain",
+        "badge": "llama3:70b",
+        "badgeColor": "red",
+        "sub": "FAQ ka example",
+        "label": "itni memory le raha hai"
+      },
+      "cap": "Lekin catch bhi hai: bade model bahut memory khaate hain. FAQ ka 70B wala example 42 GB le raha hai.",
+      "tts": "लेकिन कैच भी है: बड़े मॉडल बहुत मेमरी खाते हैं. एफ़ ए क्यू का सेवेंटी बी वाला एग्ज़ाम्पल बयालीस जी बी ले रहा है."
+    },
+    {
+      "scene": "terminal",
+      "params": {
+        "title": "check karo",
+        "lines": [
+          "$ ollama ps",
+          "NAME      SIZE    PROCESSOR",
+          "+ 100% GPU   = full speed",
+          "! 100% CPU   = system memory"
+        ]
+      },
+      "cap": "Laptop chhota hai toh chhote model se shuru karo, aur ollama ps se dekho model GPU pe hai ya CPU pe.",
+      "tts": "लैपटॉप छोटा है तो छोटे मॉडल से शुरू करो, और ओलामा पी एस से देखो मॉडल जी पी यू पे है या सी पी यू पे."
+    },
+    {
+      "scene": "end",
+      "params": {
+        "top": "Tumhare project mein",
+        "big": "kya local chalega?",
+        "bottom": "Comment karo 👇",
+        "color": "green",
+        "pill": "AI Tool Sunday · har Sunday"
+      },
+      "cap": "Comment mein batao, tumhare project ka kaunsa kaam local AI pe shift ho sakta hai.",
+      "tts": "कमेंट में बताओ, तुम्हारे प्रोजेक्ट का कौनसा काम लोकल ए आई पे शिफ़्ट हो सकता है."
+    }
+  ],
+  "caption": "Tumhare laptop pe apna AI, aur API ka bill zero.\n\nOllama open source hai (MIT license) aur Mac, Windows, Linux pe ek command se install hota hai. ollama run gemma4 se terminal mein chat, aur localhost:11434 pe REST API, toh tumhara app bhi isse baat kar sakta hai.\n\nCatch: bade models bahut memory lete hain, toh chhote model se shuru karo.\n\nHar Sunday ek naya AI tool, seedhi bhasha mein. Follow karlo 🛠️",
+  "hook_review": {
+    "original": "Tumhare laptop pe apna AI, aur API ka bill zero.",
+    "failed": [],
+    "alternatives": [
+      "Tumhare prompts ab kisi server pe jaayenge hi nahi.",
+      "Laptop pe ChatGPT jaisa model, bina internet ke.",
+      "API ka bill zero, aur AI phir bhi chalta hai."
+    ],
+    "chosen": "Tumhare laptop pe apna AI, aur API ka bill zero.",
+    "tension": "apna AI",
+    "familiar": "laptop",
+    "stake": "Tumhara paisa (no per-request API bill) and your prompts staying on your own machine.",
+    "verdict": "kept",
+    "why": "Starts on the viewer's own laptop and a free AI of their own; the alternatives either compare to another product or put the stake after word five."
+  },
+  "hashtags": [
+    "#Ollama",
+    "#LocalAI",
+    "#AITools",
+    "#TechIndia",
+    "#DevLife"
+  ],
+  "sources": [
+    "https://github.com/ollama/ollama/blob/main/README.md",
+    "https://github.com/ollama/ollama/blob/main/LICENSE",
+    "https://github.com/ollama/ollama/blob/main/docs/faq.mdx"
+  ]
+}
