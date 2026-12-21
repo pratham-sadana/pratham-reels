@@ -1,0 +1,224 @@
+{
+  "date": "2026-12-21",
+  "tag": "SCALE KI KAHANI #2",
+  "title": "GitLab ka khaali backup",
+  "handle": "@pratham.env",
+  "cover": {
+    "top": "Ep 2 · GitLab, 2017",
+    "big": "Backup khaali nikla",
+    "bottom": "Scale Ki Kahani 👇",
+    "color": "red",
+    "visual": "server"
+  },
+  "lines": [
+    {
+      "scene": "terminal",
+      "params": {
+        "title": "db-backups",
+        "lines": [
+          "$ aws s3 ls s3://db-backups/",
+          "! (khaali)",
+          "! koi recent backup nahi"
+        ]
+      },
+      "cap": "Tumhara backup bhi khaali ho sakta hai. GitLab ka tha.",
+      "tts": "तुम्हारा बैकअप भी ख़ाली हो सकता है. गिटलैब का था."
+    },
+    {
+      "scene": "servers",
+      "params": {
+        "count": 2,
+        "state": "down",
+        "downIndex": 0,
+        "badge": "rm -rf",
+        "label": "db1 = primary, db2 = secondary"
+      },
+      "cap": "2017 mein GitLab ke ek engineer ne database folder wipe kiya, ye soch ke ki secondary server hai. Wo primary tha.",
+      "tts": "टू थाउज़ंड सेवेनटीन में गिटलैब के एक इंजीनियर ने डेटाबेस फ़ोल्डर वाइप किया, ये सोच के कि सेकेंडरी सर्वर है. वो प्राइमरी था."
+    },
+    {
+      "scene": "counter",
+      "params": {
+        "to": 300,
+        "from": 0,
+        "suffix": " GB",
+        "format": "plain",
+        "badge": "DELETED",
+        "badgeColor": "red",
+        "sub": "production database",
+        "label": "ek-do second mein"
+      },
+      "cap": "Ek-do second mein command rok di, par tab tak lagbhag 300 GB data ja chuka tha.",
+      "tts": "एक-दो सेकंड में कमांड रोक दी, पर तब तक लगभग तीन सौ जी बी डेटा जा चुका था."
+    },
+    {
+      "scene": "list",
+      "params": {
+        "title": "BACKUP PLAN",
+        "rows": [
+          [
+            "pg_dump → S3",
+            "khaali",
+            "bad"
+          ],
+          [
+            "Azure snapshots",
+            "DB pe band",
+            "bad"
+          ],
+          [
+            "Replication",
+            "wo bhi wipe",
+            "bad"
+          ],
+          [
+            "LVM snapshot",
+            "6 ghante purana",
+            "good"
+          ]
+        ],
+        "stamp": "SIRF 1 BACHA",
+        "stampColor": "orange"
+      },
+      "cap": "Ab backups ki baari. Plan mein chaar tarike the, aur sirf ek kaam aaya.",
+      "tts": "अब बैकअप्स की बारी. प्लान में चार तरीक़े थे, और सिर्फ़ एक काम आया."
+    },
+    {
+      "scene": "terminal",
+      "params": {
+        "title": "daily backup job",
+        "lines": [
+          "$ pg_dump gitlabhq_production",
+          "! pg_dump version: 9.2",
+          "! server version: 9.6",
+          "! backup failed"
+        ]
+      },
+      "cap": "Daily pg_dump backup chal raha tha, par galat version se. Database 9.6 pe tha, pg_dump 9.2 pe, toh har baar error.",
+      "tts": "डेली पी जी डंप बैकअप चल रहा था, पर ग़लत वर्ज़न से. डेटाबेस नाइन पॉइंट सिक्स पे था, पी जी डंप नाइन पॉइंट टू पे, तो हर बार एरर."
+    },
+    {
+      "scene": "reaction",
+      "params": {
+        "object": "db",
+        "symbol": "?",
+        "bubbleColor": "orange",
+        "label": "error emails: rejected"
+      },
+      "cap": "Error ki email bhi jaati thi, lekin DMARC setup na hone se reject ho jaati. Kisi ko pata hi nahi chala.",
+      "tts": "एरर की ईमेल भी जाती थी, लेकिन डी मार्क सेटअप ना होने से रिजेक्ट हो जाती. किसी को पता ही नहीं चला."
+    },
+    {
+      "scene": "servers",
+      "params": {
+        "count": 2,
+        "state": "warming",
+        "badge": "LVM SNAPSHOT",
+        "label": "6 ghante pehle, manually liya"
+      },
+      "cap": "Bachaav ek engineer ka manual LVM snapshot tha, jo outage se lagbhag 6 ghante pehle liya gaya tha.",
+      "tts": "बचाव एक इंजीनियर का मैनुअल एल वी एम स्नैपशॉट था, जो आउटेज से लगभग छह घंटे पहले लिया गया था."
+    },
+    {
+      "scene": "counter",
+      "params": {
+        "to": 18,
+        "from": 0,
+        "suffix": " ghante",
+        "format": "plain",
+        "badge": "SLOW DISKS",
+        "badgeColor": "orange",
+        "sub": "~60 Mbps network disks",
+        "label": "sirf data copy karne mein"
+      },
+      "cap": "Par disks itni slow thi ki sirf data copy karne mein lagbhag 18 ghante lag gaye.",
+      "tts": "पर डिस्क्स इतनी स्लो थीं कि सिर्फ़ डेटा कॉपी करने में लगभग अठारह घंटे लग गए."
+    },
+    {
+      "scene": "compare",
+      "params": {
+        "left": {
+          "title": "Gaya",
+          "value": "~5,000 projects",
+          "sub": "5,000 comments, 700 naye users",
+          "color": "red"
+        },
+        "right": {
+          "title": "Bacha",
+          "value": "Git repos",
+          "sub": "code safe raha",
+          "color": "green"
+        },
+        "label": "6 ghante ka database data"
+      },
+      "cap": "Lagbhag 5,000 projects, 5,000 comments aur 700 naye accounts ka data gaya. Code repos safe rahe.",
+      "tts": "लगभग पाँच हज़ार प्रोजेक्ट्स, पाँच हज़ार कमेंट्स और सात सौ नए अकाउंट्स का डेटा गया. कोड रिपोज़ सेफ़ रहे."
+    },
+    {
+      "scene": "counter",
+      "params": {
+        "to": 5000,
+        "from": 0,
+        "format": "indian",
+        "badge": "● LIVE",
+        "badgeColor": "red",
+        "sub": "YouTube · recovery stream",
+        "label": "peak viewers"
+      },
+      "cap": "Mazedaar baat: poori recovery YouTube pe live dikhayi, aur peak pe lagbhag 5,000 log dekh rahe the.",
+      "tts": "मज़ेदार बात: पूरी रिकवरी यूट्यूब पे लाइव दिखाई, और पीक पे लगभग पाँच हज़ार लोग देख रहे थे."
+    },
+    {
+      "scene": "terminal",
+      "params": {
+        "title": "har hafte",
+        "lines": [
+          "$ restore latest-backup --to test-db",
+          "+ restore OK",
+          "+ alert agar fail ho"
+        ]
+      },
+      "cap": "Lesson seedha hai: backup lena kaafi nahi, usse restore karke test karo, aur fail hone pe alert lagao.",
+      "tts": "लेसन सीधा है: बैकअप लेना काफ़ी नहीं, उसे रिस्टोर करके टेस्ट करो, और फ़ेल होने पे अलर्ट लगाओ."
+    },
+    {
+      "scene": "end",
+      "params": {
+        "top": "Aakhri baar kab",
+        "big": "backup restore kiya?",
+        "bottom": "Comment karo 👇",
+        "color": "red",
+        "pill": "Scale Ki Kahani · har Mon-Thu"
+      },
+      "cap": "Tumne apna backup aakhri baar kab restore karke dekha tha? Comment karo, sach bolna.",
+      "tts": "तुमने अपना बैकअप आख़िरी बार कब रिस्टोर करके देखा था? कमेंट करो, सच बोलना."
+    }
+  ],
+  "caption": "Tumhara backup bhi khaali ho sakta hai. GitLab ka tha.\n\n2017 mein ek engineer ne galti se primary database wipe kar diya, lagbhag 300 GB. Daily pg_dump backup galat version ki wajah se fail ho raha tha, aur error emails reject ho rahi thi. Bachaav sirf ek manual snapshot tha jo 6 ghante purana tha.\n\nBackup tab tak backup nahi jab tak restore karke test na kiya ho.\n\nHar Mon-Thu ek nayi Scale Ki Kahani, follow karlo 💾",
+  "hook_review": {
+    "original": "Tumhara backup bhi khaali ho sakta hai. GitLab ka tha.",
+    "failed": [],
+    "alternatives": [
+      "300 GB production data, ek command mein gaya.",
+      "GitLab ke chaar backup the, kaam aaya sirf ek.",
+      "Galat server pe rm -rf, aur production database gaya."
+    ],
+    "chosen": "Tumhara backup bhi khaali ho sakta hai. GitLab ka tha.",
+    "tension": "khaali",
+    "familiar": "backup",
+    "stake": "Their own backups might be silently failing, like GitLab's were.",
+    "verdict": "kept",
+    "why": "Starts on the viewer's own backup and an empty-backup surprise in five words; the alternatives lead with a number or a command a casual scroller doesn't feel."
+  },
+  "hashtags": [
+    "#DevOps",
+    "#Database",
+    "#GitLab",
+    "#TechIndia",
+    "#DevLife"
+  ],
+  "sources": [
+    "https://about.gitlab.com/blog/postmortem-of-database-outage-of-january-31/",
+    "https://gitlab.com/gitlab-com/www-gitlab-com/blob/b77042e84af43f9acb0e774fb1e08892102dee38/source/posts/2017-02-10-postmortem-of-database-outage-of-january-31.html.md"
+  ]
+}

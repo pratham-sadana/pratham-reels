@@ -8,5 +8,13 @@
     "asked_by": "Pratham, 19 Dec 2026",
     "draft": "reels/2026-12-19-meta-muse/reel.json",
     "draft_note": "A sourced script for this topic is already written there and passes the build's hook, slop and privacy checks. Use it as the starting draft: still do the fact check against its sources, the hook review, slop review and privacy gate, then build and schedule as RUNBOOK says."
+  },
+  "2026-12-27": {
+    "series": "ai",
+    "one_off": false,
+    "topic": "Ollama (AI Tool Sunday #1), already built",
+    "rules": "The Reel was built and checked on 20 Dec but never scheduled. Do not build a new one: check that reels/2026-12-20-ollama/reel.json still passes the build checks, reuse the existing media at media/2026-12-20-ollama/ (reel.mp4, cover.jpg), and schedule it as RUNBOOK step 6 says. Then set its history.json entry 'posted' to true.",
+    "asked_by": "daily run, 21 Dec 2026 (recovering the unposted 20 Dec Reel)",
+    "draft": "reels/2026-12-20-ollama/reel.json"
   }
 }

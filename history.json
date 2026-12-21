@@ -42,12 +42,23 @@
         "hook_lesson": "Two unfamiliar nouns (rival AI bots, Muse), no stake for the viewer, and a near-empty first frame: the scene faded in and its second card appeared after about a second."
     },
     {
-        "date": "2026-12-20",
+        "date": "2026-12-21",
+        "slug": "gitlab-backup",
+        "topic": "GitLab.com database outage, 31 Jan 2017: primary DB wiped, pg_dump backups silently failing, 6-hour-old LVM snapshot saved it",
+        "company": "GitLab",
+        "series": "scale",
+        "episode": 2,
+        "hook": "Tumhara backup bhi khaali ho sakta hai. GitLab ka tha."
+    },
+    {
+        "date": "2026-12-27",
         "slug": "ollama",
         "topic": "Ollama: run AI models locally (open source, REST API on localhost:11434, memory limits)",
         "company": "Ollama",
         "series": "ai",
         "episode": 1,
-        "hook": "Tumhare laptop pe apna AI, aur API ka bill zero."
+        "hook": "Tumhare laptop pe apna AI, aur API ka bill zero.",
+        "posted": false,
+        "note": "Built 20 Dec but never scheduled: the Metricool scheduling call waited for an approval nobody answered. Moved to 27 Dec via overrides.json."
     }
 ]
