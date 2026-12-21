@@ -9,7 +9,7 @@ import glob, json, os, re, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENGINE = os.path.join(ROOT, "engine")
-SCENES = {"counter", "reaction", "graph", "servers", "wave", "list", "gate", "flow", "compare", "terminal", "bigtext", "end"}
+SCENES = {"counter", "reaction", "graph", "servers", "wave", "list", "gate", "flow", "compare", "terminal", "bigtext", "end", "window", "timeline"}
 SPEAKER, TEMPO, GAP, LEAD, TAIL = "Rohit", 1.18, 0.10, 0.25, 1.2
 
 def sh(*a, **k): return subprocess.run(list(a), check=True, **k)
@@ -119,7 +119,7 @@ def hook_errors(reel):
         errs.append("hook_review.verdict must be 'kept' or 'rewritten'")
     if not str(hr.get("why", "")).strip():
         errs.append("hook_review.why: say in one line why the chosen hook beat the others")
-    if str(hr.get("chosen", "")).strip() != first:
+    if str(hr.get("chosen", "")).strip().replace("*", "") != first.replace("*", ""):
         errs.append("hook_review.chosen must be exactly line 0's cap (the hook that ships)")
     if len(first.split()) > HOOK_MAX_WORDS:
         errs.append(f"line 0 (hook) has {len(first.split())} words; keep it to {HOOK_MAX_WORDS} or fewer")
@@ -128,7 +128,7 @@ def hook_errors(reel):
                     f"({HOOK_BAD_OPENERS.match(first).group(0).strip()!r}); open on the problem, surprise or tension")
     # the tension word(s) must be in the first on-screen chunk
     tension = str(hr.get("tension", "")).strip()
-    head = " ".join(first.split()[:HOOK_FIRST_WORDS]).lower()
+    head = " ".join(first.replace("*", "").split()[:HOOK_FIRST_WORDS]).lower()
     if not tension:
         errs.append("hook_review.tension: name the word(s) that carry the problem, surprise or tension")
     elif tension.lower() not in head:
@@ -158,6 +158,25 @@ def hook_timing_errors(tl):
     if ls and ls[0].get("dur", 0) > HOOK_MAX_SECONDS:
         return [f"line 0 (hook) takes {ls[0]['dur']:.1f}s to say; keep it under {HOOK_MAX_SECONDS}s (shorten it, RUNBOOK 3a)"]
     return []
+
+def style_of(reel):
+    return reel.get("style") or ("lime" if str(reel.get("date", "")) >= "2026-12-22" else "classic")
+
+def lime_errors(reel):
+    """Lime style (RUNBOOK 'Visual style'): short lines, one or two *key words* per line, varied scenes."""
+    if style_of(reel) != "lime": return []
+    errs, lines = [], reel.get("lines", [])
+    if lines and "*" not in " ".join(lines[0].get("cap", "").split()[:HOOK_FIRST_WORDS]):
+        errs.append("line 0: mark the hook's key word with *asterisks* inside the first 5 words (it shows in lime)")
+    for i, l in enumerate(lines):
+        cap = l.get("cap", "")
+        if cap.count("*") % 2: errs.append(f"line {i}: unbalanced * in cap")
+        if len(re.findall(r"\*[^*]+\*", cap)) > 2: errs.append(f"line {i}: at most 2 *key words* per line")
+        if len(cap.replace("*", "").split()) > 14: errs.append(f"line {i}: {len(cap.split())} words; keep lines to 14 words so the picture changes every 3-4 s")
+        if i >= 2 and lines[i-1].get("scene") == l.get("scene") == lines[i-2].get("scene"):
+            errs.append(f"line {i}: third '{l.get('scene')}' in a row; change the picture")
+    if not 12 <= len(lines) <= 18: errs.append(f"{len(lines)} lines; the lime style uses 12-18 short lines")
+    return errs
 
 def cover_errors(reel):
     errs, cv = [], reel.get("cover", {})
@@ -193,6 +212,7 @@ def validate(reel, reel_path=None):
     errs += privacy_errors(reel)
     errs += hook_errors(reel)
     errs += cover_errors(reel)
+    errs += lime_errors(reel)
     if errs: sys.exit("reel.json invalid:\n  " + "\n  ".join(errs))
 
 def voice(reel, out):

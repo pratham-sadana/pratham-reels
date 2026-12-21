@@ -86,3 +86,5 @@ breathe, mispronounced English, unnatural emphasis, and identical rhythm across 
 - Every scene must show the idea of its line (graph for numbers, terminal for a bug, flow for
   architecture). No decorative bigtext just to fill time; at most 3 bigtext scenes per Reel.
 - No AI-generated photos of people, logos or fake screenshots. Only the engine's own scenes.
+  `window` mockups show generic UI (file lists, a simple app, a terminal); never a real company's
+  logo, page or app screen recreated to look real.

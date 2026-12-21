@@ -27,7 +27,7 @@ The separate daily LinkedIn text post lives in [linkedin/](linkedin/README.md) (
   "handle": "@pratham.env",
   "cover": { "top": "2.5 crore log, ek saath", "big": "Hotstar kaise bacha?", "bottom": "Dev case study 👇",
              "color": "yellow", "visual": "graph" },   // visual: graph | server
-  "lines": [                                // 9-12 lines, one scene each, ~60 s total
+  "lines": [                                // lime style: 12-18 short lines, one scene each, ~60 s total
     { "scene": "counter", "params": { ... },
       "tts": "ट्वेंटी नाइनटीन. इंडिया वर्सेस न्यूज़ीलैंड...",   // what the voice says: PURE Devanagari
       "cap": "2019. India vs New Zealand, ..." }          // on-screen caption: Roman Hinglish
@@ -45,6 +45,16 @@ phonetically (ऑटोस्केलिंग, सर्वर्स, लो�
 (ट्वेंटी-फ़ाइव मिलियन, ढाई करोड़). No digits, no Latin letters. Avoid "..." more than once per line.
 `cap` is the same sentence in Roman Hinglish (digits fine).
 
+## Visual style
+
+`"style": "lime"` is the default for Reels dated 22 Dec 2026 or later (modelled on a reference Reel
+Pratham sent): near-black background, one neon-lime accent, no header, captions at the top that build
+word by word (2-4 word phrases), **key words wrapped in `*asterisks*` in `cap` show in lime with an
+underline** (1-2 per line, one inside the hook's first 5 words), a slow camera push on every scene
+and hard cuts between lines. Favour `window`, `timeline` and `terminal` scenes. Older Reels render in
+`"classic"` (the original blue look). Preview frames without a browser are not possible in every
+session; the daily run checks stills as RUNBOOK step 4 says.
+
 ## Scenes and params
 
 Colors: blue, cyan, orange, red, green, yellow, purple, ink.
@@ -61,6 +71,8 @@ Colors: blue, cyan, orange, red, green, yellow, purple, ink.
 | `flow` | architecture diagram, top to bottom | `nodes` (max 5, string or {name, sub}), `highlight` idx, `highlightColor`, `broken` idx, `label` |
 | `compare` | before vs after cards | `left`/`right` {title, value, sub, color}, `arrow` (bool), `label` |
 | `terminal` | typed terminal output | `title`, `lines` (prefix "$" cyan, "!" red, "+" green; max 11) |
+| `window` | macOS-style window mockup (generic UI only) | `kind` files/app/terminal/browser, `title`, `rows` (files: [name, right] e.g. a hash; app: [label, done]; max 10), `lines` (terminal; ">" prompt, "!" red, "+" lime), `heading` (app), `badge` (app), `url` (browser), `highlight` idx, `tag` (white label like HEAD), `light` |
+| `timeline` | git-style lime line with nodes; the camera glides to the active node | `nodes` [{label, sub, tag, bad}] (max 12), `active` idx, `from` idx, `gap`, `label` |
 | `bigtext` | a big statement | `top`, `big`, `bottom`, `color`, `pill`, `pillColor` |
 | `end` | closing CTA | `top`, `big`, `bottom`, `color`, `pill` |
 
