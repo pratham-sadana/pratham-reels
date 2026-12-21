@@ -7,7 +7,7 @@
 // window.setReel(reel, timeline); window.render(t); window.renderCover();
 const W = 1080, H = 1920;
 const cv = document.getElementById('c');
-const g = cv.getContext('2d');
+let g = cv.getContext('2d');
 const C = {
   bg: '#0A0E19', bg2: '#111830', grid: 'rgba(120,150,255,0.06)',
   ink: '#F4F6FB', dim: '#8A93AD', blue: '#3D8BFF', cyan: '#38D9F5',
@@ -153,6 +153,100 @@ function curveArea(P, endX, color) {
   g.lineTo(P[P.length-1][0], GY + GH); g.closePath(); g.fill(); g.restore();
 }
 const hexA = (hex, a) => { const h = col(hex).replace('#', ''); const n = parseInt(h, 16); return `rgba(${n>>16&255},${n>>8&255},${n&255},${a})`; };
+
+function winSize(p) { const kind = p.kind || 'files', rows = (p.rows || p.lines || []).slice(0, 10), rh = kind === 'terminal' ? 64 : 66;
+  return [p.w || 860, p.h || Math.max(360, 150 + rows.length * rh + (kind === 'app' ? 90 : 40))]; }
+// draws a window mockup into the box x,y,w,h on the current context g
+function winDraw(x, y, w, h, lt, d, T, p) {
+    const kind = p.kind || 'files', light = p.kind === 'app' || p.light;
+    const rows = (p.rows || p.lines || []).slice(0, 10), rh = kind === 'terminal' ? 64 : 66;
+    g.fillStyle = light ? '#FAFAFA' : '#151517'; g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 60; g.shadowOffsetY = 20; rr(x, y, w, h, 22); g.fill();
+    g.shadowBlur = 0; g.shadowOffsetY = 0; g.strokeStyle = light ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.12)'; g.lineWidth = 2; rr(x, y, w, h, 22); g.stroke();
+    g.fillStyle = light ? '#ECECEE' : '#1F1F22'; rr(x, y, w, 64, 22); g.fill(); g.fillRect(x, y + 40, w, 24);
+    ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(x + 36 + i * 30, y + 32, 9, 0, 7); g.fill(); });
+    text(p.title || '', x + w/2, y + 32, 26, light ? '#6E6E73' : C.dim, 600, 'center', 1, w - 240);
+    const fg = light ? '#1D1D1F' : C.ink, sub = light ? '#86868B' : C.dim;
+    if (kind === 'app') { text(p.heading || '', x + 50, y + 125, 54, fg, 800, 'left', 1, w - 100);
+      rows.forEach((r, i) => { const ra = eo((lt - 0.3 - i * 0.2) / 0.3); if (ra <= 0) return; const ry = y + 200 + i * rh;
+        const done = Array.isArray(r) ? r[1] : true, label = Array.isArray(r) ? r[0] : r;
+        g.save(); g.globalAlpha = ra; g.fillStyle = done ? '#1D1D1F' : '#FFFFFF'; g.strokeStyle = '#1D1D1F'; g.lineWidth = 3; rr(x + 50, ry - 18, 36, 36, 8); g.fill(); g.stroke();
+        if (done) { g.strokeStyle = '#FFFFFF'; g.lineWidth = 5; g.beginPath(); g.moveTo(x + 58, ry); g.lineTo(x + 66, ry + 9); g.lineTo(x + 79, ry - 9); g.stroke(); }
+        g.restore(); text(label, x + 110, ry, 40, fg, 600, 'left', ra, w - 160); });
+      if (p.badge) text(p.badge, x + 50, y + 200 + rows.length * rh + 10, 34, '#E8590C', 700, 'left', 1, w - 100); }
+    else if (kind === 'terminal') { const total = rows.reduce((t, l) => t + l.length, 0); let chars = Math.floor(clamp(lt / (d * 0.7)) * total);
+      g.font = `600 38px ${MONO}`; g.textBaseline = 'middle'; g.textAlign = 'left';
+      rows.forEach((l, i) => { if (chars <= 0) return; const shown = l.slice(0, chars); chars -= l.length;
+        g.fillStyle = l[0] === '!' ? C.red : l[0] === '+' ? LIME : l[0] === '>' || l[0] === '$' ? C.ink : C.dim;
+        g.fillText(l[0] === '!' || l[0] === '+' ? shown.slice(1) : shown, x + 40, y + 120 + i * rh, w - 80); });
+      if (Math.floor(T * 2) % 2) { g.fillStyle = C.ink; g.fillRect(x + 40, y + 100 + Math.min(rows.length, 9) * rh, 20, 40); } }
+    else { if (kind === 'browser') { g.fillStyle = light ? '#E3E3E6' : '#232326'; rr(x + 40, y + 88, w - 80, 52, 26); g.fill(); text(p.url || '', x + 70, y + 114, 26, sub, 500, 'left', 1, w - 140); }
+      const top = y + (kind === 'browser' ? 190 : 120);
+      rows.forEach((r, i) => { const ra = eo((lt - 0.2 - i * 0.12) / 0.3); if (ra <= 0) return; const ry = top + i * rh;
+        const label = Array.isArray(r) ? r[0] : r, right = Array.isArray(r) ? r[1] : '', hi = p.highlight === i;
+        if (hi) { g.save(); g.globalAlpha = ra; g.fillStyle = hexA('blue', 0.14); rr(x + 24, ry - 28, w - 48, 56, 12); g.fill(); g.restore(); }
+        if (kind === 'files') { g.save(); g.globalAlpha = ra; g.fillStyle = /\/$|^[^.]+$/.test(label) ? '#5AA9F7' : (light ? '#C7C7CC' : '#D1D1D6'); rr(x + 44, ry - 16, 26, 32, 4); g.fill(); g.restore(); }
+        text(label, x + (kind === 'files' ? 90 : 44), ry, 36, hi ? LIME : fg, hi ? 800 : 500, 'left', ra, w * 0.62);
+        if (right) { g.save(); g.globalAlpha = ra; g.font = `500 28px ${MONO}`; g.fillStyle = sub; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(right, x + w - 40, ry); g.restore(); } }); }
+    if (p.tag) { const ta = back((lt - d * 0.35) / 0.4); if (ta > 0) { g.save(); g.translate(x + w - 120, y - 10); g.scale(ta, ta);
+      g.font = `700 34px ${MONO}`; const tw = g.measureText(p.tag).width + 40; g.fillStyle = '#F5F5F7'; rr(-tw/2, -30, tw, 60, 12); g.fill();
+      g.fillStyle = '#111'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.tag, 0, 2); g.restore(); } }
+}
+
+// ---------- pseudo-3D (Canvas 2D only: no WebGL, renders anywhere the 2D engine does) ----------
+function mkCanvas(w, h) { const c = document.createElement('canvas'); c.width = w; c.height = h; return c; }
+function withCtx(ctx, fn) { const old = g; g = ctx; try { fn(); } finally { g = old; } }
+function camera(eye, at, f = 1500, cx = W/2, cy = 1000) {
+  let fx = at[0]-eye[0], fy = at[1]-eye[1], fz = at[2]-eye[2]; const fl = Math.hypot(fx, fy, fz); fx /= fl; fy /= fl; fz /= fl;
+  let rx = -fz, rz = fx; const rl = Math.hypot(rx, rz) || 1; rx /= rl; rz /= rl;
+  const ux = -rz * fy, uy = rz * fx - rx * fz, uz = rx * fy;
+  return (q) => { const dx = q[0]-eye[0], dy = q[1]-eye[1], dz = q[2]-eye[2];
+    const x = dx*rx + dz*rz, y = dx*ux + dy*uy + dz*uz, z = Math.max(1, dx*fx + dy*fy + dz*fz);
+    return [cx + f * x / z, cy - f * y / z, z]; };
+}
+function orbitEye(at, dist, yaw, pitch) { return [at[0] + dist * Math.sin(yaw) * Math.cos(pitch), at[1] + dist * Math.sin(pitch), at[2] + dist * Math.cos(yaw) * Math.cos(pitch)]; }
+const v3 = { add: (a, b) => [a[0]+b[0], a[1]+b[1], a[2]+b[2]], sub: (a, b) => [a[0]-b[0], a[1]-b[1], a[2]-b[2]], mul: (a, k) => [a[0]*k, a[1]*k, a[2]*k] };
+function poly(P, pts, fill, stroke, lw = 2) { const s = pts.map(P); g.beginPath(); g.moveTo(s[0][0], s[0][1]); for (let i = 1; i < s.length; i++) g.lineTo(s[i][0], s[i][1]); g.closePath();
+  if (fill) { g.fillStyle = fill; g.fill(); } if (stroke) { g.strokeStyle = stroke; g.lineWidth = lw; g.stroke(); } return s; }
+function texTri(img, s0, s1, s2, d0, d1, d2) {
+  const mx = (d0[0]+d1[0]+d2[0])/3, my = (d0[1]+d1[1]+d2[1])/3, ex = (q) => { const dx = q[0]-mx, dy = q[1]-my, l = Math.hypot(dx, dy) || 1; return [q[0] + dx/l*0.8, q[1] + dy/l*0.8]; };
+  const e0 = ex(d0), e1 = ex(d1), e2 = ex(d2);
+  g.save(); g.beginPath(); g.moveTo(e0[0], e0[1]); g.lineTo(e1[0], e1[1]); g.lineTo(e2[0], e2[1]); g.closePath(); g.clip();
+  const [x0, y0] = s0, [x1, y1] = s1, [x2, y2] = s2, [u0, v0] = d0, [u1, v1] = d1, [u2, v2] = d2;
+  const den = x0*y1 + x1*y2 + x2*y0 - x1*y0 - x2*y1 - x0*y2; if (Math.abs(den) < 1e-6) { g.restore(); return; }
+  const A = (u0*y1 + u1*y2 + u2*y0 - u1*y0 - u2*y1 - u0*y2)/den, B = (x0*u1 + x1*u2 + x2*u0 - x1*u0 - x2*u1 - x0*u2)/den,
+        Cc = (x0*y1*u2 + x1*y2*u0 + x2*y0*u1 - x0*y2*u1 - x1*y0*u2 - x2*y1*u0)/den,
+        D = (v0*y1 + v1*y2 + v2*y0 - v1*y0 - v2*y1 - v0*y2)/den, E = (x0*v1 + x1*v2 + x2*v0 - x1*v0 - x2*v1 - x0*v2)/den,
+        Fv = (x0*y1*v2 + x1*y2*v0 + x2*y0*v1 - x0*y2*v1 - x1*y0*v2 - x2*y1*v0)/den;
+  g.transform(A, D, B, E, Cc, Fv); g.drawImage(img, 0, 0); g.restore();
+}
+// texture-map canvas img onto the 3D rectangle with corners tl, tr, bl (br implied), perspective-correct by subdivision
+function texQuad(P, img, tl, tr, bl, n = 10) {
+  const du = v3.sub(tr, tl), dv = v3.sub(bl, tl), iw = img.width, ih = img.height; const pt = [];
+  for (let j = 0; j <= n; j++) { pt.push([]); for (let i = 0; i <= n; i++) pt[j].push(P(v3.add(tl, v3.add(v3.mul(du, i/n), v3.mul(dv, j/n))))); }
+  for (let j = 0; j < n; j++) for (let i = 0; i < n; i++) {
+    const s00 = [iw*i/n, ih*j/n], s10 = [iw*(i+1)/n, ih*j/n], s01 = [iw*i/n, ih*(j+1)/n], s11 = [iw*(i+1)/n, ih*(j+1)/n];
+    texTri(img, s00, s10, s11, pt[j][i], pt[j][i+1], pt[j+1][i+1]); texTri(img, s00, s11, s01, pt[j][i], pt[j+1][i+1], pt[j+1][i]); }
+}
+function rng(seed) { let s = seed >>> 0 || 1; return () => { s ^= s << 13; s >>>= 0; s ^= s >> 17; s ^= s << 5; s >>>= 0; return s / 4294967296; }; }
+// a window mockup rendered into its own canvas, for use as a texture
+function winTexture(p, lt, d, T, cw = 1280, ch = 800, bg = '#0C0C0E') {
+  const c = mkCanvas(cw, ch), x2 = c.getContext('2d');
+  withCtx(x2, () => { g.fillStyle = bg; g.fillRect(0, 0, cw, ch);
+    if (p && (p.kind || p.rows || p.lines)) { const [w0, h0] = winSize(p); const k = p.fill ? (cw - 40) / w0 : Math.min((cw - 80) / w0, (ch - 60) / h0);
+      g.save(); g.translate(cw/2, p.fill ? 20 + h0 * k / 2 : ch/2); g.scale(k, k); winDraw(-w0/2, -h0/2, w0, h0, lt + 2, d + 2, T, p); g.restore(); } });
+  return c;
+}
+// generated avatar (never a real photo): coloured disc with a simple head-and-shoulders or block pattern
+function avatar(x, y, r, seed) {
+  const R = rng(seed * 7919 + 13); const hues = ['#F7B2BD', '#A0E7E5', '#B4F8C8', '#FBE7C6', '#CDB4DB', '#FFD6A5', '#9BF6FF', '#BDB2FF', '#FFADAD', '#CAFFBF'];
+  const bgc = hues[Math.floor(R() * hues.length)], fg = ['#2B2D42', '#3D405B', '#6D597A', '#355070'][Math.floor(R() * 4)];
+  g.save(); g.beginPath(); g.arc(x, y, r, 0, 7); g.closePath(); g.fillStyle = bgc; g.fill(); g.clip();
+  if (R() < 0.6) { g.fillStyle = fg; g.beginPath(); g.arc(x, y - r * 0.18, r * 0.34, 0, 7); g.fill(); g.beginPath(); g.ellipse(x, y + r * 0.72, r * 0.62, r * 0.5, 0, 0, 7); g.fill(); }
+  else { const n = 5, cs = r * 1.2 / n; for (let j = 0; j < n; j++) for (let i = 0; i < 3; i++) if (R() < 0.5) { g.fillStyle = fg;
+      g.fillRect(x - r * 0.6 + i * cs, y - r * 0.6 + j * cs, cs, cs); g.fillRect(x + r * 0.6 - (i + 1) * cs, y - r * 0.6 + j * cs, cs, cs); } }
+  g.restore(); g.save(); g.strokeStyle = 'rgba(255,255,255,0.85)'; g.lineWidth = Math.max(2, r * 0.08); g.beginPath(); g.arc(x, y, r, 0, 7); g.stroke(); g.restore();
+}
+const SCENES3D = ['laptop', 'stack', 'avatars', 'floor'];
 
 // ---------- scenes: S[name](lt, d, T, p) ----------
 const S = {
@@ -340,44 +434,97 @@ const S = {
     if (Math.floor(T * 2) % 2) { g.fillStyle = C.ink; g.fillRect(x + 40, y + 120 + Math.min(lines.length, 11) * lh - 20, fs * 0.55, fs); }
     g.restore();
   },
+  // 3D laptop on a dark desk; its screen shows a window mockup (params.screen), with a slow camera orbit
+  laptop(lt, d, T, p) {
+    const k = eio(clamp(lt / Math.max(1, d))); const at = [0, 230, -60];
+    const yaw = lerp(p.yaw0 == null ? -0.5 : p.yaw0, p.yaw1 == null ? -0.22 : p.yaw1, k), pitch = lerp(0.42, 0.34, k), dist = lerp(p.far || 1750, p.near || 1450, k);
+    const P = camera(orbitEye(at, dist, yaw, pitch), at, 1500, W/2, 1080);
+    // desk and light pool
+    poly(P, [[-3000, 0, -3000], [3000, 0, -3000], [3000, 0, 1400], [-3000, 0, 1400]], '#120E0B');
+    const c0 = P([0, 0, 0]); g.save(); g.translate(c0[0], c0[1]); g.scale(1, 0.5); const rg = g.createRadialGradient(0, 0, 40, 0, 0, 900);
+    rg.addColorStop(0, 'rgba(255,236,210,0.16)'); rg.addColorStop(1, 'rgba(255,236,210,0)'); g.fillStyle = rg; g.fillRect(-1000, -1000, 2000, 2000); g.restore();
+    const BW = 450, BD = 310, BT = 26;
+    // shadow
+    g.save(); g.filter = 'blur(18px)'; poly(P, [[-BW - 30, 0, -BD - 20], [BW + 30, 0, -BD - 20], [BW + 40, 0, BD + 40], [-BW - 40, 0, BD + 40]], 'rgba(0,0,0,0.6)'); g.restore();
+    // base
+    poly(P, [[-BW, 0, BD], [BW, 0, BD], [BW, BT, BD], [-BW, BT, BD]], '#3C3E44');
+    poly(P, [[BW, 0, BD], [BW, 0, -BD], [BW, BT, -BD], [BW, BT, BD]], '#2E3035');
+    poly(P, [[-BW, 0, BD], [-BW, 0, -BD], [-BW, BT, -BD], [-BW, BT, BD]], '#2E3035');
+    poly(P, [[-BW, BT, -BD], [BW, BT, -BD], [BW, BT, BD], [-BW, BT, BD]], '#26272B', 'rgba(255,255,255,0.10)');
+    for (let r = 0; r < 6; r++) for (let c = 0; c < 14; c++) { const kx = -390 + c * 56, kz = -250 + r * 50;
+      poly(P, [[kx, BT + 1, kz], [kx + 48, BT + 1, kz], [kx + 48, BT + 1, kz + 42], [kx, BT + 1, kz + 42]], '#101012'); }
+    poly(P, [[-170, BT + 1, 90], [170, BT + 1, 90], [170, BT + 1, 280], [-170, BT + 1, 280]], '#1F2024', 'rgba(255,255,255,0.08)');
+    // lid opened to about 105 degrees
+    const a = (p.open || 105) * Math.PI / 180, dir = [0, Math.sin(a), Math.cos(a)], LH = 600;
+    const hl = [-BW, BT, -BD], hr = [BW, BT, -BD], tl = v3.add(hl, v3.mul(dir, LH)), tr = v3.add(hr, v3.mul(dir, LH));
+    poly(P, [hl, hr, tr, tl], '#0A0A0B', 'rgba(255,255,255,0.18)');
+    const ins = (q, ix, iv) => v3.add(v3.add(q, [ix, 0, 0]), v3.mul(dir, iv));
+    const stl = ins(tl, 26, -26), stra = ins(tr, -26, -26), sbl = ins(hl, 26, 40);
+    const img = winTexture(p.screen || {}, lt, d, T, 980, 640);
+    g.save(); glow(p.glow || 'rgba(198,241,53,0.25)', 50); poly(P, [stl, stra, ins(hr, -26, 40), sbl], '#0C0C0E'); noGlow(); g.restore();
+    texQuad(P, img, stl, stra, sbl, 12);
+    const q1 = P(stl), q2 = P(ins(hr, -26, 40)); const gl = g.createLinearGradient(q1[0], q1[1], q2[0], q2[1]);
+    gl.addColorStop(0, 'rgba(255,255,255,0.10)'); gl.addColorStop(0.45, 'rgba(255,255,255,0.02)'); gl.addColorStop(1, 'rgba(255,255,255,0)');
+    poly(P, [stl, stra, ins(hr, -26, 40), sbl], gl);
+    if (p.label) { const la = eo((lt - 0.3) / 0.5); text(p.label, W/2, 640, 72, C.ink, 800, 'center', la); }
+    if (p.badge) { const ba = back((lt - d * 0.3) / 0.4); if (ba > 0) { const bp0 = P(tl), bp1 = P(tr); const bp = [(bp0[0] + bp1[0]) / 2 + 150, Math.min(bp0[1], bp1[1]) - 90]; g.save(); g.translate(bp[0], bp[1]); g.scale(ba, ba);
+      g.fillStyle = LIME; glow(LIME, 20); g.beginPath(); g.arc(-150, 0, 14, 0, 7); g.fill(); noGlow();
+      g.font = `700 44px ${MONO}`; g.fillStyle = C.ink; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(p.badge, -120, -4);
+      if (p.badgeSub) { g.font = `500 30px ${F}`; g.fillStyle = C.dim; g.fillText(p.badgeSub, -120, 40); } g.restore(); } }
+  },
+  // a tilted 3D page (window mockup) over a stack of earlier versions, with a lime commit line running down it
+  stack(lt, d, T, p) {
+    const k = eio(clamp(lt / Math.max(1, d))); const tilt = (p.tilt || 58) * Math.PI / 180, PW = 860, PH = 1150, layers = p.layers == null ? 7 : p.layers;
+    const at = [0, -60, 0]; const P = camera(orbitEye(at, lerp(2050, 1700, k), lerp(-0.08, 0.06, k), 0.14), at, 1500, W/2, 980);
+    const pt = (u, v, dy = 0) => [(u - 0.5) * PW, (0.5 - v) * PH * Math.sin(tilt) + dy, (v - 0.5) * PH * Math.cos(tilt)];
+    for (let i = layers; i >= 1; i--) { const dy = -i * 16; poly(P, [pt(0, 0, dy), pt(1, 0, dy), pt(1, 1, dy), pt(0, 1, dy)], i % 2 ? '#141416' : '#18181B', 'rgba(255,255,255,0.10)', 1.5); }
+    const img = winTexture(Object.assign({ fill: true }, p.page || { kind: 'browser', title: p.title || '', url: p.url || '', rows: p.rows || [] }), lt, d, T, 1100, 1470, '#111113');
+    texQuad(P, img, pt(0, 0), pt(1, 0), pt(0, 1), 12);
+    poly(P, [pt(0, 0), pt(1, 0), pt(1, 1), pt(0, 1)], null, 'rgba(255,255,255,0.18)', 2);
+    const commits = (p.commits || []).slice(0, 10); const n = Math.max(2, commits.length); const prog = eio(clamp((lt - 0.2) / (d * 0.7)));
+    const lineU = p.lineU || 0.66, v0 = 0.1, v1 = 1.25; const pts = []; for (let i = 0; i <= 30; i++) pts.push(P(pt(lineU, lerp(v0, v1, i / 30), 4)));
+    const upto = Math.max(1, Math.floor(prog * 30));
+    g.save(); g.strokeStyle = LIME; g.lineWidth = 7; g.lineCap = 'round'; glow(LIME, 30); g.beginPath(); g.moveTo(pts[0][0], pts[0][1]); for (let i = 1; i <= upto; i++) g.lineTo(pts[i][0], pts[i][1]); g.stroke(); noGlow(); g.restore();
+    commits.forEach((c, i) => { const v = lerp(0.45, 1.15, i / (n - 1)); if ((v - v0) / (v1 - v0) > prog) return; const q = P(pt(lineU, v, 4)); const r = 1500 / q[2] * 14;
+      g.save(); g.fillStyle = C.bg; g.strokeStyle = LIME; g.lineWidth = Math.max(2, r * 0.35); glow(LIME, 15); g.beginPath(); g.arc(q[0], q[1], r, 0, 7); g.fill(); g.stroke(); noGlow();
+      g.font = `700 ${Math.round(r * 2.4)}px ${MONO}`; g.fillStyle = C.ink; g.textAlign = 'left'; g.textBaseline = 'middle'; g.fillText(c, q[0] + r * 1.8, q[1]); g.restore(); });
+    if (p.label) { const lp = P(pt(lineU, 1.25, 4)); text(p.label, lp[0] + 40, lp[1] + 50, 36, C.dim, 600, 'left', eo((lt - d * 0.6) / 0.4), 400); }
+  },
+  // burst of generated avatars pouring out under a counter pill (e.g. forks, stars, users)
+  avatars(lt, d, T, p) {
+    if (p.window) { g.save(); g.globalAlpha = 0.55; const [w0, h0] = winSize(p.window); winDraw(W/2 - w0/2, 470, w0, h0, lt + 2, d, T, p.window); g.restore(); }
+    const n = clamp(p.n || 60, 10, 90), R = rng(p.seed || 7), ox = p.x || W * 0.62, oy = p.y || 700;
+    const items = []; for (let i = 0; i < n; i++) items.push({ t0: i * (d * 0.55 / n), vx: (R() - 0.5) * 520, vy: 120 + R() * 380, r: 26 + R() * 24, seed: i + 1, z: R() });
+    items.sort((a, b) => a.z - b.z);
+    for (const it of items) { const t = lt - it.t0; if (t <= 0) continue;
+      let x = ox + it.vx * t, y = oy + it.vy * t + 0.5 * 1500 * t * t; const floor = 1480 - it.z * 140;
+      if (y > floor) { y = floor - Math.abs(Math.sin(t * 6)) * 30 * Math.exp(-t * 3); x = ox + it.vx * Math.sqrt(2 * (floor - oy) / 1500); }
+      x = clamp(x, 60, W - 60); const sc = 0.7 + it.z * 0.6; g.save(); g.globalAlpha = 0.6 + it.z * 0.4; avatar(x, y, it.r * sc, it.seed); g.restore(); }
+    const v = lerp(p.from || 0, p.to || n, eio(clamp(lt / (d * 0.8))));
+    g.save(); g.font = `700 52px ${F}`; const label = `${p.label || 'Fork'}  ${fmtNum(v, p.format || 'plain')}`; const tw = g.measureText(label).width + 90;
+    g.fillStyle = 'rgba(20,20,22,0.92)'; g.strokeStyle = 'rgba(255,255,255,0.7)'; g.lineWidth = 3; rr(ox - tw/2, oy - 130, tw, 96, 20); g.fill(); g.stroke();
+    g.fillStyle = C.ink; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(label, ox + 10, oy - 82); g.restore();
+  },
+  // retro lime perspective grid floor rushing toward the camera, with a big number or year on it
+  floor(lt, d, T, p) {
+    const P = camera([0, 300, 900], [0, 80, -1200], 1300, W/2, 1000);
+    const hz = P([0, 0, -9000]); const sky = g.createLinearGradient(0, hz[1] - 400, 0, hz[1] + 40); sky.addColorStop(0, 'rgba(198,241,53,0)'); sky.addColorStop(1, 'rgba(198,241,53,0.18)');
+    g.fillStyle = sky; g.fillRect(0, hz[1] - 400, W, 440);
+    g.save(); g.strokeStyle = LIME; g.lineCap = 'round'; glow(LIME, 12);
+    for (let x = -4000; x <= 4000; x += 250) { const a = P([x, 0, 800]), b = P([x, 0, -9000]); g.globalAlpha = 0.55; g.lineWidth = 3; g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+    const off = (T * (p.speed || 700)) % 250;
+    for (let z = -9000; z <= 800; z += 250) { const zz = z + off; const a = P([-4000, 0, zz]), b = P([4000, 0, zz]); g.globalAlpha = clamp(0.15 + (zz + 9000) / 9800 * 0.75); g.lineWidth = 2 + (zz + 9000) / 9800 * 3;
+      g.beginPath(); g.moveTo(a[0], a[1]); g.lineTo(b[0], b[1]); g.stroke(); }
+    g.restore(); noGlow();
+    const s = back(lt / 0.5); g.save(); g.translate(W/2, 1250); g.scale(s, s); glow('rgba(0,0,0,0.9)', 40); text(p.big || '', 0, 0, 180, C.ink, 900, 'center', 1, 980); noGlow(); g.restore();
+    if (p.top) pill(p.top, W/2, 1090, 40, 'rgba(9,9,11,0.85)', '#D1D1D6', eo(lt / 0.4));
+    if (p.sub) text(p.sub, W/2, 1400, 44, LIME, 700, 'center', eo((lt - d * 0.4) / 0.4));
+  },
   // macOS-style window mockup. kind: files | app | terminal | browser
   window(lt, d, T, p) {
-    const kind = p.kind || 'files', light = p.kind === 'app' || p.light;
-    const w = p.w || 860, rows = (p.rows || p.lines || []).slice(0, 10);
-    const rh = kind === 'terminal' ? 64 : 66, h = p.h || Math.max(360, 150 + rows.length * rh + (kind === 'app' ? 90 : 40));
-    const x = W/2 - w/2, y = 1000 - h/2 + (p.dy || 0);
+    const [w, h] = winSize(p); const x = W/2 - w/2, y = 1000 - h/2 + (p.dy || 0);
     const a = back(lt / 0.45); g.save(); g.translate(W/2, y + h/2); g.scale(lerp(0.9, 1, a), lerp(0.9, 1, a)); g.translate(-W/2, -(y + h/2));
-    g.fillStyle = light ? '#FAFAFA' : '#151517'; g.shadowColor = 'rgba(0,0,0,0.7)'; g.shadowBlur = 60; g.shadowOffsetY = 20; rr(x, y, w, h, 22); g.fill();
-    g.shadowBlur = 0; g.shadowOffsetY = 0; g.strokeStyle = light ? 'rgba(0,0,0,0.12)' : 'rgba(255,255,255,0.12)'; g.lineWidth = 2; rr(x, y, w, h, 22); g.stroke();
-    g.fillStyle = light ? '#ECECEE' : '#1F1F22'; rr(x, y, w, 64, 22); g.fill(); g.fillRect(x, y + 40, w, 24);
-    ['#FF5F57', '#FEBC2E', '#28C840'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.arc(x + 36 + i * 30, y + 32, 9, 0, 7); g.fill(); });
-    text(p.title || '', W/2, y + 32, 26, light ? '#6E6E73' : C.dim, 600, 'center', 1, w - 240);
-    const fg = light ? '#1D1D1F' : C.ink, sub = light ? '#86868B' : C.dim;
-    if (kind === 'app') { text(p.heading || '', x + 50, y + 125, 54, fg, 800, 'left', 1, w - 100);
-      rows.forEach((r, i) => { const ra = eo((lt - 0.3 - i * 0.2) / 0.3); if (ra <= 0) return; const ry = y + 200 + i * rh;
-        const done = Array.isArray(r) ? r[1] : true, label = Array.isArray(r) ? r[0] : r;
-        g.save(); g.globalAlpha = ra; g.fillStyle = done ? '#1D1D1F' : '#FFFFFF'; g.strokeStyle = '#1D1D1F'; g.lineWidth = 3; rr(x + 50, ry - 18, 36, 36, 8); g.fill(); g.stroke();
-        if (done) { g.strokeStyle = '#FFFFFF'; g.lineWidth = 5; g.beginPath(); g.moveTo(x + 58, ry); g.lineTo(x + 66, ry + 9); g.lineTo(x + 79, ry - 9); g.stroke(); }
-        g.restore(); text(label, x + 110, ry, 40, fg, 600, 'left', ra, w - 160); });
-      if (p.badge) text(p.badge, x + 50, y + 200 + rows.length * rh + 10, 34, '#E8590C', 700, 'left', 1, w - 100); }
-    else if (kind === 'terminal') { const total = rows.reduce((t, l) => t + l.length, 0); let chars = Math.floor(clamp(lt / (d * 0.7)) * total);
-      g.font = `600 38px ${MONO}`; g.textBaseline = 'middle'; g.textAlign = 'left';
-      rows.forEach((l, i) => { if (chars <= 0) return; const shown = l.slice(0, chars); chars -= l.length;
-        g.fillStyle = l[0] === '!' ? C.red : l[0] === '+' ? LIME : l[0] === '>' || l[0] === '$' ? C.ink : C.dim;
-        g.fillText(l[0] === '!' || l[0] === '+' ? shown.slice(1) : shown, x + 40, y + 120 + i * rh, w - 80); });
-      if (Math.floor(T * 2) % 2) { g.fillStyle = C.ink; g.fillRect(x + 40, y + 100 + Math.min(rows.length, 9) * rh, 20, 40); } }
-    else { if (kind === 'browser') { g.fillStyle = light ? '#E3E3E6' : '#232326'; rr(x + 40, y + 88, w - 80, 52, 26); g.fill(); text(p.url || '', x + 70, y + 114, 26, sub, 500, 'left', 1, w - 140); }
-      const top = y + (kind === 'browser' ? 190 : 120);
-      rows.forEach((r, i) => { const ra = eo((lt - 0.2 - i * 0.12) / 0.3); if (ra <= 0) return; const ry = top + i * rh;
-        const label = Array.isArray(r) ? r[0] : r, right = Array.isArray(r) ? r[1] : '', hi = p.highlight === i;
-        if (hi) { g.save(); g.globalAlpha = ra; g.fillStyle = hexA('blue', 0.14); rr(x + 24, ry - 28, w - 48, 56, 12); g.fill(); g.restore(); }
-        if (kind === 'files') { g.save(); g.globalAlpha = ra; g.fillStyle = /\/$|^[^.]+$/.test(label) ? '#5AA9F7' : (light ? '#C7C7CC' : '#D1D1D6'); rr(x + 44, ry - 16, 26, 32, 4); g.fill(); g.restore(); }
-        text(label, x + (kind === 'files' ? 90 : 44), ry, 36, hi ? LIME : fg, hi ? 800 : 500, 'left', ra, w * 0.62);
-        if (right) { g.save(); g.globalAlpha = ra; g.font = `500 28px ${MONO}`; g.fillStyle = sub; g.textAlign = 'right'; g.textBaseline = 'middle'; g.fillText(right, x + w - 40, ry); g.restore(); } }); }
-    if (p.tag) { const ta = back((lt - d * 0.35) / 0.4); if (ta > 0) { g.save(); g.translate(x + w - 120, y - 10); g.scale(ta, ta);
-      g.font = `700 34px ${MONO}`; const tw = g.measureText(p.tag).width + 40; g.fillStyle = '#F5F5F7'; rr(-tw/2, -30, tw, 60, 12); g.fill();
-      g.fillStyle = '#111'; g.textAlign = 'center'; g.textBaseline = 'middle'; g.fillText(p.tag, 0, 2); g.restore(); } }
-    g.restore();
+    winDraw(x, y, w, h, lt, d, T, p); g.restore();
   },
   // git-style timeline: lime line with nodes; the camera glides to the active node.
   // nodes: [{label, sub, tag, bad}], active: index the camera ends on

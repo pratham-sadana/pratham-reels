@@ -9,7 +9,8 @@ import glob, json, os, re, subprocess, sys, time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 ENGINE = os.path.join(ROOT, "engine")
-SCENES = {"counter", "reaction", "graph", "servers", "wave", "list", "gate", "flow", "compare", "terminal", "bigtext", "end", "window", "timeline"}
+SCENES = {"counter", "reaction", "graph", "servers", "wave", "list", "gate", "flow", "compare", "terminal", "bigtext", "end", "window", "timeline", "laptop", "stack", "avatars", "floor"}
+SCENES_3D = {"laptop", "stack", "avatars", "floor"}
 SPEAKER, TEMPO, GAP, LEAD, TAIL = "Rohit", 1.18, 0.10, 0.25, 1.2
 
 def sh(*a, **k): return subprocess.run(list(a), check=True, **k)
@@ -175,6 +176,13 @@ def lime_errors(reel):
         if len(cap.replace("*", "").split()) > 14: errs.append(f"line {i}: {len(cap.split())} words; keep lines to 14 words so the picture changes every 3-4 s")
         if i >= 2 and lines[i-1].get("scene") == l.get("scene") == lines[i-2].get("scene"):
             errs.append(f"line {i}: third '{l.get('scene')}' in a row; change the picture")
+    if lines and not any(l.get("scene") in SCENES_3D for l in lines[:2]):
+        errs.append("lines 0-1: open on a 3D scene (laptop, stack, avatars or floor); Pratham wants the 3D shot as the visual hook")
+    if sum(l.get("scene") in SCENES_3D for l in lines) < 3:
+        errs.append("use at least 3 3D scenes (laptop, stack, avatars, floor) across the Reel")
+    for i, l in enumerate(lines):
+        if l.get("scene") == "avatars" and any(k in json.dumps(l.get("params", {})) for k in ("http", ".jpg", ".png", "photo")):
+            errs.append(f"line {i}: avatars are generated; never use photos or image links")
     if not 12 <= len(lines) <= 18: errs.append(f"{len(lines)} lines; the lime style uses 12-18 short lines")
     return errs
 

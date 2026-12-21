@@ -117,10 +117,13 @@ Follow README.md exactly (spec, scenes, tts rules). Shape of a good script:
   "Visual style"). 12-18 short lines of at most 14 words each, so the picture changes every 3-4 s;
   about 150-175 words in total → about 60 seconds. Wrap 1-2 key words per line in `*asterisks*`
   (they show in lime, underlined), one of them inside the hook's first 5 words. Build the story
-  out of `window` (files, app, terminal, browser), `timeline` and `terminal` scenes first, with
+  out of the 3D scenes first (`laptop`, `stack`, `avatars`, `floor`; at least 3 per Reel, and one in
+  line 0 or 1 because the 3D shot is the visual hook Pratham asked for), then `window` (files, app,
+  terminal, browser), `timeline` and `terminal` scenes, with
   graph/counter/servers where numbers need them; never three of the same scene in a row. Windows
   show generic UI only (a file list, a simple app, a terminal), never a real product's logo or a
-  page made to look like a real company's screen. The build checks these rules (`lime_errors`).
+  page made to look like a real company's screen. `avatars` are generated discs, never photos of
+  real people. The build checks these rules (`lime_errors`).
 - Line 1: the hook. It opens on the problem, the surprise or the tension itself, in its first
   5 words (step 3a). No intro, no greeting, no self-introduction, no date or background first.
 - Line 2: raises the stakes or deepens the same tension; a self-aware joke can ride on it, but it

@@ -51,7 +51,7 @@ phonetically (ऑटोस्केलिंग, सर्वर्स, लो�
 Pratham sent): near-black background, one neon-lime accent, no header, captions at the top that build
 word by word (2-4 word phrases), **key words wrapped in `*asterisks*` in `cap` show in lime with an
 underline** (1-2 per line, one inside the hook's first 5 words), a slow camera push on every scene
-and hard cuts between lines. Favour `window`, `timeline` and `terminal` scenes. Older Reels render in
+and hard cuts between lines. Favour the 3D scenes (`laptop`, `stack`, `avatars`, `floor`; drawn in 2D canvas perspective, no WebGL or paid tool), then `window`, `timeline` and `terminal`. Open on a 3D scene in line 0 or 1. Older Reels render in
 `"classic"` (the original blue look). Preview frames without a browser are not possible in every
 session; the daily run checks stills as RUNBOOK step 4 says.
 
@@ -73,6 +73,10 @@ Colors: blue, cyan, orange, red, green, yellow, purple, ink.
 | `terminal` | typed terminal output | `title`, `lines` (prefix "$" cyan, "!" red, "+" green; max 11) |
 | `window` | macOS-style window mockup (generic UI only) | `kind` files/app/terminal/browser, `title`, `rows` (files: [name, right] e.g. a hash; app: [label, done]; max 10), `lines` (terminal; ">" prompt, "!" red, "+" lime), `heading` (app), `badge` (app), `url` (browser), `highlight` idx, `tag` (white label like HEAD), `light` |
 | `timeline` | git-style lime line with nodes; the camera glides to the active node | `nodes` [{label, sub, tag, bad}] (max 12), `active` idx, `from` idx, `gap`, `label` |
+| `laptop` | 3D laptop on a dark desk, slow camera orbit; the screen shows a window mockup | `screen` (window params), `label` (big text above), `badge` (mono label with lime dot), `badgeSub`, `yaw0`, `yaw1`, `far`, `near`, `open` (lid angle) |
+| `stack` | tilted 3D page over a stack of earlier versions, lime commit line running down it | `page` (window params, default browser), `commits` [hash, ...] (max 10), `layers`, `tilt`, `label` |
+| `avatars` | burst of generated avatars (never real photos) pouring out under a counter pill | `label` ("Fork"), `from`, `to`, `format`, `n` (10-90), `seed`, `window` (faint window behind) |
+| `floor` | retro lime perspective grid rushing toward the camera, big number on it | `big` ("1972"), `top`, `sub`, `speed` |
 | `bigtext` | a big statement | `top`, `big`, `bottom`, `color`, `pill`, `pillColor` |
 | `end` | closing CTA | `top`, `big`, `bottom`, `color`, `pill` |
 
