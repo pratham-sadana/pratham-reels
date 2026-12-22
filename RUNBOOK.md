@@ -7,7 +7,9 @@ end to end, with nobody to ask. Your final message becomes his push notification
 
 1. Attach `pratham-sadana/pratham-reels` with push access (`add_repo`), clone it as it says, `cd` into it.
 2. `pipeline/setup.sh`
-3. Load the **creator-dna** skill with the Skill tool and follow it for every word you write.
+3. Read **VOICE.md** (Pratham's script voice from his 22 Dec reference Reel) and follow it for every
+   word of the script; it wins where anything else differs. Then load the **creator-dna** skill with
+   the Skill tool for the rest of his voice.
    If it is missing: humorous, self-aware, curious, occasionally sarcastic; a smart friend
    explaining over chai; mostly English with Hindi for reactions and punchlines ("bhai", "matlab",
    "scene ye hai", "seedha", "yaar"); fourth-wall breaks; no generic motivation, no corporate
@@ -124,12 +126,13 @@ Follow README.md exactly (spec, scenes, tts rules). Shape of a good script:
   show generic UI only (a file list, a simple app, a terminal), never a real product's logo or a
   page made to look like a real company's screen. `avatars` are generated discs, never photos of
   real people. The build checks these rules (`lime_errors`).
-- Line 1: the hook. It opens on the problem, the surprise or the tension itself, in its first
-  5 words (step 3a). No intro, no greeting, no self-introduction, no date or background first.
-- Line 2: raises the stakes or deepens the same tension; a self-aware joke can ride on it, but it
-  never resets to background ("chalo pehle samjhte hain...").
-- Then situation → "but" (the problem) → "therefore" (what they did) → a twist or irony → the lesson.
-- Last line: a specific comment question about the viewer's own work, with a small joke. New every day.
+- Write the whole script as VOICE.md says: one everyday story, the viewer as "tum" inside it from
+  the first five words, the "Lekin / Toh tum / Yeh hai <term>" chain at least three times, terms
+  named after they are shown, short spoken lines, growing numbers, and a closing big-picture line
+  plus a loop back or a question about the viewer's own work.
+- Line 1: the hook (step 3a). No intro, no greeting, no self-introduction, no date or background first.
+- Line 2 or 3: the scene goes wrong. No fourth-wall aside that leaves the story.
+- Last line: loop back to the opening scene, or a specific question about the viewer's own work. New every day.
 - `cap` reads like Pratham talking: short sentences, contractions, natural Hinglish.
 - `tts` is the same sentence in pure Devanagari with English words spelled phonetically and numbers as words.
 - Pick scenes that **show** the idea (graph for traffic, flow for architecture, compare for
@@ -157,6 +160,9 @@ surprise or tension at once: the failure moment, the shocking number, the bug, t
 - Bad: "2019. India vs New Zealand, semi-final. Aur Hotstar pe 2.5 crore log..." (setup first)
 - Bad: "Main Pratham..." / "Har developer ke paas ek .env file hoti hai." (intro, generic setup)
 - Good shape: "2.5 crore log live, aur Hotstar girne wala tha." (number + danger in 5 words)
+- Good shape (VOICE.md, Pratham's reference): "Tum duniya ki best Maggi banate ho," (viewer in a
+  familiar scene; it goes wrong within the next two lines). For this hook type, `tension` names the
+  scene words and `stake` says what is about to go wrong.
 Never open with: a greeting, a self-introduction, the account or video ("ye account", "is video
 mein", "aaj hum"), filler ("toh", "so", "chalo", "suno"), a date or year, background, "har
 developer..." generalities, or a question to the viewer ("kya aap", "kabhi socha"). The build

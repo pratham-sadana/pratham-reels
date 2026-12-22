@@ -51,6 +51,8 @@ checks the obvious cases (`privacy_errors` in make_reel.py).
 
 ## 3. What to do instead
 
+- Follow VOICE.md (one everyday story, "tum" as the hero, Lekin / Toh / Yeh hai chain, short
+  spoken lines). Where an example below differs, VOICE.md wins.
 - Write the way Pratham talks to a dev friend: specific nouns, real numbers, a concrete moment
   ("Dhoni batting pe aaya aur number 25 million cross"). One clear idea per line.
 - Specific beats clever. A real detail from the source (a date, a team name, a config value,

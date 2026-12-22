@@ -29,7 +29,7 @@ SLOP_RULES = [
     r"in today'?s world", r"fast[- ]paced", r"buckle up", r"let that sink in", r"mind[- ]?blowing",
     r"wait till the end", r"did you know", r"you won'?t believe",
     r"sawaal ye hai", r"asli kahani", r"sach ye hai ki", r"koi nahi batata", r"hosh ud", r"end tak dekh",
-    r"sabse important lesson", r"moral of the story", r"\u2014", r"--", r"\u2192",
+    r"sabse important lesson", r"moral of the story", r"\blesson ye hai\b", r"\bbhai\b", r"\u2014", r"--", r"\u2192",
 ]
 EMOJI = re.compile("[\U0001F300-\U0001FAFF\u2600-\u27BF]")
 
