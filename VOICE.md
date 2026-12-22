@@ -9,6 +9,7 @@ file wins for pratham.env scripts.
 
 It explains system design (server, database, indexing, vertical and horizontal scaling, load
 balancer, read replicas, queue) through one running story: you open a Maggi stall and it grows.
+(The Maggi stall is the reference's own example; our Reels never reuse it, see rule 1.)
 
 - **Hook:** "Tum duniya ki best Maggi banate ho," — the viewer is the hero of an everyday Indian
   scene in the first five words. No intro, no jargon, no question. The tech word arrives only on
@@ -32,9 +33,12 @@ balancer, read replicas, queue) through one running story: you open a Maggi stal
 
 ## Rules for every pratham.env script
 
-1. **One story, start to finish.** Pick one everyday Indian scene that maps onto the topic (a
-   Maggi or chai stall, a dabba service, a railway counter, a wedding caterer, a kirana shop, an
-   IPL ticket queue) and keep it for the whole Reel. For a real-company case study, open on the
+1. **One story, start to finish, in a fresh everyday Indian scene.** Pratham's rule (22 Dec):
+   never reuse the reference's Maggi example; use everyday Indian references of the same kind,
+   like a chai tapri, a coffee stall, a nariyal pani wala, a lassi or jalebi stall, a pani puri
+   thela, a dabba service, a kirana shop, a railway ticket counter, a society watchman's register
+   or an auto stand. Pick one that maps onto the topic, keep it for the whole Reel, and do not
+   reuse a scene from the last 7 Reels (history.json `story`). For a real-company case study, open on the
    viewer in that company's shoes ("Tum WhatsApp ke engineer ho, aur...") and keep the real facts.
 2. **Hook = "Tum ..." in the scene.** Line 1 puts the viewer in the scene in its first five words,
    with something familiar in it, and line 2 or 3 makes it go wrong. Never open on a date, a
@@ -66,8 +70,9 @@ Before:
 - "2012 mein unke blog ne bataya: *2 million* se zyada connections, ek machine pe."
 - "Aur humare side projects thode se traffic pe hi *haanf* jaate hain."
 
-After (same facts, reference voice):
-- "Tum ek *chat app* chalate ho, aur saare messages ek hi server pe aate hain."
+After (same facts, reference voice, chai tapri scene):
+- "Tum ek *chai tapri* chalate ho, aur saare orders ek hi aadmi leta hai."
+- "Tumhara *WhatsApp* bhi aisa hi tha: saare messages ek hi server pe."
 - "Ek din *20 lakh* log ek saath online aa jaate hain."
 - "Lekin 2012 mein *WhatsApp* ka ek server yahi sambhal raha tha."
 - "Toh unhone naya server nahi liya. Pehle dekha, code *kahan* atak raha hai."

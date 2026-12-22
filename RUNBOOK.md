@@ -24,8 +24,8 @@ nothing and end with one line: `⏭️ Aaj ka reel pehle se scheduled hai: "<its
 ## 1. Today's series and topic
 
 **Override first:** read `overrides.json`. If it has an entry for today's date (Asia/Kolkata), it wins:
-use its `series` and `topic`, follow its `rules` on top of everything below, and add `"one_off": true`
-to the history.json entry. The episode number for that series still counts as usual.
+use its `series` and `topic` (if given), its `story` scene (if given), follow its `rules` on top of
+everything below, and add `"one_off": true` to the history.json entry when it sets the topic. The episode number for that series still counts as usual.
 
 Every Reel belongs to a numbered **series** so viewers follow for the next episode.
 Read `rotation.json`: today's weekday in Asia/Kolkata gives the series key. Episode number =
@@ -53,7 +53,8 @@ Read `rotation.json`: today's weekday in Asia/Kolkata gives the series key. Epis
 Series branding in `reel.json`: `tag` = the series tag + ` #<episode>` (e.g. `SCALE KI KAHANI #2`);
 cover `top` starts with `Ep <episode> ·`; the caption's last line before hashtags is a follow CTA
 for the series (name the series and when the next episode comes; word it differently each time).
-Add `"series"` and `"episode"` to the history.json entry.
+Add `"series"`, `"episode"` and `"story"` (the everyday scene, e.g. "chai tapri") to the history.json entry,
+and put the same `"story"` in reel.json.
 
 ## 1a. Hook score (every run)
 

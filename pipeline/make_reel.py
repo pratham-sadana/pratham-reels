@@ -183,6 +183,17 @@ def lime_errors(reel):
     for i, l in enumerate(lines):
         if l.get("scene") == "avatars" and any(k in json.dumps(l.get("params", {})) for k in ("http", ".jpg", ".png", "photo")):
             errs.append(f"line {i}: avatars are generated; never use photos or image links")
+    # VOICE.md rule 1 (Pratham, 22 Dec): a fresh everyday Indian scene, never the reference's Maggi
+    story = str(reel.get("story", "")).strip().lower()
+    if not story:
+        errs.append("missing 'story': name the everyday Indian scene the script uses (VOICE.md rule 1)")
+    if "maggi" in story or any(re.search(r"\bmaggi\b", l.get("cap", ""), re.I) for l in lines):
+        errs.append("Maggi is the reference Reel's own example; pick another everyday scene (VOICE.md rule 1)")
+    try:
+        hist = json.load(open(os.path.join(ROOT, "history.json")))
+        recent = [str(e.get("story", "")).strip().lower() for e in hist if e.get("date") != reel.get("date")][-7:]
+        if story and story in recent: errs.append(f"story {story!r} was used in the last 7 Reels; pick a fresh scene")
+    except Exception: pass
     if not 12 <= len(lines) <= 18: errs.append(f"{len(lines)} lines; the lime style uses 12-18 short lines")
     return errs
 

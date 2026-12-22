@@ -16,5 +16,10 @@
     "rules": "The Reel was built and checked on 20 Dec but never scheduled. Do not build a new one: check that reels/2026-12-20-ollama/reel.json still passes the build checks, reuse the existing media at media/2026-12-20-ollama/ (reel.mp4, cover.jpg), and schedule it as RUNBOOK step 6 says. Then set its history.json entry 'posted' to true.",
     "asked_by": "daily run, 21 Dec 2026 (recovering the unposted 20 Dec Reel)",
     "draft": "reels/2026-12-20-ollama/reel.json"
+  },
+  "2026-12-23": {
+    "story": "chai tapri",
+    "rules": "Topic and series as rotation.json says. Tell it as a chai tapri story (VOICE.md): open with the viewer running a chai tapri, e.g. 'Tum ek chai tapri chalate ho,' and map the topic's problem and fixes onto the tapri.",
+    "asked_by": "Pratham, 22 Dec 2026 (everyday Indian scenes like chai, coffee, nariyal pani; no Maggi)"
   }
 }
