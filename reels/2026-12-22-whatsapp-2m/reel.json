@@ -1,0 +1,255 @@
+{
+  "date": "2026-12-22",
+  "style": "lime",
+  "tag": "SCALE KI KAHANI #3",
+  "title": "WhatsApp: 1 server, 2M",
+  "handle": "@pratham.env",
+  "cover": {
+    "top": "Ep 3 · WhatsApp, 2012",
+    "big": "Ek server, 20 lakh",
+    "bottom": "Scale Ki Kahani 👇",
+    "color": "green",
+    "visual": "server"
+  },
+  "lines": [
+    {
+      "scene": "avatars",
+      "params": {
+        "label": "Ek server",
+        "from": 1800000,
+        "to": 2000000,
+        "format": "indian",
+        "n": 80,
+        "seed": 7
+      },
+      "cap": "Tumhara *WhatsApp*, *ek server*, 20 lakh connections ek saath.",
+      "tts": "तुम्हारा वॉट्सऐप, एक सर्वर, बीस लाख कनेक्शन्स एक साथ."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "2012",
+        "badge": "WhatsApp blog",
+        "badgeSub": "\"1 million is so 2011\"",
+        "screen": {
+          "kind": "terminal",
+          "title": "server",
+          "lines": [
+            "> count tcp connections",
+            "+ 2,000,000+"
+          ]
+        }
+      },
+      "cap": "2012 mein unke blog ne bataya: *2 million* se zyada connections, ek machine pe.",
+      "tts": "टू थाउज़ंड ट्वेल्व में उनके ब्लॉग ने बताया: टू मिलियन से ज़्यादा कनेक्शन्स, एक मशीन पे."
+    },
+    {
+      "scene": "servers",
+      "params": {
+        "count": 1,
+        "state": "hot",
+        "label": "humara side project",
+        "users": "waiting"
+      },
+      "cap": "Aur humare side projects thode se traffic pe hi *haanf* jaate hain.",
+      "tts": "और हमारे साइड प्रोजेक्ट्स थोड़े से ट्रैफ़िक पे ही हाँफ जाते हैं."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "app",
+        "title": "backend",
+        "heading": "Stack",
+        "rows": [
+          [
+            "FreeBSD",
+            true
+          ],
+          [
+            "Erlang",
+            true
+          ]
+        ],
+        "badge": "simple"
+      },
+      "cap": "Backend kya tha? Unke blog ke hisaab se *simple*: FreeBSD aur Erlang.",
+      "tts": "बैकएंड क्या था? उनके ब्लॉग के हिसाब से सिंपल: फ़्री बी एस डी और अर्लैंग."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "200K → 2M",
+        "top": "Erlang Factory talk, 2012",
+        "sub": "contention fixes",
+        "speed": 1
+      },
+      "cap": "Talk mein unke engineer ne bataya: 2 lakh se 20 lakh, sab *contention* fixes.",
+      "tts": "टॉक में उनके इंजीनियर ने बताया: दो लाख से बीस लाख, सब कंटेंशन फ़िक्सेस."
+    },
+    {
+      "scene": "timeline",
+      "params": {
+        "nodes": [
+          {
+            "label": "200K",
+            "sub": "start"
+          },
+          {
+            "label": "fix",
+            "sub": "lock"
+          },
+          {
+            "label": "fix",
+            "sub": "lock"
+          },
+          {
+            "label": "fix",
+            "sub": "lock"
+          },
+          {
+            "label": "2M",
+            "sub": "same box",
+            "tag": "2012"
+          }
+        ],
+        "active": 4,
+        "from": 0,
+        "label": "ek ek karke"
+      },
+      "cap": "Contention matlab saare processes ek hi *lock* ke liye line mein khade.",
+      "tts": "कंटेंशन मतलब सारे प्रोसेसेस एक ही लॉक के लिए लाइन में खड़े."
+    },
+    {
+      "scene": "compare",
+      "params": {
+        "left": {
+          "title": "Pehle",
+          "value": "200K",
+          "sub": "ek machine",
+          "color": "red"
+        },
+        "right": {
+          "title": "Baad mein",
+          "value": "2M",
+          "sub": "wahi machine",
+          "color": "green"
+        },
+        "label": "10 guna"
+      },
+      "cap": "Unhone woh line todi, aur wahi machine *10 guna* connections lene lagi.",
+      "tts": "उन्होंने वो लाइन तोड़ी, और वही मशीन दस गुना कनेक्शन्स लेने लगी."
+    },
+    {
+      "scene": "counter",
+      "params": {
+        "to": 19,
+        "from": 0,
+        "prefix": "$",
+        "suffix": "B",
+        "format": "plain",
+        "badge": "2014",
+        "badgeColor": "blue",
+        "sub": "Facebook ne khareeda",
+        "label": "deal value"
+      },
+      "cap": "Phir 2014 mein Facebook ne WhatsApp ko *19 billion dollar* mein khareeda.",
+      "tts": "फिर टू थाउज़ंड फ़ोर्टीन में फ़ेसबुक ने वॉट्सऐप को नाइनटीन बिलियन डॉलर में ख़रीदा."
+    },
+    {
+      "scene": "avatars",
+      "params": {
+        "label": "har mahine",
+        "from": 0,
+        "to": 450000000,
+        "format": "compact",
+        "n": 60,
+        "seed": 3
+      },
+      "cap": "Tab tak har mahine *45 crore* se zyada log use kar rahe the.",
+      "tts": "तब तक हर महीने पैंतालीस करोड़ से ज़्यादा लोग यूज़ कर रहे थे."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "~55 log",
+        "badge": "poori company",
+        "screen": {
+          "kind": "terminal",
+          "title": "2014",
+          "lines": [
+            "> company size",
+            "+ ~55 log"
+          ]
+        }
+      },
+      "cap": "Aur poori company mein lagbhag *55 log* the.",
+      "tts": "और पूरी कंपनी में लगभग पचपन लोग थे."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "terminal",
+        "title": "tumhara server",
+        "lines": [
+          "> profile server",
+          "! lock contention",
+          "+ fix, phir scale"
+        ]
+      },
+      "cap": "Lesson ye hai: naya server lene se pehle *profile* karo.",
+      "tts": "लेसन ये है: नया सर्वर लेने से पहले प्रोफ़ाइल करो."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "Profile pehle",
+        "top": "phir scale",
+        "sub": "dekho kahan atak raha hai",
+        "speed": 1
+      },
+      "cap": "Pehle dekho code *kahan* atak raha hai, machine baad mein badhana.",
+      "tts": "पहले देखो कोड कहाँ अटक रहा है, मशीन बाद में बढ़ाना."
+    },
+    {
+      "scene": "end",
+      "params": {
+        "top": "Tumhara server",
+        "big": "kitne pe atakta hai?",
+        "bottom": "Comment karo 👇",
+        "pill": "Scale Ki Kahani · har Mon-Thu"
+      },
+      "cap": "Tumhara server kitne connections pe atakta hai? Comment mein *number* likho.",
+      "tts": "तुम्हारा सर्वर कितने कनेक्शन्स पे अटकता है? कमेंट में नंबर लिखो."
+    }
+  ],
+  "caption": "Tumhara WhatsApp, ek server, 20 lakh connections ek saath.\n\n2012 mein WhatsApp ke engineering blog ne bataya ki ek machine pe 2 million se zyada TCP connections chal rahe the, FreeBSD aur Erlang pe. Unke engineer ke talk ke hisaab se 2 lakh se 20 lakh tak ka jump lock contention fix karke aaya, naye hardware se nahi.\n\n2014 mein Facebook ne $19 billion mein khareeda, jab 45 crore se zyada log har mahine use kar rahe the.\n\nHar Mon-Thu ek nayi Scale Ki Kahani, follow karlo 📈",
+  "hook_review": {
+    "original": "Tumhara *WhatsApp*, *ek server*, 20 lakh connections ek saath.",
+    "failed": [],
+    "alternatives": [
+      "Ek server pe 20 lakh log, aur woh gira nahi.",
+      "WhatsApp ke 55 log, 45 crore users.",
+      "2 lakh se 20 lakh, bina naye server ke."
+    ],
+    "chosen": "Tumhara *WhatsApp*, *ek server*, 20 lakh connections ek saath.",
+    "tension": "ek server",
+    "familiar": "WhatsApp",
+    "stake": "The app on every viewer's phone ran on one box per 20 lakh connections, while their own projects struggle with far less.",
+    "verdict": "kept",
+    "why": "The app every Indian scroller has open, plus the shock of one machine, in the first five words; the alternatives either drop WhatsApp to later or need context."
+  },
+  "hashtags": [
+    "#SystemDesign",
+    "#Erlang",
+    "#WhatsApp",
+    "#TechIndia",
+    "#DevLife"
+  ],
+  "sources": [
+    "https://blog.whatsapp.com/1-million-is-so-2011",
+    "https://www.erlang-factory.com/upload/presentations/558/efsf2012-whatsapp-scaling.pdf",
+    "https://about.fb.com/news/2014/02/facebook-to-acquire-whatsapp/",
+    "https://fortune.com/2014/02/19/facebook-to-acquire-mobile-messaging-service-whatsapp/",
+    "https://www.informationweek.com/it-leadership/facebook-s-whatsapp-buy-10-staggering-stats"
+  ]
+}

@@ -48,7 +48,21 @@
         "company": "GitLab",
         "series": "scale",
         "episode": 2,
-        "hook": "Tumhara backup bhi khaali ho sakta hai. GitLab ka tha."
+        "hook": "Tumhara backup bhi khaali ho sakta hai. GitLab ka tha.",
+        "skip_3s": 64.4,
+        "avg_watch_s": 7.9,
+        "views": 123,
+        "hook_lesson": "First frame was a nearly empty terminal still typing its first command, and 'backup' is a dev-only worry; a casual scroller saw nothing and felt no stake in second one."
+    },
+    {
+        "date": "2026-12-22",
+        "slug": "whatsapp-2m",
+        "topic": "WhatsApp 2012: 2M+ TCP connections on one FreeBSD + Erlang server via lock-contention fixes; 2014 Facebook deal",
+        "company": "WhatsApp",
+        "series": "scale",
+        "episode": 3,
+        "style": "lime",
+        "hook": "Tumhara *WhatsApp*, *ek server*, 20 lakh connections ek saath."
     },
     {
         "date": "2026-12-27",
