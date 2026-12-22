@@ -62,7 +62,11 @@
         "series": "scale",
         "episode": 3,
         "style": "lime",
-        "hook": "Tumhara *WhatsApp*, *ek server*, 20 lakh connections ek saath."
+        "hook": "Tumhara *WhatsApp*, *ek server*, 20 lakh connections ek saath.",
+        "views": 125,
+        "skip_3s": 49.6,
+        "avg_watch_s": 7.7,
+        "hook_lesson": "First lime and 3D Reel, still 50% skipped: the hook listed facts ('Tumhara WhatsApp, ek server, 20 lakh connections') with nothing going wrong, and the opening avatar burst settled into a small still pile within about 2 s, so the screen stopped moving during the hook."
     },
     {
         "date": "2026-12-27",

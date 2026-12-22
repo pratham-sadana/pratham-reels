@@ -121,7 +121,9 @@ Follow README.md exactly (spec, scenes, tts rules). Shape of a good script:
   about 150-175 words in total → about 60 seconds. Wrap 1-2 key words per line in `*asterisks*`
   (they show in lime, underlined), one of them inside the hook's first 5 words. Build the story
   out of the 3D scenes first (`laptop`, `stack`, `avatars`, `floor`; at least 3 per Reel, and one in
-  line 0 or 1 because the 3D shot is the visual hook Pratham asked for), then `window` (files, app,
+  line 0 or 1 because the 3D shot is the visual hook Pratham asked for; for line 0 prefer `laptop`,
+  `stack` or `floor`, which keep moving for the whole line, since the 22 Dec Reel's opening
+  avatar burst went still after about 2 s), then `window` (files, app,
   terminal, browser), `timeline` and `terminal` scenes, with
   graph/counter/servers where numbers need them; never three of the same scene in a row. Windows
   show generic UI only (a file list, a simple app, a terminal), never a real product's logo or a

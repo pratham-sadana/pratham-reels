@@ -494,7 +494,7 @@ const S = {
   avatars(lt, d, T, p) {
     if (p.window) { g.save(); g.globalAlpha = 0.55; const [w0, h0] = winSize(p.window); winDraw(W/2 - w0/2, 470, w0, h0, lt + 2, d, T, p.window); g.restore(); }
     const n = clamp(p.n || 60, 10, 90), R = rng(p.seed || 7), ox = p.x || W * 0.62, oy = p.y || 700;
-    const items = []; for (let i = 0; i < n; i++) items.push({ t0: i * (d * 0.55 / n), vx: (R() - 0.5) * 520, vy: 120 + R() * 380, r: 26 + R() * 24, seed: i + 1, z: R() });
+    const items = []; for (let i = 0; i < n; i++) items.push({ t0: i * (d * 0.9 / n), vx: (R() - 0.5) * 560, vy: 120 + R() * 380, r: 34 + R() * 30, seed: i + 1, z: R() }); // spread over the whole line so the burst never goes still (22 Dec lesson)
     items.sort((a, b) => a.z - b.z);
     for (const it of items) { const t = lt - it.t0; if (t <= 0) continue;
       let x = ox + it.vx * t, y = oy + it.vy * t + 0.5 * 1500 * t * t; const floor = 1480 - it.z * 140;
