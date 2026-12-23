@@ -203,8 +203,8 @@ class VoiceUnavailable(Exception): pass
 # the model or its terms are missing, the Reel falls back to the next voice.
 CLONE_DATASET = os.environ.get("VOICE_CLONE_DATASET", "reel-voice")
 CLONE_VENV_PY = os.path.join(ROOT, ".venv-clone", "bin", "python")
-CLONE_REF_TEXT = ("भाई, आज एक इंटरेस्टिंग चीज़ देखते हैं. एक ऐप पे एक साथ लाखों लोग आ गए, और सर्वर ने हाथ खड़े कर दिए. "
-                  "तो स्केलिंग का सीन क्या होता है, चलो सिंपल में समझते हैं.")
+CLONE_REF_TEXT = ("व्हाट्सऐप का एक सर्वर, गिटलैब का खाली बैकअप, हॉटस्टार पे ढाई करोड़ लोग. कहानी छोटी होगी, लेसन बड़ा होगा. "
+                  "अगर तुम भी डेवलपर हो, तो फ़ॉलो कर लो, रोज़ एक नई कहानी मिलेगी. और हाँ, ये रील मैंने शूट नहीं की.")
 AUDIO_EXT = (".m4a", ".mp3", ".wav", ".aac", ".ogg", ".opus", ".flac", ".caf", ".mp4", ".mov")
 
 def clone_reference(out):
