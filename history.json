@@ -69,6 +69,17 @@
         "hook_lesson": "First lime and 3D Reel, still 50% skipped: the hook listed facts ('Tumhara WhatsApp, ek server, 20 lakh connections') with nothing going wrong, and the opening avatar burst settled into a small still pile within about 2 s, so the screen stopped moving during the hook."
     },
     {
+        "date": "2026-12-23",
+        "slug": "memcache-chai",
+        "topic": "Facebook memcache (NSDI 2013): look-aside cache, thundering herds, leases (1 token per key per 10 s; peak DB 17K/s to 1.3K/s)",
+        "company": "Facebook",
+        "series": "scale",
+        "episode": 4,
+        "style": "lime",
+        "story": "chai tapri",
+        "hook": "Tum ek *chai tapri* chalate ho, aur har cup fresh banate ho."
+    },
+    {
         "date": "2026-12-27",
         "slug": "ollama",
         "topic": "Ollama: run AI models locally (open source, REST API on localhost:11434, memory limits)",

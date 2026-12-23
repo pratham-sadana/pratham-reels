@@ -1,0 +1,310 @@
+{
+  "date": "2026-12-23",
+  "style": "lime",
+  "story": "chai tapri",
+  "tag": "SCALE KI KAHANI #4",
+  "title": "Facebook ka patila",
+  "handle": "@pratham.env",
+  "cover": {
+    "top": "Ep 4 · Facebook, memcache",
+    "big": "Facebook ka chai patila",
+    "bottom": "Scale Ki Kahani 👇",
+    "color": "green",
+    "visual": "server"
+  },
+  "lines": [
+    {
+      "scene": "floor",
+      "params": {
+        "big": "1 cup",
+        "top": "tumhari chai tapri",
+        "sub": "har order pe fresh",
+        "speed": 1
+      },
+      "cap": "Tum ek *chai tapri* chalate ho, aur har cup fresh banate ho.",
+      "tts": "तुम एक चाय टपरी चलाते हो, और हर कप फ़्रेश बनाते हो."
+    },
+    {
+      "scene": "avatars",
+      "params": {
+        "label": "line mein",
+        "from": 0,
+        "to": 50,
+        "format": "plain",
+        "n": 50,
+        "seed": 11
+      },
+      "cap": "Ek din line mein *pachaas* log khade ho jaate hain.",
+      "tts": "एक दिन लाइन में पचास लोग खड़े हो जाते हैं."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "app",
+        "title": "orders",
+        "heading": "Orders",
+        "rows": [
+          [
+            "Rahul · 1 chai",
+            false
+          ],
+          [
+            "Meena · 1 chai",
+            false
+          ],
+          [
+            "Arjun · 1 chai",
+            false
+          ]
+        ],
+        "badge": "waiting"
+      },
+      "cap": "Lekin har fresh cup mein *waqt* jaata hai, aur line lambi hoti jaati hai.",
+      "tts": "लेकिन हर फ़्रेश कप में वक़्त जाता है, और लाइन लंबी होती जाती है."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "subah 6 baje",
+        "badge": "bada patila",
+        "screen": {
+          "kind": "terminal",
+          "title": "tapri",
+          "lines": [
+            "> chai = patila.get()",
+            "+ turant"
+          ]
+        }
+      },
+      "cap": "Toh tum subah hi ek *bada patila* bana ke rakh dete ho.",
+      "tts": "तो तुम सुबह ही एक बड़ा पतीला बना के रख देते हो."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "Cache",
+        "top": "yeh hai",
+        "sub": "pehle se bani cheez",
+        "speed": 1
+      },
+      "cap": "Pehle se bani cheez seedha dena, yeh hai *cache*.",
+      "tts": "पहले से बनी चीज़ सीधा देना, ये है कैश."
+    },
+    {
+      "scene": "flow",
+      "params": {
+        "nodes": [
+          "Customer",
+          {
+            "name": "Patila",
+            "sub": "cache"
+          },
+          {
+            "name": "Stove",
+            "sub": "database"
+          }
+        ],
+        "highlight": 1,
+        "highlightColor": "green",
+        "label": "patila khaali ho tabhi stove"
+      },
+      "cap": "Patila khaali ho tabhi stove pe jaana. Stove matlab tumhara *database*.",
+      "tts": "पतीला ख़ाली हो तभी स्टोव पे जाना. स्टोव मतलब तुम्हारा डेटाबेस."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "Facebook",
+        "badge": "NSDI 2013 paper",
+        "screen": {
+          "kind": "terminal",
+          "title": "memcache",
+          "lines": [
+            "> get user:42",
+            "+ hit, DB tak nahi gaye"
+          ]
+        }
+      },
+      "cap": "Facebook ne bhi yahi kiya, bas unke patile the *memcache* servers.",
+      "tts": "फ़ेसबुक ने भी यही किया, बस उनके पतीले थे मेमकैश सर्वर्स."
+    },
+    {
+      "scene": "servers",
+      "params": {
+        "count": 4,
+        "state": "hot",
+        "badge": "MEMCACHE",
+        "label": "arabon requests har second"
+      },
+      "cap": "Unke paper ke hisaab se, ye har second *arabon* requests sambhalta tha.",
+      "tts": "उनके पेपर के हिसाब से, ये हर सेकंड अरबों रिक्वेस्ट्स संभालता था."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "terminal",
+        "title": "ek popular key",
+        "lines": [
+          "> get hot_key",
+          "! miss",
+          "! miss",
+          "! miss",
+          "! sab DB ki taraf"
+        ]
+      },
+      "cap": "Lekin patila khaali hote hi sab ek saath *stove* pe tooth padte hain.",
+      "tts": "लेकिन पतीला ख़ाली होते ही सब एक साथ स्टोव पे टूट पड़ते हैं."
+    },
+    {
+      "scene": "reaction",
+      "params": {
+        "object": "db",
+        "symbol": "💀",
+        "bubbleColor": "red",
+        "label": "sab ek saath DB pe",
+        "down": true
+      },
+      "cap": "Is achanak bheed ka naam hai *thundering herd*.",
+      "tts": "इस अचानक भीड़ का नाम है थंडरिंग हर्ड."
+    },
+    {
+      "scene": "timeline",
+      "params": {
+        "nodes": [
+          {
+            "label": "miss"
+          },
+          {
+            "label": "token",
+            "sub": "sirf ek ko",
+            "tag": "1"
+          },
+          {
+            "label": "baaki wait"
+          },
+          {
+            "label": "patila full"
+          }
+        ],
+        "active": 1,
+        "from": 0,
+        "label": "ek hi banayega"
+      },
+      "cap": "Toh tum sirf *ek* insaan ko token dete ho, wahi nayi chai banayega.",
+      "tts": "तो तुम सिर्फ़ एक इंसान को टोकन देते हो, वही नई चाय बनाएगा."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "app",
+        "title": "baaki log",
+        "heading": "Thoda ruko",
+        "rows": [
+          [
+            "Rahul · wait",
+            false
+          ],
+          [
+            "Meena · wait",
+            false
+          ],
+          [
+            "Arjun · wait",
+            false
+          ]
+        ],
+        "badge": "phir check"
+      },
+      "cap": "Baaki log thoda ruk ke, dobara *patila* check karte hain.",
+      "tts": "बाक़ी लोग थोड़ा रुक के, दोबारा पतीला चेक करते हैं."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "1 token / 10 s",
+        "top": "yeh hai lease",
+        "sub": "har key pe",
+        "speed": 1
+      },
+      "cap": "Har key pe 10 second mein sirf ek token. Yeh hai *lease*.",
+      "tts": "हर की पे दस सेकंड में सिर्फ़ एक टोकन. ये है लीज़."
+    },
+    {
+      "scene": "compare",
+      "params": {
+        "left": {
+          "title": "Bina lease",
+          "value": "17K/s",
+          "sub": "peak DB queries",
+          "color": "red"
+        },
+        "right": {
+          "title": "Lease ke saath",
+          "value": "1.3K/s",
+          "sub": "peak DB queries",
+          "color": "green"
+        },
+        "label": "paper ke hisaab se"
+      },
+      "cap": "Database pe peak load *17 hazaar* se ghat ke 1,300 queries per second.",
+      "tts": "डेटाबेस पे पीक लोड सत्रह हज़ार से घट के तेरह सौ क्वेरीज़ पर सेकंड."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "system design",
+        "badge": "do cheezein",
+        "screen": {
+          "kind": "terminal",
+          "title": "tapri",
+          "lines": [
+            "> cache: speed",
+            "> lease: bheed control"
+          ]
+        }
+      },
+      "cap": "Patila speed deta hai, aur token *bheed* rokta hai.",
+      "tts": "पतीला स्पीड देता है, और टोकन भीड़ रोकता है."
+    },
+    {
+      "scene": "end",
+      "params": {
+        "top": "Tumhare app mein",
+        "big": "patila kaunsa, stove kaunsa?",
+        "bottom": "Comment karo 👇",
+        "pill": "Scale Ki Kahani · har Mon-Thu"
+      },
+      "cap": "Tumhare app mein *patila* kaunsa hai, aur stove kaunsa? Comment karo.",
+      "tts": "तुम्हारे ऐप में पतीला कौनसा है, और स्टोव कौनसा? कमेंट करो."
+    }
+  ],
+  "caption": "Tum ek chai tapri chalate ho, aur har cup fresh banate ho.\n\nBheed badhi toh tumne pehle se patila bana ke rakha: yeh hai cache. Facebook ne bhi yahi kiya memcache se, jo unke 2013 paper ke hisaab se har second arabon requests sambhalta tha. Patila khaali hote hi sab database pe tooth padte the, toh unhone lease banaya: har key pe 10 second mein sirf ek token. Peak DB load 17K se 1.3K queries per second pe aa gaya.\n\nHar Mon-Thu ek nayi Scale Ki Kahani, follow karlo ☕",
+  "hook_review": {
+    "original": "Tum ek *chai tapri* chalate ho, aur har cup fresh banate ho.",
+    "failed": [],
+    "alternatives": [
+      "Facebook ka database ek patile ki wajah se bacha.",
+      "Patila khaali hua, aur sab stove pe tooth pade.",
+      "Arabon requests, aur database phir bhi aaram se."
+    ],
+    "chosen": "Tum ek *chai tapri* chalate ho, aur har cup fresh banate ho.",
+    "tension": "chai tapri",
+    "familiar": "chai tapri",
+    "stake": "The viewer's own tapri is about to drown in a line it can't serve fresh.",
+    "verdict": "kept",
+    "why": "Pratham's override and VOICE.md: the viewer inside a familiar everyday scene in the first five words; the rush hits two lines later."
+  },
+  "hashtags": [
+    "#SystemDesign",
+    "#Caching",
+    "#Memcached",
+    "#TechIndia",
+    "#DevLife"
+  ],
+  "sources": [
+    "https://www.usenix.org/conference/nsdi13/technical-sessions/presentation/nishtala",
+    "https://engineering.fb.com/core-data/scaling-memcache-at-facebook/",
+    "https://www.educative.io/courses/system-design-deep-dive-real-world-distributed-systems/evaluation-of-memcache",
+    "https://people.csail.mit.edu/alinush/6.824-spring-2015/l16-memcached.html"
+  ]
+}
