@@ -2,8 +2,9 @@
 # Installs what make_reel.py needs. Safe to re-run.
 set -e
 cd "$(dirname "$0")/.."
-if ! python3 -c "import torch, parler_tts, soundfile" 2>/dev/null; then
-  pip install -q torch soundfile
+if ! python3 -c "import torch, parler_tts, soundfile; assert hasattr(torch.jit, 'script')" 2>/dev/null; then
+  # torch 2.16 ships a torch.jit without script(), which breaks parler_tts's dac import; pin to 2.6.0
+  pip install -q "torch==2.6.0" "torchaudio==2.6.0" soundfile
   pip install -q "git+https://github.com/huggingface/parler-tts.git"
   pip install -q -U "protobuf>=5.28"
 fi
