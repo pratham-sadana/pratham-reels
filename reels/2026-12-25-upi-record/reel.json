@@ -1,0 +1,287 @@
+{
+  "date": "2026-12-25",
+  "style": "lime",
+  "story": "kirana dukaan",
+  "tag": "TECH NEWS SEEDHA #2",
+  "title": "UPI ka record mahina",
+  "handle": "@pratham.env",
+  "cover": {
+    "top": "Ep 2 · UPI, October 2026",
+    "big": "Ek mahina, 25.47 billion",
+    "bottom": "Tech News Seedha 👇",
+    "color": "green",
+    "visual": "server"
+  },
+  "lines": [
+    {
+      "scene": "floor",
+      "params": {
+        "big": "₹40",
+        "top": "tumhari kirana dukaan",
+        "sub": "QR scan, paisa aaya",
+        "speed": 1
+      },
+      "cap": "Tum ek *kirana dukaan* chalate ho, sab UPI se pay karte hain.",
+      "tts": "तुम एक किराना दुकान चलाते हो, सब यू पी आई से पे करते हैं."
+    },
+    {
+      "scene": "avatars",
+      "params": {
+        "label": "aaj ke payments",
+        "from": 0,
+        "to": 180,
+        "format": "plain",
+        "n": 45,
+        "seed": 5
+      },
+      "cap": "Din bhar mein sau-do sau payments, har ek pe phone ka *ting*.",
+      "tts": "दिन भर में सौ-दो सौ पेमेंट्स, हर एक पे फ़ोन का टिंग."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "app",
+        "title": "payments",
+        "heading": "Aaj ke payments",
+        "rows": [
+          [
+            "Rahul · ₹40",
+            true
+          ],
+          [
+            "Meena · ₹120",
+            true
+          ],
+          [
+            "Arjun · ₹15",
+            true
+          ]
+        ],
+        "badge": "received"
+      },
+      "cap": "Ab socho, poore desh ki har dukaan ka *ting* ek saath.",
+      "tts": "अब सोचो, पूरे देश की हर दुकान का टिंग एक साथ."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "25.47 B",
+        "top": "October 2026, ek mahina",
+        "sub": "UPI transactions",
+        "speed": 1
+      },
+      "cap": "October 2026 mein UPI ne ek mahine mein *25.47 billion* transactions kiye.",
+      "tts": "अक्टूबर टू थाउज़ंड ट्वेंटी सिक्स में यू पी आई ने एक महीने में पच्चीस पॉइंट चार सात बिलियन ट्रांज़ैक्शन्स किए."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "roz ka hisaab",
+        "badge": "25.47 B ÷ 31 din",
+        "screen": {
+          "kind": "terminal",
+          "title": "calc",
+          "lines": [
+            "> 25,470,000,000 / 31",
+            "+ ~82 crore roz"
+          ]
+        }
+      },
+      "cap": "Matlab roz lagbhag *82 crore* payments.",
+      "tts": "मतलब रोज़ लगभग बयासी करोड़ पेमेंट्स."
+    },
+    {
+      "scene": "counter",
+      "params": {
+        "to": 9509,
+        "from": 8000,
+        "format": "plain",
+        "badge": "AVERAGE",
+        "badgeColor": "green",
+        "sub": "October 2026",
+        "label": "har second"
+      },
+      "cap": "Average nikalo toh har second *9,500* se zyada payments.",
+      "tts": "एवरेज निकालो तो हर सेकंड नौ हज़ार पाँच सौ से ज़्यादा पेमेंट्स."
+    },
+    {
+      "scene": "list",
+      "params": {
+        "title": "OCTOBER 2026",
+        "rows": [
+          [
+            "Transactions",
+            "25.47 B",
+            "good"
+          ],
+          [
+            "Value",
+            "₹31.53 lakh crore",
+            "good"
+          ]
+        ],
+        "stamp": "RECORD",
+        "stampColor": "green"
+      },
+      "cap": "Value? *31.53 lakh crore* rupaye, ek hi mahine mein.",
+      "tts": "वैल्यू? इकतीस पॉइंट पाँच तीन लाख करोड़ रुपये, एक ही महीने में."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "app",
+        "title": "MeitY",
+        "heading": "Year End Review 2026",
+        "rows": [
+          [
+            "22 December",
+            true
+          ],
+          [
+            "UPI: record mahina",
+            true
+          ]
+        ],
+        "badge": "25.47 B"
+      },
+      "cap": "22 December ko MeitY ke *Year End Review* ne ise record mahina bataya.",
+      "tts": "बाईस दिसंबर को मीटी के ईयर एंड रिव्यू ने इसे रिकॉर्ड महीना बताया."
+    },
+    {
+      "scene": "graph",
+      "params": {
+        "points": [
+          [
+            0,
+            24.07
+          ],
+          [
+            1,
+            25.47
+          ],
+          [
+            2,
+            24.72
+          ]
+        ],
+        "upto": [
+          0,
+          2
+        ],
+        "ymax": 27,
+        "unit": "B",
+        "ylabel": "UPI transactions / mahina",
+        "labels": [
+          {
+            "i": 0,
+            "text": "Sep 24.07"
+          },
+          {
+            "i": 1,
+            "text": "Oct 25.47",
+            "big": true
+          },
+          {
+            "i": 2,
+            "text": "Nov 24.72"
+          }
+        ],
+        "color": "green"
+      },
+      "cap": "November mein thoda kam, *24.72 billion*. Phir bhi har mahine arabon.",
+      "tts": "नवंबर में थोड़ा कम, चौबीस पॉइंट सात दो बिलियन. फिर भी हर महीने अरबों."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "har ting ke peeche",
+        "badge": "ek API call",
+        "screen": {
+          "kind": "terminal",
+          "title": "server",
+          "lines": [
+            "> POST /pay",
+            "+ 200 OK"
+          ]
+        }
+      },
+      "cap": "Lekin developer ke liye, har *ting* ke peeche ek API call hai.",
+      "tts": "लेकिन डेवलपर के लिए, हर टिंग के पीछे एक ए पी आई कॉल है."
+    },
+    {
+      "scene": "terminal",
+      "params": {
+        "title": "customer ka phone",
+        "lines": [
+          "$ POST /pay",
+          "! timeout",
+          "$ POST /pay   (dobara dabaya)",
+          "! do baar kat gaya?"
+        ]
+      },
+      "cap": "Network atka, customer ne dobara dabaya. Paisa do baar *katna* nahi chahiye.",
+      "tts": "नेटवर्क अटका, कस्टमर ने दोबारा दबाया. पैसा दो बार कटना नहीं चाहिए."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "Idempotency",
+        "top": "yeh hai",
+        "sub": "ek key, ek charge",
+        "speed": 1
+      },
+      "cap": "Toh tum har payment ko ek unique key dete ho. Yeh hai *idempotency*.",
+      "tts": "तो तुम हर पेमेंट को एक यूनीक की देते हो. ये है आइडेम्पोटेंसी."
+    },
+    {
+      "scene": "servers",
+      "params": {
+        "count": 4,
+        "state": "ok",
+        "label": "ek ting, desh bhar mein"
+      },
+      "cap": "Ek dukaan ka ting chhota lagta hai, par desh bhar mein yahi *scale* hai.",
+      "tts": "एक दुकान का टिंग छोटा लगता है, पर देश भर में यही स्केल है."
+    },
+    {
+      "scene": "end",
+      "params": {
+        "top": "Retry pe",
+        "big": "paisa do baar katega?",
+        "bottom": "Comment karo 👇",
+        "pill": "Tech News Seedha · har Friday"
+      },
+      "cap": "Tumhare app mein retry pe paisa do baar katega? Comment karo, *check* karke.",
+      "tts": "तुम्हारे ऐप में रिट्राई पे पैसा दो बार कटेगा? कमेंट करो, चेक करके."
+    }
+  ],
+  "caption": "Tum ek kirana dukaan chalate ho, sab UPI se pay karte hain.\n\n22 December ko MeitY ke Year End Review ne October 2026 ko UPI ka record mahina bataya: 25.47 billion transactions, ₹31.53 lakh crore ki value. Matlab roz lagbhag 82 crore payments, aur average har second 9,500 se zyada.\n\nDeveloper ke liye seekh: network atke aur user dobara dabaye, toh paisa do baar na kate. Har payment ko ek unique idempotency key do.\n\nTech News Seedha har Friday, follow karlo 📲",
+  "hook_review": {
+    "original": "Tum ek *kirana dukaan* chalate ho, sab UPI se pay karte hain.",
+    "failed": [],
+    "alternatives": [
+      "Ek mahine mein 25.47 billion UPI payments.",
+      "Har second 9,500 se zyada UPI payments.",
+      "Retry dabaya, aur paisa do baar kat gaya."
+    ],
+    "chosen": "Tum ek *kirana dukaan* chalate ho, sab UPI se pay karte hain.",
+    "tension": "kirana dukaan",
+    "familiar": "kirana",
+    "stake": "The viewer's own shop and their customers' UPI payments, about to be multiplied to the whole country's scale.",
+    "verdict": "kept",
+    "why": "VOICE.md hook type: the viewer inside a familiar Indian scene with UPI, which every scroller uses; the number lands three lines later."
+  },
+  "hashtags": [
+    "#UPI",
+    "#TechNews",
+    "#SystemDesign",
+    "#TechIndia",
+    "#DevLife"
+  ],
+  "sources": [
+    "https://www.dqindia.com/semiconductors/2026-review-meity-advancing-digital-transformation-technological-self-reliance-and-inclusive-innovation-12946020",
+    "https://entrackr.com/news/upi-hits-record-2547-bn-transactions-in-october-daily-value-crosses-rs-1-lakh-crore-12772871",
+    "https://www.medianama.com/2026/11/223-upi-p2m-p2p-transactions-october-2026/",
+    "https://www.thestatesman.com/business/upi-transactions-rise-21-yoy-to-24-72-billion-in-november-daily-average-improves-1503669398.html"
+  ]
+}

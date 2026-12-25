@@ -81,6 +81,17 @@
         "note": "Built 23 Dec; the scheduling call waited for an approval nobody answered, so it was posted on 24 Dec (a Scale day) instead."
     },
     {
+        "date": "2026-12-25",
+        "slug": "upi-record",
+        "topic": "MeitY Year End Review (22 Dec 2026): UPI's record month, October 2026, 25.47B transactions worth Rs 31.53 lakh crore; idempotency for payment retries",
+        "company": "NPCI/UPI",
+        "series": "news",
+        "episode": 2,
+        "style": "lime",
+        "story": "kirana dukaan",
+        "hook": "Tum ek *kirana dukaan* chalate ho, sab UPI se pay karte hain."
+    },
+    {
         "date": "2026-12-27",
         "slug": "ollama",
         "topic": "Ollama: run AI models locally (open source, REST API on localhost:11434, memory limits)",
