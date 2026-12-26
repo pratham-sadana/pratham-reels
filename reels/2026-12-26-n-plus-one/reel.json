@@ -1,0 +1,290 @@
+{
+  "date": "2026-12-26",
+  "style": "lime",
+  "story": "sabzi market",
+  "tag": "DEV GALTI #1",
+  "title": "N+1: ikkees chakkar",
+  "handle": "@pratham.env",
+  "cover": {
+    "top": "Ep 1 · Dev Galti",
+    "big": "Ikkees chakkar kyun?",
+    "bottom": "Dev Galti 👇",
+    "color": "green",
+    "visual": "server"
+  },
+  "lines": [
+    {
+      "scene": "floor",
+      "params": {
+        "big": "20 cheezein",
+        "top": "sabzi ki list",
+        "sub": "aaj ka kaam",
+        "speed": 1
+      },
+      "cap": "Tum *sabzi* lene nikle ho, aur list mein bees cheezein hain.",
+      "tts": "तुम सब्ज़ी लेने निकले हो, और लिस्ट में बीस चीज़ें हैं."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "app",
+        "title": "list",
+        "heading": "Sabzi list",
+        "rows": [
+          [
+            "Aloo",
+            false
+          ],
+          [
+            "Pyaaz",
+            false
+          ],
+          [
+            "Tamatar",
+            false
+          ],
+          [
+            "Dhaniya",
+            false
+          ]
+        ],
+        "badge": "20 items"
+      },
+      "cap": "Tum ek cheez lete ho, ghar aate ho, phir *dobara* market jaate ho.",
+      "tts": "तुम एक चीज़ लेते हो, घर आते हो, फिर दोबारा मार्केट जाते हो."
+    },
+    {
+      "scene": "counter",
+      "params": {
+        "to": 21,
+        "from": 0,
+        "suffix": " chakkar",
+        "format": "plain",
+        "badge": "1 + 20",
+        "badgeColor": "red",
+        "sub": "ek list, bees saamaan",
+        "label": "market ke"
+      },
+      "cap": "Bees cheezon ke liye *ikkees* chakkar. Ek list ka, bees saamaan ke.",
+      "tts": "बीस चीज़ों के लिए इक्कीस चक्कर. एक लिस्ट का, बीस सामान के."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "tumhara app",
+        "badge": "21 queries",
+        "screen": {
+          "kind": "terminal",
+          "title": "db log",
+          "lines": [
+            "> SELECT * FROM orders",
+            "> SELECT * FROM users WHERE id=1",
+            "> SELECT * FROM users WHERE id=2",
+            "> ... x 20"
+          ]
+        }
+      },
+      "cap": "Bahut devs ka code bhi yahi karta hai, *har row* pe ek nayi query.",
+      "tts": "बहुत डेव्स का कोड भी यही करता है, हर रो पे एक नई क्वेरी."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "N + 1",
+        "top": "yeh hai",
+        "sub": "1 list, N chakkar",
+        "speed": 1
+      },
+      "cap": "Ek query list ki, phir N queries har item ki. Yeh hai *N+1*.",
+      "tts": "एक क्वेरी लिस्ट की, फिर एन क्वेरीज़ हर आइटम की. ये है एन प्लस वन."
+    },
+    {
+      "scene": "servers",
+      "params": {
+        "count": 2,
+        "state": "hot",
+        "label": "har query = ek round trip",
+        "users": "waiting"
+      },
+      "cap": "Lekin har query ek *round trip* hai, aur page dheema padta jaata hai.",
+      "tts": "लेकिन हर क्वेरी एक राउंड ट्रिप है, और पेज धीमा पड़ता जाता है."
+    },
+    {
+      "scene": "stack",
+      "params": {
+        "page": {
+          "kind": "files",
+          "title": "ek thaili",
+          "rows": [
+            [
+              "Aloo",
+              "✓"
+            ],
+            [
+              "Pyaaz",
+              "✓"
+            ],
+            [
+              "Tamatar",
+              "✓"
+            ],
+            [
+              "Dhaniya",
+              "✓"
+            ]
+          ]
+        },
+        "commits": [
+          "1 trip"
+        ],
+        "label": "ek hi chakkar"
+      },
+      "cap": "Toh tum ek hi chakkar mein saari cheezein *ek thaili* mein le aate ho.",
+      "tts": "तो तुम एक ही चक्कर में सारी चीज़ें एक थैली में ले आते हो."
+    },
+    {
+      "scene": "terminal",
+      "params": {
+        "title": "ek query",
+        "lines": [
+          "$ SELECT * FROM orders",
+          "$   JOIN users ON users.id = orders.user_id",
+          "+ 1 query, saara data"
+        ]
+      },
+      "cap": "Database mein ye *JOIN* hai, ya ORM ka eager loading.",
+      "tts": "डेटाबेस में ये जॉइन है, या ओ आर एम का ईगर लोडिंग."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "terminal",
+        "title": "ORM",
+        "lines": [
+          "> Order.objects.select_related('user')   # Django",
+          "> Order.includes(:user)   # Rails",
+          "+ 21 queries → 1 ya 2"
+        ]
+      },
+      "cap": "Django mein *select_related*, Rails mein includes. Bas ek line ka fark.",
+      "tts": "जैंगो में सेलेक्ट रिलेटेड, रेल्स में इन्क्लूड्स. बस एक लाइन का फ़र्क़."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "Eager loading",
+        "top": "yeh hai",
+        "sub": "pehle se saath le aao",
+        "speed": 1
+      },
+      "cap": "Pehle se saath le aana, yeh hai *eager loading*.",
+      "tts": "पहले से साथ ले आना, ये है ईगर लोडिंग."
+    },
+    {
+      "scene": "compare",
+      "params": {
+        "left": {
+          "title": "Har item alag",
+          "value": "21 queries",
+          "sub": "21 round trips",
+          "color": "red"
+        },
+        "right": {
+          "title": "Ek thaili",
+          "value": "1-2 queries",
+          "sub": "wahi data",
+          "color": "green"
+        },
+        "label": "20 items pe"
+      },
+      "cap": "Bees items pe ikkees queries ki jagah, ek ya do. *Wahi* data.",
+      "tts": "बीस आइटम्स पे इक्कीस क्वेरीज़ की जगह, एक या दो. वही डेटा."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "agli galti",
+        "badge": "overfetching",
+        "screen": {
+          "kind": "terminal",
+          "title": "db log",
+          "lines": [
+            "> SELECT * FROM products",
+            "! saari rows, saare columns"
+          ]
+        }
+      },
+      "cap": "Lekin thaili mein poori *market* mat utha lao.",
+      "tts": "लेकिन थैली में पूरी मार्केट मत उठा लाओ."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "app",
+        "title": "query",
+        "heading": "Sirf zaroori",
+        "rows": [
+          [
+            "id, naam, daam",
+            true
+          ],
+          [
+            "LIMIT 20",
+            true
+          ]
+        ],
+        "badge": "pagination"
+      },
+      "cap": "Toh sirf zaroori columns maango, aur lambi list ko *pages* mein lo.",
+      "tts": "तो सिर्फ़ ज़रूरी कॉलम्स माँगो, और लंबी लिस्ट को पेजेस में लो."
+    },
+    {
+      "scene": "servers",
+      "params": {
+        "count": 2,
+        "state": "ok",
+        "label": "kam chakkar, tez app"
+      },
+      "cap": "Har chakkar ki ek *cost* hai. Kam chakkar, tez app.",
+      "tts": "हर चक्कर की एक कॉस्ट है. कम चक्कर, तेज़ ऐप."
+    },
+    {
+      "scene": "end",
+      "params": {
+        "top": "Sabse dheema page",
+        "big": "kitni queries chalata hai?",
+        "bottom": "Comment karo 👇",
+        "pill": "Dev Galti · har Saturday"
+      },
+      "cap": "Tumhare app ka sabse dheema page kitni queries chalata hai? *Check* karo.",
+      "tts": "तुम्हारे ऐप का सबसे धीमा पेज कितनी क्वेरीज़ चलाता है? चेक करो."
+    }
+  ],
+  "caption": "Tum sabzi lene nikle ho, aur list mein bees cheezein hain.\n\nHar cheez ke liye alag chakkar lagaoge toh 21 trips. Bahut devs ka code bhi yahi karta hai: ek query list ki, phir har row pe ek nayi query. Yeh hai N+1. Fix: JOIN ya ORM ka eager loading (Django mein select_related, Rails mein includes), aur sirf zaroori columns, pages mein.\n\nHar Saturday ek nayi Dev Galti, follow karlo 🛒",
+  "hook_review": {
+    "original": "Tum *sabzi* lene nikle ho, aur list mein bees cheezein hain.",
+    "failed": [],
+    "alternatives": [
+      "Tumhara page 21 queries chala raha hai, ek ki jagah.",
+      "Har row pe ek nayi query, aur app dheema.",
+      "Bees cheezein, ikkees chakkar."
+    ],
+    "chosen": "Tum *sabzi* lene nikle ho, aur list mein bees cheezein hain.",
+    "tension": "sabzi lene",
+    "familiar": "sabzi",
+    "stake": "A whole evening wasted on twenty separate trips to the market, the same way their app wastes round trips.",
+    "verdict": "kept",
+    "why": "VOICE.md hook type: the viewer inside an everyday errand everyone knows; the waste shows up two lines later."
+  },
+  "hashtags": [
+    "#Database",
+    "#BackendDev",
+    "#Django",
+    "#TechIndia",
+    "#DevLife"
+  ],
+  "sources": [
+    "https://docs.djangoproject.com/en/stable/ref/models/querysets/#select-related",
+    "https://guides.rubyonrails.org/active_record_querying.html#eager-loading-associations"
+  ]
+}

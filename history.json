@@ -92,6 +92,17 @@
         "hook": "Tum ek *kirana dukaan* chalate ho, sab UPI se pay karte hain."
     },
     {
+        "date": "2026-12-26",
+        "slug": "n-plus-one",
+        "topic": "Dev Galti: N+1 queries; fix with JOIN / eager loading (Django select_related, Rails includes), then select only needed columns and paginate",
+        "company": "",
+        "series": "galti",
+        "episode": 1,
+        "style": "lime",
+        "story": "sabzi market",
+        "hook": "Tum *sabzi* lene nikle ho, aur list mein bees cheezein hain."
+    },
+    {
         "date": "2026-12-27",
         "slug": "ollama",
         "topic": "Ollama: run AI models locally (open source, REST API on localhost:11434, memory limits)",
