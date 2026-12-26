@@ -21,5 +21,13 @@
     "story": "chai tapri",
     "rules": "Topic and series as rotation.json says. Tell it as a chai tapri story (VOICE.md): open with the viewer running a chai tapri, e.g. 'Tum ek chai tapri chalate ho,' and map the topic's problem and fixes onto the tapri.",
     "asked_by": "Pratham, 22 Dec 2026 (everyday Indian scenes like chai, coffee, nariyal pani; no Maggi)"
+  },
+  "2027-01-02": {
+    "series": "galti",
+    "one_off": false,
+    "topic": "N+1 queries (Dev Galti #1), already built",
+    "rules": "The Reel was built and checked on 26 Dec but its slot passed. Do not build a new one: check reels/2026-12-26-n-plus-one/reel.json still passes the build checks, reuse media/2026-12-26-n-plus-one/ (reel.mp4, cover.jpg), schedule it per RUNBOOK step 6, then set its history.json entry 'posted' to true.",
+    "asked_by": "daily run, 27 Dec 2026 (recovering the unposted 26 Dec Reel)",
+    "draft": "reels/2026-12-26-n-plus-one/reel.json"
   }
 }

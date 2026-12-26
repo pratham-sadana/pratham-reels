@@ -92,17 +92,6 @@
         "hook": "Tum ek *kirana dukaan* chalate ho, sab UPI se pay karte hain."
     },
     {
-        "date": "2026-12-26",
-        "slug": "n-plus-one",
-        "topic": "Dev Galti: N+1 queries; fix with JOIN / eager loading (Django select_related, Rails includes), then select only needed columns and paginate",
-        "company": "",
-        "series": "galti",
-        "episode": 1,
-        "style": "lime",
-        "story": "sabzi market",
-        "hook": "Tum *sabzi* lene nikle ho, aur list mein bees cheezein hain."
-    },
-    {
         "date": "2026-12-27",
         "slug": "ollama",
         "topic": "Ollama: run AI models locally (open source, REST API on localhost:11434, memory limits)",
@@ -112,5 +101,18 @@
         "hook": "Tumhare laptop pe apna AI, aur API ka bill zero.",
         "posted": false,
         "note": "Built 20 Dec but never scheduled: the Metricool scheduling call waited for an approval nobody answered. Moved to 27 Dec via overrides.json."
+    },
+    {
+        "date": "2027-01-02",
+        "slug": "n-plus-one",
+        "topic": "Dev Galti: N+1 queries; fix with JOIN / eager loading (Django select_related, Rails includes), then select only needed columns and paginate",
+        "company": "",
+        "series": "galti",
+        "episode": 1,
+        "style": "lime",
+        "story": "sabzi market",
+        "hook": "Tum *sabzi* lene nikle ho, aur list mein bees cheezein hain.",
+        "posted": false,
+        "note": "Built 26 Dec; the session was down at scheduling time and the slot passed. Moved to 2 Jan via overrides.json."
     }
 ]
