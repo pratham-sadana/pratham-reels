@@ -8,8 +8,8 @@
         "episode": 1,
         "posted": "2026-12-18",
         "views": 130,
-        "skip_3s": 42.0,
-        "avg_watch_s": 15.2,
+        "skip_3s": 40.8,
+        "avg_watch_s": 15.1,
         "hook": "2019. India vs New Zealand, semi-final. Aur Hotstar pe 2.5 crore log, ek saath, live.",
         "hook_lesson": "Opened on a date and the match name before the 2.5 crore number; setup came first."
     },
@@ -64,8 +64,8 @@
         "style": "lime",
         "hook": "Tumhara *WhatsApp*, *ek server*, 20 lakh connections ek saath.",
         "views": 125,
-        "skip_3s": 49.6,
-        "avg_watch_s": 7.7,
+        "skip_3s": 49.0,
+        "avg_watch_s": 8.1,
         "hook_lesson": "First lime and 3D Reel, still 50% skipped: the hook listed facts ('Tumhara WhatsApp, ek server, 20 lakh connections') with nothing going wrong, and the opening avatar burst settled into a small still pile within about 2 s, so the screen stopped moving during the hook."
     },
     {
@@ -78,7 +78,10 @@
         "style": "lime",
         "story": "chai tapri",
         "hook": "Tum ek *chai tapri* chalate ho, aur har cup fresh banate ho.",
-        "note": "Built 23 Dec; the scheduling call waited for an approval nobody answered, so it was posted on 24 Dec (a Scale day) instead."
+        "note": "Built 23 Dec; the scheduling call waited for an approval nobody answered, so it was posted on 24 Dec (a Scale day) instead.",
+        "skip_3s": 58.4,
+        "avg_watch_s": 7.4,
+        "hook_lesson": "'Tum ek ___' scene opener: no stake and no topic in second one; five Reels posted on 28 Dec, numbers under a day old."
     },
     {
         "date": "2026-12-25",
@@ -89,7 +92,10 @@
         "episode": 2,
         "style": "lime",
         "story": "kirana dukaan",
-        "hook": "Tum ek *kirana dukaan* chalate ho, sab UPI se pay karte hain."
+        "hook": "Tum ek *kirana dukaan* chalate ho, sab UPI se pay karte hain.",
+        "skip_3s": 62.9,
+        "avg_watch_s": 8.2,
+        "hook_lesson": "'Tum ek ___' scene opener: no stake and no topic in second one; five Reels posted on 28 Dec, numbers under a day old."
     },
     {
         "date": "2026-12-28",
@@ -100,7 +106,10 @@
         "episode": 5,
         "style": "lime",
         "story": "dabba service",
-        "hook": "Tum *dabba service* chalate ho, naya rule sabko ek saath bhejte ho."
+        "hook": "Tum *dabba service* chalate ho, naya rule sabko ek saath bhejte ho.",
+        "skip_3s": 63.3,
+        "avg_watch_s": 7.6,
+        "hook_lesson": "'Tum ek ___' scene opener: no stake and no topic in second one; five Reels posted on 28 Dec, numbers under a day old."
     },
     {
         "date": "2026-12-29",
@@ -135,7 +144,10 @@
         "story": "sabzi market",
         "hook": "Tum *sabzi* lene nikle ho, aur list mein bees cheezein hain.",
         "posted": "scheduled",
-        "note": "Built 26 Dec; slot missed. Pre-scheduled on 28 Dec in Metricool for 2 Jan 19:30 IST."
+        "note": "Built 26 Dec; slot missed. Pre-scheduled on 28 Dec in Metricool for 2 Jan 19:30 IST.",
+        "skip_3s": 63.5,
+        "avg_watch_s": 6.5,
+        "hook_lesson": "'Tum ek ___' scene opener: no stake and no topic in second one; five Reels posted on 28 Dec, numbers under a day old."
     },
     {
         "date": "2027-01-03",
@@ -146,6 +158,8 @@
         "episode": 1,
         "hook": "Tumhare laptop pe apna AI, aur API ka bill zero.",
         "posted": "scheduled",
-        "note": "Built 20 Dec; scheduling interrupted on 20 and 27 Dec. Pre-scheduled on 28 Dec in Metricool for 3 Jan 19:30 IST."
+        "note": "Built 20 Dec; scheduling interrupted on 20 and 27 Dec. Pre-scheduled on 28 Dec in Metricool for 3 Jan 19:30 IST.",
+        "skip_3s": 71.2,
+        "avg_watch_s": 5.3
     }
 ]
