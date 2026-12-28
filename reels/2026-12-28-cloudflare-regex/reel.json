@@ -1,0 +1,283 @@
+{
+  "date": "2026-12-28",
+  "style": "lime",
+  "story": "dabba service",
+  "tag": "SCALE KI KAHANI #5",
+  "title": "Cloudflare ka ek rule",
+  "handle": "@pratham.env",
+  "cover": {
+    "top": "Ep 5 · Cloudflare, 2019",
+    "big": "Ek rule, CPU 100%",
+    "bottom": "Scale Ki Kahani 👇",
+    "color": "green",
+    "visual": "server"
+  },
+  "lines": [
+    {
+      "scene": "floor",
+      "params": {
+        "big": "1 naya rule",
+        "top": "tumhari dabba service",
+        "sub": "sab dabbawalon ko ek saath",
+        "speed": 1
+      },
+      "cap": "Tum *dabba service* chalate ho, naya rule sabko ek saath bhejte ho.",
+      "tts": "तुम डब्बा सर्विस चलाते हो, नया रूल सबको एक साथ भेजते हो."
+    },
+    {
+      "scene": "avatars",
+      "params": {
+        "label": "dabbawale",
+        "from": 0,
+        "to": 500,
+        "format": "plain",
+        "n": 60,
+        "seed": 9
+      },
+      "cap": "Rule uljha hua hai, har dabbawala use samajhne mein *atak* jaata hai.",
+      "tts": "रूल उलझा हुआ है, हर डब्बावाला उसे समझने में अटक जाता है."
+    },
+    {
+      "scene": "servers",
+      "params": {
+        "count": 4,
+        "state": "down",
+        "label": "ek bhi dabba aage nahi"
+      },
+      "cap": "Ek bhi dabba aage nahi badhta. Poori city *ruk* jaati hai.",
+      "tts": "एक भी डब्बा आगे नहीं बढ़ता. पूरी सिटी रुक जाती है."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "2 July 2019",
+        "badge": "Cloudflare · WAF rule",
+        "screen": {
+          "kind": "terminal",
+          "title": "deploy",
+          "lines": [
+            "> deploy waf-rule --global",
+            "! CPU 100% (har core)"
+          ]
+        }
+      },
+      "cap": "2 July 2019 ko *Cloudflare* ke saath bilkul yahi hua.",
+      "tts": "टू जुलाई टू थाउज़ंड नाइनटीन को क्लाउडफ़्लेयर के साथ बिल्कुल यही हुआ."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "terminal",
+        "title": "waf rule",
+        "lines": [
+          "> rule: ... .*(?:.*=.*)",
+          "! backtracking",
+          "! CPU 100%"
+        ]
+      },
+      "cap": "Firewall mein ek naya regex rule gaya, aur wo *backtracking* mein phans gaya.",
+      "tts": "फ़ायरवॉल में एक नया रेजेक्स रूल गया, और वो बैकट्रैकिंग में फँस गया."
+    },
+    {
+      "scene": "counter",
+      "params": {
+        "to": 100,
+        "from": 90,
+        "suffix": "%",
+        "format": "plain",
+        "badge": "CPU",
+        "badgeColor": "red",
+        "sub": "HTTP sambhalne wala har core",
+        "label": "duniya bhar mein"
+      },
+      "cap": "Duniya bhar mein HTTP sambhalne wale har *CPU core* pe load poora bhar gaya.",
+      "tts": "दुनिया भर में एच टी टी पी संभालने वाले हर सी पी यू कोर पे लोड पूरा भर गया."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "Backtracking",
+        "top": "yeh hai",
+        "sub": "regex khud mein ulajh gaya",
+        "speed": 1
+      },
+      "cap": "Regex ek hi text ko baar baar try karta raha. Yeh hai *backtracking*.",
+      "tts": "रेजेक्स एक ही टेक्स्ट को बार बार ट्राई करता रहा. ये है बैकट्रैकिंग."
+    },
+    {
+      "scene": "timeline",
+      "params": {
+        "nodes": [
+          {
+            "label": "deploy"
+          },
+          {
+            "label": "global",
+            "sub": "ek saath",
+            "bad": true
+          },
+          {
+            "label": "CPU 100%",
+            "bad": true
+          },
+          {
+            "label": "rule band"
+          }
+        ],
+        "active": 1,
+        "from": 0,
+        "label": "ek hi baar mein"
+      },
+      "cap": "Lekin badi galti? Rule ek hi baar mein *poori duniya* pe gaya.",
+      "tts": "लेकिन बड़ी ग़लती? रूल एक ही बार में पूरी दुनिया पे गया."
+    },
+    {
+      "scene": "counter",
+      "params": {
+        "to": 27,
+        "from": 0,
+        "suffix": " minute",
+        "format": "plain",
+        "badge": "OUTAGE",
+        "badgeColor": "red",
+        "sub": "Cloudflare ke peeche ki sites",
+        "label": "lagbhag"
+      },
+      "cap": "Lagbhag *27 minute* tak Cloudflare ke peeche ki sites pe errors aaye.",
+      "tts": "लगभग सत्ताईस मिनट तक क्लाउडफ़्लेयर के पीछे की साइट्स पे एरर्स आए."
+    },
+    {
+      "scene": "stack",
+      "params": {
+        "page": {
+          "kind": "files",
+          "title": "naya rule",
+          "rows": [
+            [
+              "1 dabbawala",
+              "pehle"
+            ],
+            [
+              "10 dabbawale",
+              "phir"
+            ],
+            [
+              "sab",
+              "last"
+            ]
+          ]
+        },
+        "commits": [
+          "1%",
+          "10%",
+          "100%"
+        ],
+        "label": "dheere dheere"
+      },
+      "cap": "Toh naya rule pehle *ek* dabbawale ko do, phir dheere dheere sabko.",
+      "tts": "तो नया रूल पहले एक डब्बावाले को दो, फिर धीरे धीरे सबको."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "Staged rollout",
+        "top": "yeh hai",
+        "sub": "pehle thode, phir sab",
+        "speed": 1
+      },
+      "cap": "Thode pe test, phir sabko. Yeh hai *staged rollout*.",
+      "tts": "थोड़े पे टेस्ट, फिर सबको. ये है स्टेज्ड रोलआउट."
+    },
+    {
+      "scene": "compare",
+      "params": {
+        "left": {
+          "title": "Ek saath sab",
+          "value": "poori city",
+          "sub": "ruk gayi",
+          "color": "red"
+        },
+        "right": {
+          "title": "Staged",
+          "value": "ek gali",
+          "sub": "baaki chalti rahi",
+          "color": "green"
+        },
+        "label": "galti phir bhi ho sakti hai"
+      },
+      "cap": "Galti phir bhi ho sakti hai, par sirf *ek gali* rukti hai.",
+      "tts": "ग़लती फिर भी हो सकती है, पर सिर्फ़ एक गली रुकती है."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "terminal",
+        "title": "regex engine",
+        "lines": [
+          "> RE2 / Rust regex",
+          "+ linear time",
+          "+ backtracking nahi"
+        ]
+      },
+      "cap": "Aur regex ke liye aisa *engine* lo jo backtracking karta hi nahi.",
+      "tts": "और रेजेक्स के लिए ऐसा इंजन लो जो बैकट्रैकिंग करता ही नहीं."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "system design",
+        "badge": "har deploy",
+        "screen": {
+          "kind": "terminal",
+          "title": "deploy",
+          "lines": [
+            "> deploy --canary 1%",
+            "+ sab theek? aage badho"
+          ]
+        }
+      },
+      "cap": "Har deploy ek *risk* hai. Dheere bhejo, jaldi pakdo.",
+      "tts": "हर डिप्लॉय एक रिस्क है. धीरे भेजो, जल्दी पकड़ो."
+    },
+    {
+      "scene": "end",
+      "params": {
+        "top": "Tumhari team",
+        "big": "ek saath ya dheere?",
+        "bottom": "Comment karo 👇",
+        "pill": "Scale Ki Kahani · har Mon-Thu"
+      },
+      "cap": "Tumhari team naya code ek saath bhejti hai ya dheere? *Comment* karo.",
+      "tts": "तुम्हारी टीम नया कोड एक साथ भेजती है या धीरे? कमेंट करो."
+    }
+  ],
+  "caption": "Tum dabba service chalate ho, naya rule sabko ek saath bhejte ho.\n\n2 July 2019 ko Cloudflare ne apne firewall (WAF) mein ek naya regex rule daala. Regex backtracking mein phans gaya, aur duniya bhar mein HTTP traffic sambhalne wale har CPU core pe load bhar gaya. Rule ek hi baar mein poori duniya pe gaya tha, aur lagbhag 27 minute tak errors aaye.\n\nSeekh: naya rule ya code pehle thode logon pe (staged rollout), aur regex ke liye aisa engine jo backtrack na kare.\n\nHar Mon-Thu ek nayi Scale Ki Kahani, follow karlo 🌐",
+  "hook_review": {
+    "original": "Tum *dabba service* chalate ho, naya rule sabko ek saath bhejte ho.",
+    "failed": [],
+    "alternatives": [
+      "Ek regex ne aadha internet 27 minute rok diya.",
+      "Cloudflare ka ek rule, duniya bhar ke CPU 100%.",
+      "Tumhara naya deploy ek saath sab pe jaata hai?"
+    ],
+    "chosen": "Tum *dabba service* chalate ho, naya rule sabko ek saath bhejte ho.",
+    "tension": "dabba service",
+    "familiar": "dabba",
+    "stake": "The viewer's whole service is about to stop because one confusing rule went to everyone at once.",
+    "verdict": "kept",
+    "why": "VOICE.md hook type: the viewer runs a familiar Mumbai scene; the 'sabko ek saath' already hints at the mistake. The alternatives overstate ('aadha internet') or ask the viewer a question."
+  },
+  "hashtags": [
+    "#SystemDesign",
+    "#DevOps",
+    "#Cloudflare",
+    "#TechIndia",
+    "#DevLife"
+  ],
+  "sources": [
+    "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019",
+    "https://www.infoq.com/news/2019/07/waf-causes-outage/",
+    "https://www.theregister.co.uk/2019/07/03/cloudflare_cockup/",
+    "https://hub.packtpub.com/cloudflare-rca-major-outage-was-a-lot-more-than-a-regular-expression-went-bad"
+  ]
+}

@@ -92,6 +92,17 @@
         "hook": "Tum ek *kirana dukaan* chalate ho, sab UPI se pay karte hain."
     },
     {
+        "date": "2026-12-28",
+        "slug": "cloudflare-regex",
+        "topic": "Cloudflare outage, 2 July 2019: a WAF regex rule deployed globally at once, backtracking pinned every HTTP CPU core; lesson: staged rollout, non-backtracking regex engines",
+        "company": "Cloudflare",
+        "series": "scale",
+        "episode": 5,
+        "style": "lime",
+        "story": "dabba service",
+        "hook": "Tum *dabba service* chalate ho, naya rule sabko ek saath bhejte ho."
+    },
+    {
         "date": "2027-01-02",
         "slug": "n-plus-one",
         "topic": "Dev Galti: N+1 queries; fix with JOIN / eager loading (Django select_related, Rails includes), then select only needed columns and paginate",
