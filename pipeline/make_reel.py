@@ -104,7 +104,7 @@ HOOK_BAD_OPENERS = re.compile(
     r"main\b|mai\b|mera naam|i am\b|i'?m\b|this is\b|ye (account|channel|page|video)|is (video|reel)|"
     r"in this (video|reel)|aaj (hum|main|ke|ka|ki)\b|today\b|so\b|toh\b|chalo|suno|dekho|"
     r"kya (aap|tum|aapko|tumhe)|kabhi\b|socho|imagine|har (developer|dev)\b|bahut (devs|developers)\b|"
-    r"(19|20)\d\d\s*[.,])", re.I)
+    r"(19|20)\d\d\s*[.,]|tum\b)", re.I)  # "tum ..." scene openers lost 58-64% (29 Dec)
 HOOK_SCENES_BANNED = {"bigtext", "end"}
 
 def hook_errors(reel):
@@ -144,6 +144,8 @@ def hook_errors(reel):
         errs.append(f"hook_review.familiar {familiar!r} is not in line 0's first {HOOK_FIRST_WORDS} words ({head!r}); lead with something they already know")
     if not str(hr.get("stake", "")).strip():
         errs.append("hook_review.stake: say in one line what the viewer gains, loses or fears from this hook")
+    if lines and style_of(reel) == "lime" and not re.search(r"\d", first):
+        errs.append("line 0 (hook) needs one real number (VOICE.md rule 2: a known moment plus a number)")
     if lines and lines[0].get("scene") in HOOK_SCENES_BANNED:
         errs.append(f"line 0 uses scene {lines[0].get('scene')!r}; open on a scene that shows the problem (counter, graph, terminal, servers, reaction...)")
     if lines and lines[0].get("scene") == "counter":

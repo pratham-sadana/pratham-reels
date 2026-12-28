@@ -40,9 +40,12 @@ balancer, read replicas, queue) through one running story: you open a Maggi stal
    or an auto stand. Pick one that maps onto the topic, keep it for the whole Reel, and do not
    reuse a scene from the last 7 Reels (history.json `story`). For a real-company case study, open on the
    viewer in that company's shoes ("Tum WhatsApp ke engineer ho, aur...") and keep the real facts.
-2. **Hook = "Tum ..." in the scene.** Line 1 puts the viewer in the scene in its first five words,
-   with something familiar in it, and line 2 or 3 makes it go wrong. Never open on a date, a
-   company history, a definition or a statistic without the viewer in it.
+2. **Hook = a moment Indians already know, plus one real number, with the tension in the first
+   five words** (changed 29 Dec, see "What the numbers say" below). Examples of the shape:
+   "2.5 crore log live, aur Hotstar girne wala tha." / "Ek server, 20 lakh WhatsApp users."
+   The "Tum ek ___ chalate ho" scene from rule 1 starts on line 2, right after the hook, and the
+   rest of the script keeps the reference voice. Never open on "Tum ek ___", a date, a company
+   history or a definition.
 3. **Lekin / Toh / Yeh hai.** Drive the middle with the chain: "Lekin ..." (the new problem),
    "Toh tum ..." (the fix, as the viewer's own action), "Yeh hai <term>." (the name, short line).
    Each fix should create the next problem. Use the chain at least three times.
@@ -62,6 +65,16 @@ balancer, read replicas, queue) through one running story: you open a Maggi stal
 9. **Facts and privacy rules stay.** Real-company numbers and claims come from sources (RUNBOOK
    step 2). Fictional customers get common first names only. Pratham's own details never appear
    (RUNBOOK step 2b); the story's "tum" is the viewer, not Pratham.
+
+## What the numbers say (Metricool, read 29 Dec, 3-second skip rate)
+
+- Opened on a moment Indians know plus a number: Hotstar 2019 semi-final, 40.8%; WhatsApp,
+  20 lakh connections, 49.0%.
+- Opened on "Tum ek ___ chalate ho" (reference voice): chai tapri 58.4%, kirana UPI 62.9%,
+  sabzi N+1 63.5%, dabba Cloudflare 63.3%. Average watch 6.5 to 8 s.
+- Caveats: these four went out on one day (28 Dec) with an Ollama Reel (71.2%), the numbers were
+  under a day old, and each Reel had about 100 to 160 viewers. The pattern is still consistent:
+  the scene opener hides what the Reel is about and has nothing at stake in second one.
 
 ## Before and after (the 22 Dec WhatsApp Reel's opening)
 

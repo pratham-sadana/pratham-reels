@@ -163,9 +163,8 @@ surprise or tension at once: the failure moment, the shocking number, the bug, t
 - Bad: "2019. India vs New Zealand, semi-final. Aur Hotstar pe 2.5 crore log..." (setup first)
 - Bad: "Main Pratham..." / "Har developer ke paas ek .env file hoti hai." (intro, generic setup)
 - Good shape: "2.5 crore log live, aur Hotstar girne wala tha." (number + danger in 5 words)
-- Good shape (VOICE.md, Pratham's reference): "Tum duniya ki best Maggi banate ho," (viewer in a
-  familiar scene; it goes wrong within the next two lines). For this hook type, `tension` names the
-  scene words and `stake` says what is about to go wrong.
+- Not a hook any more (29 Dec data, VOICE.md rule 2): a "Tum ek ___ chalate ho" scene opener. It goes
+  on line 2; line 1 is a known moment plus one real number.
 Never open with: a greeting, a self-introduction, the account or video ("ye account", "is video
 mein", "aaj hum"), filler ("toh", "so", "chalo", "suno"), a date or year, background, "har
 developer..." generalities, or a question to the viewer ("kya aap", "kabhi socha"). The build
