@@ -103,6 +103,17 @@
         "hook": "Tum *dabba service* chalate ho, naya rule sabko ek saath bhejte ho."
     },
     {
+        "date": "2026-12-29",
+        "slug": "chaos-monkey",
+        "topic": "Netflix Chaos Monkey: randomly terminating production instances during business hours to force resilient services (Simian Army, 2011; open source with Spinnaker)",
+        "company": "Netflix",
+        "series": "scale",
+        "episode": 6,
+        "style": "lime",
+        "story": "gully cricket",
+        "hook": "Tum *gully cricket* captain ho, practice mein khud player hatate ho."
+    },
+    {
         "date": "2027-01-02",
         "slug": "n-plus-one",
         "topic": "Dev Galti: N+1 queries; fix with JOIN / eager loading (Django select_related, Rails includes), then select only needed columns and paginate",

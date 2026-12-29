@@ -1,0 +1,272 @@
+{
+  "date": "2026-12-29",
+  "style": "lime",
+  "story": "gully cricket",
+  "tag": "SCALE KI KAHANI #6",
+  "title": "Netflix ka Chaos Monkey",
+  "handle": "@pratham.env",
+  "cover": {
+    "top": "Ep 6 · Netflix",
+    "big": "Apne servers khud band",
+    "bottom": "Scale Ki Kahani 👇",
+    "color": "green",
+    "visual": "server"
+  },
+  "lines": [
+    {
+      "scene": "floor",
+      "params": {
+        "big": "11 khiladi",
+        "top": "tumhari gully team",
+        "sub": "practice ka din",
+        "speed": 1
+      },
+      "cap": "Tum *gully cricket* captain ho, practice mein khud player hatate ho.",
+      "tts": "तुम गली क्रिकेट कैप्टन हो, प्रैक्टिस में ख़ुद प्लेयर हटाते हो."
+    },
+    {
+      "scene": "avatars",
+      "params": {
+        "label": "team",
+        "from": 11,
+        "to": 11,
+        "format": "plain",
+        "n": 11,
+        "seed": 4
+      },
+      "cap": "Kyunki match ke din koi player *achanak* nahi aaya, toh team giregi.",
+      "tts": "क्योंकि मैच के दिन कोई प्लेयर अचानक नहीं आया, तो टीम गिरेगी."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "app",
+        "title": "practice",
+        "heading": "Aaj ki practice",
+        "rows": [
+          [
+            "Bowler gayab",
+            false
+          ],
+          [
+            "Keeper gayab",
+            false
+          ],
+          [
+            "Baaki khelte raho",
+            true
+          ]
+        ],
+        "badge": "random"
+      },
+      "cap": "Toh tum har practice mein *random* ek player ko bahar bhejte ho.",
+      "tts": "तो तुम हर प्रैक्टिस में रैंडम एक प्लेयर को बाहर भेजते हो."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "Netflix",
+        "badge": "production",
+        "screen": {
+          "kind": "terminal",
+          "title": "chaos monkey",
+          "lines": [
+            "> pick random instance",
+            "! instance terminated",
+            "+ service chalti rahi"
+          ]
+        }
+      },
+      "cap": "*Netflix* ne apne servers ke saath bilkul yahi kiya.",
+      "tts": "नेटफ़्लिक्स ने अपने सर्वर्स के साथ बिल्कुल यही किया."
+    },
+    {
+      "scene": "servers",
+      "params": {
+        "count": 4,
+        "state": "down",
+        "downIndex": 1,
+        "label": "random instance band"
+      },
+      "cap": "Unka tool production mein *randomly* servers band kar deta hai.",
+      "tts": "उनका टूल प्रोडक्शन में रैंडमली सर्वर्स बंद कर देता है."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "Chaos Monkey",
+        "top": "yeh hai",
+        "sub": "jaan boojh ke failure",
+        "speed": 1
+      },
+      "cap": "Jaan boojh ke failure laana. Tool ka naam, *Chaos Monkey*.",
+      "tts": "जान बूझ के फ़ेलियर लाना. टूल का नाम, केऑस मंकी."
+    },
+    {
+      "scene": "timeline",
+      "params": {
+        "nodes": [
+          {
+            "label": "din"
+          },
+          {
+            "label": "band",
+            "sub": "1 server",
+            "bad": true
+          },
+          {
+            "label": "ready",
+            "sub": "engineers"
+          },
+          {
+            "label": "fix"
+          }
+        ],
+        "active": 2,
+        "from": 0,
+        "label": "business hours"
+      },
+      "cap": "Lekin ye sab *business hours* mein, jab engineers saamne baithe ho.",
+      "tts": "लेकिन ये सब बिज़नेस आवर्स में, जब इंजीनियर्स सामने बैठे हों."
+    },
+    {
+      "scene": "compare",
+      "params": {
+        "left": {
+          "title": "Raat ko failure",
+          "value": "sab so rahe",
+          "color": "red"
+        },
+        "right": {
+          "title": "Din mein failure",
+          "value": "team tayyar",
+          "color": "green"
+        },
+        "label": "kab toote, ye bhi chuno"
+      },
+      "cap": "Raat ko failure aaye toh sab sote hain. Din mein, *team tayyar*.",
+      "tts": "रात को फ़ेलियर आए तो सब सोते हैं. दिन में, टीम तैयार."
+    },
+    {
+      "scene": "stack",
+      "params": {
+        "page": {
+          "kind": "files",
+          "title": "Simian Army",
+          "rows": [
+            [
+              "Chaos Monkey",
+              "servers band"
+            ],
+            [
+              "Latency Monkey",
+              "delay"
+            ],
+            [
+              "Conformity Monkey",
+              "rules"
+            ]
+          ]
+        },
+        "commits": [
+          "2011"
+        ],
+        "label": "Netflix tech blog"
+      },
+      "cap": "2011 mein Netflix ne poori *Simian Army* ke baare mein likha.",
+      "tts": "टू थाउज़ंड इलेवन में नेटफ़्लिक्स ने पूरी सिमियन आर्मी के बारे में लिखा."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "terminal",
+        "title": "github",
+        "lines": [
+          "> git clone github.com/Netflix/chaosmonkey",
+          "+ open source",
+          "! Spinnaker chahiye"
+        ]
+      },
+      "cap": "Chaos Monkey ab *open source* hai, bas Spinnaker ke saath chalta hai.",
+      "tts": "केऑस मंकी अब ओपन सोर्स है, बस स्पिनेकर के साथ चलता है."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "Resilience",
+        "top": "yeh hai",
+        "sub": "ek gira, baaki chale",
+        "speed": 1
+      },
+      "cap": "Ek server gire, phir bhi app chale. Yeh hai *resilience*.",
+      "tts": "एक सर्वर गिरे, फिर भी ऐप चले. ये है रेज़िलिएंस."
+    },
+    {
+      "scene": "servers",
+      "params": {
+        "count": 4,
+        "state": "ok",
+        "label": "chhota shuru karo"
+      },
+      "cap": "Lekin chhota shuru karo: ek service, ek *staging* environment.",
+      "tts": "लेकिन छोटा शुरू करो: एक सर्विस, एक स्टेजिंग एनवायरनमेंट."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "system design",
+        "badge": "pehle tum",
+        "screen": {
+          "kind": "terminal",
+          "title": "staging",
+          "lines": [
+            "> kill 1 instance",
+            "+ alerts aaye?",
+            "+ app chala?"
+          ]
+        }
+      },
+      "cap": "Failure aayega hi. Tumhe pehle pata chalega, ya tumhare *users* ko?",
+      "tts": "फ़ेलियर आएगा ही. तुम्हें पहले पता चलेगा, या तुम्हारे यूज़र्स को?"
+    },
+    {
+      "scene": "end",
+      "params": {
+        "top": "Ek server band",
+        "big": "toh tumhara app?",
+        "bottom": "Comment karo 👇",
+        "pill": "Scale Ki Kahani · har Mon-Thu"
+      },
+      "cap": "Tumhare app ka ek server abhi band ho, toh kya hoga? *Comment* karo.",
+      "tts": "तुम्हारे ऐप का एक सर्वर अभी बंद हो, तो क्या होगा? कमेंट करो."
+    }
+  ],
+  "caption": "Tum gully cricket captain ho, practice mein khud player hatate ho.\n\nTaaki match ke din koi gayab ho toh team na gire. Netflix ne servers ke saath yahi kiya: Chaos Monkey production mein randomly instances band karta hai, business hours mein, jab engineers saamne ho. Isse unki services ek server girne pe bhi chalti rehti hain. Aaj ye open source hai (Spinnaker ke saath).\n\nHar Mon-Thu ek nayi Scale Ki Kahani, follow karlo 🏏",
+  "hook_review": {
+    "original": "Tum *gully cricket* captain ho, practice mein khud player hatate ho.",
+    "failed": [],
+    "alternatives": [
+      "Netflix khud apne servers band karta hai.",
+      "Production mein random server band, jaan boojh ke.",
+      "Tumhara ek server gira, toh app bachega?"
+    ],
+    "chosen": "Tum *gully cricket* captain ho, practice mein khud player hatate ho.",
+    "tension": "gully cricket",
+    "familiar": "gully cricket",
+    "stake": "The viewer's own team on match day, and the odd choice of knocking out their own players in practice.",
+    "verdict": "kept",
+    "why": "VOICE.md hook type: viewer inside a scene every Indian knows, with a strange action that begs 'kyun?' in the same line."
+  },
+  "hashtags": [
+    "#SystemDesign",
+    "#ChaosEngineering",
+    "#Netflix",
+    "#TechIndia",
+    "#DevLife"
+  ],
+  "sources": [
+    "https://github.com/Netflix/chaosmonkey",
+    "https://techblog.netflix.com/2011/07/netflix-simian-army.html",
+    "https://www.infoworld.com/article/3543233/what-is-chaos-monkey-chaos-engineering-explained.html"
+  ]
+}
