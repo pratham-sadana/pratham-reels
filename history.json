@@ -114,6 +114,17 @@
         "hook": "Tum *gully cricket* captain ho, practice mein khud player hatate ho."
     },
     {
+        "date": "2026-12-30",
+        "slug": "discord-coalescing",
+        "topic": "Discord: trillions of messages; hot partitions; Rust data services between API and DB doing request coalescing with hash routing; Cassandra to ScyllaDB (2023)",
+        "company": "Discord",
+        "series": "scale",
+        "episode": 7,
+        "style": "lime",
+        "story": "railway ticket counter",
+        "hook": "Tum *railway counter* pe ho, sab ek hi sawaal puchte hain."
+    },
+    {
         "date": "2027-01-02",
         "slug": "n-plus-one",
         "topic": "Dev Galti: N+1 queries; fix with JOIN / eager loading (Django select_related, Rails includes), then select only needed columns and paginate",

@@ -1,0 +1,280 @@
+{
+  "date": "2026-12-30",
+  "style": "lime",
+  "story": "railway ticket counter",
+  "tag": "SCALE KI KAHANI #7",
+  "title": "Discord ka ek jawab",
+  "handle": "@pratham.env",
+  "cover": {
+    "top": "Ep 7 · Discord",
+    "big": "Sau sawaal, ek jawab",
+    "bottom": "Scale Ki Kahani 👇",
+    "color": "green",
+    "visual": "server"
+  },
+  "lines": [
+    {
+      "scene": "floor",
+      "params": {
+        "big": "Window 1",
+        "top": "tumhara ticket counter",
+        "sub": "Rajdhani ka platform?",
+        "speed": 1
+      },
+      "cap": "Tum *railway counter* pe ho, sab ek hi sawaal puchte hain.",
+      "tts": "तुम रेलवे काउंटर पे हो, सब एक ही सवाल पूछते हैं."
+    },
+    {
+      "scene": "avatars",
+      "params": {
+        "label": "line mein",
+        "from": 0,
+        "to": 100,
+        "format": "plain",
+        "n": 70,
+        "seed": 12
+      },
+      "cap": "Sau log, ek hi sawaal: Rajdhani kaunse *platform* pe aayegi.",
+      "tts": "सौ लोग, एक ही सवाल: राजधानी कौनसे प्लेटफ़ॉर्म पे आएगी."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "app",
+        "title": "counter",
+        "heading": "Record room",
+        "rows": [
+          [
+            "Sawaal 1 → andar",
+            false
+          ],
+          [
+            "Sawaal 2 → andar",
+            false
+          ],
+          [
+            "... 100 baar",
+            false
+          ]
+        ],
+        "badge": "thak gaye"
+      },
+      "cap": "Lekin tum har baar andar *record room* jaake register dekhte ho.",
+      "tts": "लेकिन तुम हर बार अंदर रिकॉर्ड रूम जाके रजिस्टर देखते हो."
+    },
+    {
+      "scene": "servers",
+      "params": {
+        "count": 2,
+        "state": "hot",
+        "label": "record room ka darwaza jam",
+        "users": "waiting"
+      },
+      "cap": "Sau sawaal, sau chakkar. Record room ka darwaza *jam*.",
+      "tts": "सौ सवाल, सौ चक्कर. रिकॉर्ड रूम का दरवाज़ा जाम."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "Discord",
+        "badge": "trillions of messages",
+        "screen": {
+          "kind": "terminal",
+          "title": "api",
+          "lines": [
+            "> sab users: GET #general",
+            "! har request pe DB query"
+          ]
+        }
+      },
+      "cap": "*Discord* ka database bhi aise hi sawaalon mein phansta tha.",
+      "tts": "डिस्कॉर्ड का डेटाबेस भी ऐसे ही सवालों में फँसता था."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "Hot partition",
+        "top": "yeh hai",
+        "sub": "ek popular jagah pe sab",
+        "speed": 1
+      },
+      "cap": "Ek hi popular channel pe sabki bheed. Yeh hai *hot partition*.",
+      "tts": "एक ही पॉपुलर चैनल पे सबकी भीड़. ये है हॉट पार्टीशन."
+    },
+    {
+      "scene": "flow",
+      "params": {
+        "nodes": [
+          "API",
+          {
+            "name": "Data service",
+            "sub": "Rust"
+          },
+          {
+            "name": "Database",
+            "sub": "ScyllaDB"
+          }
+        ],
+        "highlight": 1,
+        "highlightColor": "green",
+        "label": "beech mein ek desk"
+      },
+      "cap": "Toh unhone API aur database ke beech ek *data service* lagayi.",
+      "tts": "तो उन्होंने ए पी आई और डेटाबेस के बीच एक डेटा सर्विस लगाई."
+    },
+    {
+      "scene": "timeline",
+      "params": {
+        "nodes": [
+          {
+            "label": "sawaal 1"
+          },
+          {
+            "label": "2..100",
+            "sub": "ruko"
+          },
+          {
+            "label": "1 DB call",
+            "tag": "1"
+          },
+          {
+            "label": "jawab sabko"
+          }
+        ],
+        "active": 2,
+        "from": 0,
+        "label": "ek hi baar"
+      },
+      "cap": "Ek jaisa sawaal aaya, toh database se *sirf ek baar* pucha.",
+      "tts": "एक जैसा सवाल आया, तो डेटाबेस से सिर्फ़ एक बार पूछा."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "Coalescing",
+        "top": "yeh hai request",
+        "sub": "ek jawab, sabko",
+        "speed": 1
+      },
+      "cap": "Sau sawaal, ek jawab, sabko. Yeh hai *request coalescing*.",
+      "tts": "सौ सवाल, एक जवाब, सबको. ये है रिक्वेस्ट कोअलेसिंग."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "terminal",
+        "title": "routing",
+        "lines": [
+          "> route by channel_id (hash)",
+          "+ same channel → same data service",
+          "+ coalescing kaam karta hai"
+        ]
+      },
+      "cap": "Same channel ke sawaal *same* data service pe jaate hain, hash se.",
+      "tts": "सेम चैनल के सवाल सेम डेटा सर्विस पे जाते हैं, हैश से."
+    },
+    {
+      "scene": "stack",
+      "params": {
+        "page": {
+          "kind": "files",
+          "title": "migration",
+          "rows": [
+            [
+              "Cassandra",
+              "purana"
+            ],
+            [
+              "ScyllaDB",
+              "naya"
+            ]
+          ]
+        },
+        "commits": [
+          "2023"
+        ],
+        "label": "database badla"
+      },
+      "cap": "Saath hi unhone database Cassandra se *ScyllaDB* pe shift kiya.",
+      "tts": "साथ ही उन्होंने डेटाबेस कैसेंड्रा से सिला डी बी पे शिफ़्ट किया."
+    },
+    {
+      "scene": "compare",
+      "params": {
+        "left": {
+          "title": "Har sawaal pe",
+          "value": "DB call",
+          "sub": "100 log = 100",
+          "color": "red"
+        },
+        "right": {
+          "title": "Coalescing",
+          "value": "1 DB call",
+          "sub": "jitne bhi log",
+          "color": "green"
+        },
+        "label": "ek saath puche toh"
+      },
+      "cap": "Jitne bhi log ek saath puchein, database pe *ek hi* query.",
+      "tts": "जितने भी लोग एक साथ पूछें, डेटाबेस पे एक ही क्वेरी."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "system design",
+        "badge": "bheed ka jawab",
+        "screen": {
+          "kind": "terminal",
+          "title": "data service",
+          "lines": [
+            "> 100 same requests",
+            "+ 1 DB query",
+            "+ 100 jawab"
+          ]
+        }
+      },
+      "cap": "Bheed ko rokna nahi, ek saath *jawab* dena seekho.",
+      "tts": "भीड़ को रोकना नहीं, एक साथ जवाब देना सीखो."
+    },
+    {
+      "scene": "end",
+      "params": {
+        "top": "Sau baar ek saath",
+        "big": "kaunsi query chalti hai?",
+        "bottom": "Comment karo 👇",
+        "pill": "Scale Ki Kahani · har Mon-Thu"
+      },
+      "cap": "Tumhare app mein kaunsi query sau baar ek saath chalti hai? *Comment* karo.",
+      "tts": "तुम्हारे ऐप में कौनसी क्वेरी सौ बार एक साथ चलती है? कमेंट करो."
+    }
+  ],
+  "caption": "Tum railway counter pe ho, sab ek hi sawaal puchte hain.\n\nHar baar record room jaoge toh darwaza jam. Discord ke saath yahi hota tha: trillions of messages, aur popular channels pe ek jaise sawaalon ki bheed. Unhone API aur database ke beech Rust mein data services lagayi, jo ek jaise requests ko jod ke database se sirf ek baar puchti hain. Yeh hai request coalescing. Saath mein database Cassandra se ScyllaDB pe gaya.\n\nHar Mon-Thu ek nayi Scale Ki Kahani, follow karlo 🚉",
+  "hook_review": {
+    "original": "Tum *railway counter* pe ho, sab ek hi sawaal puchte hain.",
+    "failed": [],
+    "alternatives": [
+      "Sau log, ek sawaal, aur database sau baar.",
+      "Discord ke trillions of messages, ek chhoti si trick.",
+      "Tumhara database ek hi sawaal sau baar sun raha hai."
+    ],
+    "chosen": "Tum *railway counter* pe ho, sab ek hi sawaal puchte hain.",
+    "tension": "railway counter",
+    "familiar": "railway",
+    "stake": "The viewer stuck answering the same question a hundred times, the way their database does.",
+    "verdict": "kept",
+    "why": "VOICE.md hook type: a scene every Indian has stood in, with the repeated-question pain in the same line."
+  },
+  "hashtags": [
+    "#SystemDesign",
+    "#Database",
+    "#Discord",
+    "#TechIndia",
+    "#DevLife"
+  ],
+  "sources": [
+    "https://discord.com/blog/how-discord-stores-trillions-of-messages",
+    "https://www.infoq.com/news/2023/06/discord-cassandra-scylladb/",
+    "https://thenewstack.io/how-discord-migrated-trillions-of-messages-to-scylladb/",
+    "https://bytebytego.com/guides/how-discord-stores-trillions-of-messages/"
+  ]
+}
