@@ -120,7 +120,10 @@
         "episode": 6,
         "style": "lime",
         "story": "gully cricket",
-        "hook": "Tum *gully cricket* captain ho, practice mein khud player hatate ho."
+        "hook": "Tum *gully cricket* captain ho, practice mein khud player hatate ho.",
+        "skip_3s": 60.2,
+        "avg_watch_s": 9.3,
+        "hook_lesson": "Role-play premise ('captain ho, practice mein khud player hatate ho') with nothing wrong yet in line 1."
     },
     {
         "date": "2026-12-30",
@@ -131,7 +134,10 @@
         "episode": 7,
         "style": "lime",
         "story": "railway ticket counter",
-        "hook": "Tum *railway counter* pe ho, sab ek hi sawaal puchte hain."
+        "hook": "Tum *railway counter* pe ho, sab ek hi sawaal puchte hain.",
+        "skip_3s": 47.1,
+        "avg_watch_s": 9.6,
+        "hook_lesson": "Best of the new voice: viewer stuck in a queue every Indian knows, and the problem (same question again and again) in line 1."
     },
     {
         "date": "2027-01-02",
