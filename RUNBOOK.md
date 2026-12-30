@@ -163,8 +163,8 @@ surprise or tension at once: the failure moment, the shocking number, the bug, t
 - Bad: "2019. India vs New Zealand, semi-final. Aur Hotstar pe 2.5 crore log..." (setup first)
 - Bad: "Main Pratham..." / "Har developer ke paas ek .env file hoti hai." (intro, generic setup)
 - Good shape: "2.5 crore log live, aur Hotstar girne wala tha." (number + danger in 5 words)
-- Not a hook any more (29 Dec data, VOICE.md rule 2): a "Tum ek ___ chalate ho" scene opener. It goes
-  on line 2; line 1 is a known moment plus one real number.
+- Not a hook (VOICE.md rule 2): a role-play premise with nothing wrong yet, like "Tum ek ___ chalate
+  ho, aur ...". Good: "Tum railway counter pe ho, sab ek hi sawaal puchte hain." (problem in line 1).
 Never open with: a greeting, a self-introduction, the account or video ("ye account", "is video
 mein", "aaj hum"), filler ("toh", "so", "chalo", "suno"), a date or year, background, "har
 developer..." generalities, or a question to the viewer ("kya aap", "kabhi socha"). The build

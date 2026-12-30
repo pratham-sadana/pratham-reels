@@ -40,12 +40,15 @@ balancer, read replicas, queue) through one running story: you open a Maggi stal
    or an auto stand. Pick one that maps onto the topic, keep it for the whole Reel, and do not
    reuse a scene from the last 7 Reels (history.json `story`). For a real-company case study, open on the
    viewer in that company's shoes ("Tum WhatsApp ke engineer ho, aur...") and keep the real facts.
-2. **Hook = a moment Indians already know, plus one real number, with the tension in the first
-   five words** (changed 29 Dec, see "What the numbers say" below). Examples of the shape:
-   "2.5 crore log live, aur Hotstar girne wala tha." / "Ek server, 20 lakh WhatsApp users."
-   The "Tum ek ___ chalate ho" scene from rule 1 starts on line 2, right after the hook, and the
-   rest of the script keeps the reference voice. Never open on "Tum ek ___", a date, a company
-   history or a definition.
+2. **Hook = a moment Indians have lived, with the problem already in line 1** (changed 31 Dec,
+   see "What the numbers say" below). Two shapes work:
+   - the viewer stuck in an everyday frustration: "Tum railway counter pe ho, sab ek hi sawaal
+     puchte hain." (Discord Reel, 47.1%)
+   - a famous moment plus one real number: "2.5 crore log live, aur Hotstar girne wala tha."
+     (Hotstar, 40.8%)
+   Never open on a role-play premise with nothing wrong yet ("Tum ek chai tapri chalate ho, aur
+   har cup fresh banate ho.", "Tum gully cricket captain ho..."), a date, a company history or a
+   definition. The reference voice carries on from line 2.
 3. **Lekin / Toh / Yeh hai.** Drive the middle with the chain: "Lekin ..." (the new problem),
    "Toh tum ..." (the fix, as the viewer's own action), "Yeh hai <term>." (the name, short line).
    Each fix should create the next problem. Use the chain at least three times.
@@ -75,6 +78,10 @@ balancer, read replicas, queue) through one running story: you open a Maggi stal
 - Caveats: these four went out on one day (28 Dec) with an Ollama Reel (71.2%), the numbers were
   under a day old, and each Reel had about 100 to 160 viewers. The pattern is still consistent:
   the scene opener hides what the Reel is about and has nothing at stake in second one.
+- Posted alone (read 31 Dec): gully cricket "Tum ... captain ho, practice mein khud player hatate
+  ho" 60.2%; railway counter "Tum railway counter pe ho, sab ek hi sawaal puchte hain" 47.1%,
+  9.6 s watched, 153 views. Same "Tum" voice, but the railway line puts the viewer in a queue
+  every Indian has stood in and states the problem (the same question again and again) at once.
 
 ## Before and after (the 22 Dec WhatsApp Reel's opening)
 
