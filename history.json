@@ -125,6 +125,17 @@
         "hook": "Tum *railway counter* pe ho, sab ek hi sawaal puchte hain."
     },
     {
+        "date": "2026-12-31",
+        "slug": "aws-s3-typo",
+        "topic": "AWS S3 outage, 28 Feb 2017: a mistyped capacity-removal command took out index and placement subsystems in us-east-1, ~4 hours; fix: slower removal and minimum-capacity guardrails",
+        "company": "AWS",
+        "series": "scale",
+        "episode": 8,
+        "style": "lime",
+        "story": "society watchman",
+        "hook": "Tum *society watchman* ho, aur register se do purane naam hatane hain."
+    },
+    {
         "date": "2027-01-02",
         "slug": "n-plus-one",
         "topic": "Dev Galti: N+1 queries; fix with JOIN / eager loading (Django select_related, Rails includes), then select only needed columns and paginate",

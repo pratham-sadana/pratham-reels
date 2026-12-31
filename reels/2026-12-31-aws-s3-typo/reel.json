@@ -1,0 +1,279 @@
+{
+  "date": "2026-12-31",
+  "style": "lime",
+  "story": "society watchman",
+  "tag": "SCALE KI KAHANI #8",
+  "title": "AWS S3 ka ek typo",
+  "handle": "@pratham.env",
+  "cover": {
+    "top": "Ep 8 · AWS S3, 2017",
+    "big": "Ek typo, chaar ghante",
+    "bottom": "Scale Ki Kahani 👇",
+    "color": "green",
+    "visual": "server"
+  },
+  "lines": [
+    {
+      "scene": "floor",
+      "params": {
+        "big": "200 flats",
+        "top": "tumhari society",
+        "sub": "ek register, ek watchman",
+        "speed": 1
+      },
+      "cap": "Tum *society watchman* ho, aur register se do purane naam hatane hain.",
+      "tts": "तुम सोसाइटी वॉचमैन हो, और रजिस्टर से दो पुराने नाम हटाने हैं."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "app",
+        "title": "register",
+        "heading": "Society register",
+        "rows": [
+          [
+            "Flat 101 · Sharma",
+            true
+          ],
+          [
+            "Flat 102 · Verma",
+            true
+          ],
+          [
+            "Flat 103 · Iyer",
+            true
+          ],
+          [
+            "Flat 104 · Khan",
+            true
+          ]
+        ],
+        "badge": "do naam hatane the"
+      },
+      "cap": "Lekin galti se tumne *aadhe* register ke panne phaad diye.",
+      "tts": "लेकिन ग़लती से तुमने आधे रजिस्टर के पन्ने फाड़ दिए."
+    },
+    {
+      "scene": "servers",
+      "params": {
+        "count": 4,
+        "state": "down",
+        "label": "koi entry nahi"
+      },
+      "cap": "Ab kisi ka courier, kisi ka guest, koi entry *nahi* ho rahi.",
+      "tts": "अब किसी का कूरियर, किसी का गेस्ट, कोई एंट्री नहीं हो रही."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "28 Feb 2017",
+        "badge": "AWS S3 · us-east-1",
+        "screen": {
+          "kind": "terminal",
+          "title": "playbook",
+          "lines": [
+            "> remove servers (billing, small set)",
+            "! input galat",
+            "! zyada servers hate"
+          ]
+        }
+      },
+      "cap": "28 February 2017 ko *AWS S3* ke saath yahi hua.",
+      "tts": "अट्ठाईस फ़रवरी टू थाउज़ंड सेवेनटीन को ए डब्ल्यू एस एस थ्री के साथ यही हुआ."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "terminal",
+        "title": "S3 team",
+        "lines": [
+          "> billing ke kuch servers hatao",
+          "! input galat",
+          "! index + placement subsystem bhi gaye"
+        ]
+      },
+      "cap": "Ek engineer ko billing ke thode servers hatane the, input *galat* gaya.",
+      "tts": "एक इंजीनियर को बिलिंग के थोड़े सर्वर्स हटाने थे, इनपुट ग़लत गया."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "Index",
+        "top": "jo gaya",
+        "sub": "kaunsa data kahan hai",
+        "speed": 1
+      },
+      "cap": "Saath mein wo servers gaye jo batate the kaunsa data *kahan* hai.",
+      "tts": "साथ में वो सर्वर्स गए जो बताते थे कौनसा डेटा कहाँ है."
+    },
+    {
+      "scene": "flow",
+      "params": {
+        "nodes": [
+          {
+            "name": "S3",
+            "sub": "us-east-1"
+          },
+          "EC2 launches",
+          "EBS",
+          "Lambda"
+        ],
+        "broken": 0,
+        "label": "sab S3 pe tike the"
+      },
+      "cap": "S3 ruka, toh us region mein EC2, EBS aur *Lambda* bhi atke.",
+      "tts": "एस थ्री रुका, तो उस रीजन में ई सी टू, ई बी एस और लैम्डा भी अटके."
+    },
+    {
+      "scene": "compare",
+      "params": {
+        "left": {
+          "title": "AWS status page",
+          "value": "update nahi hua",
+          "color": "red"
+        },
+        "right": {
+          "title": "kyunki",
+          "value": "wo bhi S3 pe tha",
+          "color": "orange"
+        },
+        "label": "sabse ironic part"
+      },
+      "cap": "Status page bhi update nahi hua, kyunki wo khud *S3* pe tha.",
+      "tts": "स्टेटस पेज भी अपडेट नहीं हुआ, क्योंकि वो ख़ुद एस थ्री पे था."
+    },
+    {
+      "scene": "counter",
+      "params": {
+        "to": 4,
+        "from": 0,
+        "suffix": " ghante",
+        "format": "plain",
+        "badge": "OUTAGE",
+        "badgeColor": "red",
+        "sub": "subsystems ka poora restart",
+        "label": "lagbhag"
+      },
+      "cap": "Subsystems ko poora restart karna pada, aur lagbhag *chaar ghante* lage.",
+      "tts": "सबसिस्टम्स को पूरा रीस्टार्ट करना पड़ा, और लगभग चार घंटे लगे."
+    },
+    {
+      "scene": "stack",
+      "params": {
+        "page": {
+          "kind": "files",
+          "title": "remove-capacity tool",
+          "rows": [
+            [
+              "dheere hatao",
+              "✓"
+            ],
+            [
+              "minimum se neeche nahi",
+              "✓"
+            ]
+          ]
+        },
+        "commits": [
+          "fix"
+        ],
+        "label": "tool badla"
+      },
+      "cap": "Toh AWS ne tool badla: ab capacity *dheere* hatti hai.",
+      "tts": "तो ए डब्ल्यू एस ने टूल बदला: अब कैपेसिटी धीरे हटती है."
+    },
+    {
+      "scene": "floor",
+      "params": {
+        "big": "Guardrail",
+        "top": "yeh hai",
+        "sub": "minimum se neeche nahi",
+        "speed": 1
+      },
+      "cap": "Aur minimum se neeche jaane hi nahi deta. Yeh hai *guardrail*.",
+      "tts": "और मिनिमम से नीचे जाने ही नहीं देता. ये है गार्डरेल."
+    },
+    {
+      "scene": "window",
+      "params": {
+        "kind": "app",
+        "title": "tumhare scripts",
+        "heading": "Guardrails",
+        "rows": [
+          [
+            "limit: max 5 servers",
+            true
+          ],
+          [
+            "confirm prompt",
+            true
+          ],
+          [
+            "dry run pehle",
+            true
+          ]
+        ],
+        "badge": "safe"
+      },
+      "cap": "Tumhare scripts mein bhi lagao: *limit*, confirm, aur pehle dry run.",
+      "tts": "तुम्हारे स्क्रिप्ट्स में भी लगाओ: लिमिट, कन्फ़र्म, और पहले ड्राई रन."
+    },
+    {
+      "scene": "laptop",
+      "params": {
+        "label": "system design",
+        "badge": "chhoti galti",
+        "screen": {
+          "kind": "terminal",
+          "title": "prod",
+          "lines": [
+            "> remove servers --count 500",
+            "! ruko: limit 5. pakka?"
+          ]
+        }
+      },
+      "cap": "Galti insaan karega hi. Tool aisa banao ki galti *chhoti* rahe.",
+      "tts": "ग़लती इंसान करेगा ही. टूल ऐसा बनाओ कि ग़लती छोटी रहे."
+    },
+    {
+      "scene": "end",
+      "params": {
+        "top": "Ek galat command",
+        "big": "kitna uda sakti hai?",
+        "bottom": "Comment karo 👇",
+        "pill": "Scale Ki Kahani · har Mon-Thu"
+      },
+      "cap": "Tumhare paas koi command hai jo galti se sab uda de? *Comment* karo.",
+      "tts": "तुम्हारे पास कोई कमांड है जो ग़लती से सब उड़ा दे? कमेंट करो."
+    }
+  ],
+  "caption": "Tum society watchman ho, aur register se do purane naam hatane hain.\n\n28 February 2017 ko AWS S3 ke ek engineer ko billing ke thode servers hatane the, par input galat gaya aur wo servers bhi hat gaye jo index aur placement sambhalte the. us-east-1 mein S3 ruka, uspe tike EC2, EBS aur Lambda bhi atke, aur status page bhi update nahi hua kyunki wo S3 pe tha. Lagbhag chaar ghante lage.\n\nFix: tool ab capacity dheere hatata hai aur minimum se neeche nahi jaane deta.\n\nHar Mon-Thu ek nayi Scale Ki Kahani, follow karlo 📋",
+  "hook_review": {
+    "original": "Tum *society watchman* ho, aur register se do purane naam hatane hain.",
+    "failed": [],
+    "alternatives": [
+      "Ek typo, aur AWS S3 chaar ghante band.",
+      "Do servers hatane the, aadha system hat gaya.",
+      "Status page bhi down, kyunki wo S3 pe tha."
+    ],
+    "chosen": "Tum *society watchman* ho, aur register se do purane naam hatane hain.",
+    "tension": "society watchman",
+    "familiar": "society",
+    "stake": "A tiny routine cleanup in the viewer's hands that is about to wipe out half the register.",
+    "verdict": "kept",
+    "why": "VOICE.md hook type: an everyday Indian job with a small task that the next line turns into a disaster."
+  },
+  "hashtags": [
+    "#SystemDesign",
+    "#AWS",
+    "#DevOps",
+    "#TechIndia",
+    "#DevLife"
+  ],
+  "sources": [
+    "https://aws.amazon.com/message/41926/",
+    "https://www.theregister.co.uk/2017/03/02/aws_s3_crash_result_of_fatfingered_command/",
+    "https://www.axios.com/amazon-blames-human-error-for-massive-aws-outage-2295170241.html",
+    "https://www.catchpoint.com/blog/aws-s3-outage-2017"
+  ]
+}
