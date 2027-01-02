@@ -78,7 +78,7 @@
         "style": "lime",
         "story": "chai tapri",
         "hook": "Tum ek *chai tapri* chalate ho, aur har cup fresh banate ho.",
-        "note": "Built 23 Dec; the scheduling call waited for an approval nobody answered, so it was posted on 24 Dec (a Scale day) instead."
+        "note": "Published on 28 Dec per Metricool (rescheduled there manually)."
     },
     {
         "date": "2026-12-25",
@@ -89,7 +89,8 @@
         "episode": 2,
         "style": "lime",
         "story": "kirana dukaan",
-        "hook": "Tum ek *kirana dukaan* chalate ho, sab UPI se pay karte hain."
+        "hook": "Tum ek *kirana dukaan* chalate ho, sab UPI se pay karte hain.",
+        "note": "Published on 28 Dec per Metricool (rescheduled there manually)."
     },
     {
         "date": "2026-12-28",
@@ -101,6 +102,30 @@
         "style": "lime",
         "story": "dabba service",
         "hook": "Tum *dabba service* chalate ho, naya rule sabko ek saath bhejte ho."
+    },
+    {
+        "date": "2026-12-28",
+        "slug": "n-plus-one",
+        "topic": "Dev Galti: N+1 queries; fix with JOIN / eager loading (Django select_related, Rails includes), then select only needed columns and paginate",
+        "company": "",
+        "series": "galti",
+        "episode": 1,
+        "style": "lime",
+        "story": "sabzi market",
+        "hook": "Tum *sabzi* lene nikle ho, aur list mein bees cheezein hain.",
+        "posted": true,
+        "note": "Published on 28 Dec by a separate manual reschedule in Metricool (found 1 Jan)."
+    },
+    {
+        "date": "2026-12-28",
+        "slug": "ollama",
+        "topic": "Ollama: run AI models locally (open source, REST API on localhost:11434, memory limits)",
+        "company": "Ollama",
+        "series": "ai",
+        "episode": 1,
+        "hook": "Tumhare laptop pe apna AI, aur API ka bill zero.",
+        "posted": true,
+        "note": "Published on 28 Dec by a separate manual reschedule in Metricool (found 1 Jan)."
     },
     {
         "date": "2026-12-29",
@@ -125,7 +150,7 @@
         "hook": "Tum *railway counter* pe ho, sab ek hi sawaal puchte hain."
     },
     {
-        "date": "2026-12-31",
+        "date": "2027-01-02",
         "slug": "aws-s3-typo",
         "topic": "AWS S3 outage, 28 Feb 2017: a mistyped capacity-removal command took out index and placement subsystems in us-east-1, ~4 hours; fix: slower removal and minimum-capacity guardrails",
         "company": "AWS",
@@ -133,30 +158,7 @@
         "episode": 8,
         "style": "lime",
         "story": "society watchman",
-        "hook": "Tum *society watchman* ho, aur register se do purane naam hatane hain."
-    },
-    {
-        "date": "2027-01-02",
-        "slug": "n-plus-one",
-        "topic": "Dev Galti: N+1 queries; fix with JOIN / eager loading (Django select_related, Rails includes), then select only needed columns and paginate",
-        "company": "",
-        "series": "galti",
-        "episode": 1,
-        "style": "lime",
-        "story": "sabzi market",
-        "hook": "Tum *sabzi* lene nikle ho, aur list mein bees cheezein hain.",
-        "posted": "scheduled",
-        "note": "Built 26 Dec; slot missed. Pre-scheduled on 28 Dec in Metricool for 2 Jan 19:30 IST."
-    },
-    {
-        "date": "2027-01-03",
-        "slug": "ollama",
-        "topic": "Ollama: run AI models locally (open source, REST API on localhost:11434, memory limits)",
-        "company": "Ollama",
-        "series": "ai",
-        "episode": 1,
-        "hook": "Tumhare laptop pe apna AI, aur API ka bill zero.",
-        "posted": "scheduled",
-        "note": "Built 20 Dec; scheduling interrupted on 20 and 27 Dec. Pre-scheduled on 28 Dec in Metricool for 3 Jan 19:30 IST."
+        "hook": "Tum *society watchman* ho, aur register se do purane naam hatane hain.",
+        "note": "Built 31 Dec; scheduling stalled on the approval card on 31 Dec and 1 Jan; posted 2 Jan 19:30 IST."
     }
 ]
